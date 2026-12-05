@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class Fees</title>
+
+<!-- iPhone "app" settings -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Class Fees">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  /* keep the app clear of the notch / Dynamic Island and the home bar */
+  .frame {
+    position: fixed; left: 0; right: 0;
+    top: env(safe-area-inset-top); bottom: env(safe-area-inset-bottom);
+  }
+  iframe { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+
+  /* small gold loader shown until the app inside has loaded */
+  #boot {
+    position: fixed; inset: 0; z-index: 2; background: #000;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    color: #f7dc8a; font: 700 13px/1 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: 6px;
+    transition: opacity .4s;
+  }
+  #boot.hide { opacity: 0; pointer-events: none; }
+  #boot img { width: 92px; height: 92px; border-radius: 21px; box-shadow: 0 0 40px rgba(240,185,11,.25); }
+  #boot .ring {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 3px solid rgba(240,185,11,.2); border-top-color: #f0b90b;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #setup { color: #ddd; font: 15px/1.5 -apple-system, system-ui, sans-serif; letter-spacing: 0; text-align: center; padding: 0 30px; display: none; }
+</style>
+</head>
+<body>
+
+<div id="boot">
+  <img src="apple-touch-icon.png" alt="">
+  <div class="ring"></div>
+  <div>LOADING</div>
+  <div id="setup">Open <b>index.html</b> on GitHub and paste your Apps Script <b>/exec</b> link into <b>APP_URL</b>.</div>
+</div>
+
+<div class="frame"><iframe id="app" title="Class Fees" allow="clipboard-write"></iframe></div>
+
+<script>
+  // >>> Paste your Apps Script Web app URL here (it ends with /exec) <<<
+  const APP_URL = 'PASTE_YOUR_EXEC_URL_HERE';
+
+  const boot = document.getElementById('boot');
+  if (!/^https:\/\/script\.google\.com\/.+\/exec/.test(APP_URL)) {
+    document.querySelector('#boot .ring').style.display = 'none';
+    document.getElementById('setup').style.display = 'block';
+  } else {
+    const frame = document.getElementById('app');
+    frame.addEventListener('load', function () {
+      setTimeout(function () { boot.classList.add('hide'); }, 300);
+    });
+    frame.src = APP_URL;
+  }
+</script>
+</body>
+</html>
