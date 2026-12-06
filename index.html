@@ -15,6 +15,11 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 
+<!-- open the connection to Google early, so the app starts a little faster -->
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="dns-prefetch" href="https://script.googleusercontent.com">
+
 <style>
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
   /* keep the app clear of the notch / Dynamic Island and the home bar */
@@ -24,30 +29,102 @@
   }
   iframe { width: 100%; height: 100%; border: 0; display: block; background: #000; }
 
-  /* small gold loader shown until the app inside has loaded */
+  /* ===== Gold intro, shown until the app inside has loaded ===== */
   #boot {
-    position: fixed; inset: 0; z-index: 2; background: #000;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
-    color: #f7dc8a; font: 700 13px/1 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: 6px;
+    position: fixed; inset: 0; z-index: 2; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 42%, #1d1505 0%, #090602 45%, #000 78%);
+    transition: opacity .7s ease, transform .7s ease, filter .7s ease;
+  }
+  #boot.hide { opacity: 0; transform: scale(1.06); filter: blur(6px); pointer-events: none; }
+
+  /* fine gold grid, like a ledger page */
+  #boot::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(240,185,11,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(240,185,11,.06) 1px, transparent 1px);
+    background-size: 34px 34px;
+    -webkit-mask: radial-gradient(circle at 50% 45%, #000 0%, transparent 62%);
+            mask: radial-gradient(circle at 50% 45%, #000 0%, transparent 62%);
+    animation: gridmove 8s linear infinite;
+  }
+
+  .stage { position: relative; width: 300px; height: 230px; display: grid; place-items: center; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #orbitFront { z-index: 3; }
+
+  /* breathing golden halo */
+  .halo {
+    position: absolute; width: 190px; height: 190px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,214,102,.55) 0%, rgba(240,185,11,.2) 42%, rgba(240,185,11,0) 70%);
+    filter: blur(14px); animation: breathe 3.2s ease-in-out infinite;
+  }
+
+  /* logo with a rotating gold border */
+  .logo {
+    position: relative; z-index: 2; width: 108px; height: 108px; border-radius: 27px; padding: 3px;
+    background: conic-gradient(from var(--a, 0deg), #6b4a05, #ffe7a3, #f0b90b, #6b4a05 40%, #6b4a05 60%, #ffe7a3, #6b4a05);
+    box-shadow: 0 0 30px rgba(240,185,11,.5), 0 0 80px rgba(240,185,11,.25);
+    animation: float 3.2s ease-in-out infinite;
+  }
+  .logo .in { position: relative; width: 100%; height: 100%; border-radius: 24px; overflow: hidden; background: #000; }
+  .logo img { display: block; width: 100%; height: 100%; }
+  .logo .in::after {
+    content: ""; position: absolute; top: -20%; left: -80%; width: 50%; height: 140%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+    transform: skewX(-20deg); animation: shine 3.2s ease-in-out infinite;
+  }
+
+  /* glowing growth line, like a payments chart */
+  #chart { display: block; width: min(300px, 80vw); height: 86px; margin-top: 4px; }
+
+  .title {
+    margin-top: 14px; color: #f7dc8a; font: 600 12px/1 -apple-system, system-ui, sans-serif;
+    letter-spacing: 7px; text-indent: 7px; text-transform: uppercase;
+    text-shadow: 0 0 12px rgba(240,185,11,.55);
+  }
+  .sub {
+    margin-top: 10px; height: 14px; color: rgba(247,220,138,.6);
+    font: 500 11px/14px -apple-system, system-ui, sans-serif; letter-spacing: 2px;
     transition: opacity .4s;
   }
-  #boot.hide { opacity: 0; pointer-events: none; }
-  #boot img { width: 92px; height: 92px; border-radius: 21px; box-shadow: 0 0 40px rgba(240,185,11,.25); }
-  #boot .ring {
-    width: 34px; height: 34px; border-radius: 50%;
-    border: 3px solid rgba(240,185,11,.2); border-top-color: #f0b90b;
-    animation: spin .8s linear infinite;
+
+  /* gold coins drifting up in the background */
+  .coin {
+    position: absolute; bottom: -30px; border-radius: 50%; opacity: 0;
+    background: radial-gradient(circle at 35% 30%, #fff3c4, #f0b90b 45%, #8a5f06 100%);
+    box-shadow: 0 0 10px rgba(240,185,11,.55), inset 0 0 0 1.5px rgba(255,236,170,.6);
+    animation: rise linear infinite;
   }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  #setup { color: #ddd; font: 15px/1.5 -apple-system, system-ui, sans-serif; letter-spacing: 0; text-align: center; padding: 0 30px; display: none; }
+
+  @keyframes breathe { 0%,100% { opacity: .65; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.08); } }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  @keyframes shine { 0%,55% { left: -80%; } 85%,100% { left: 140%; } }
+  @keyframes gridmove { to { background-position: 0 34px, 34px 0; } }
+  @keyframes rise {
+    0% { transform: translateY(0) rotateY(0deg); opacity: 0; }
+    12% { opacity: .55; }
+    100% { transform: translateY(-110vh) rotateY(720deg); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { #boot *, #boot::before { animation: none !important; } }
+
+  #setup { color: #ddd; font: 15px/1.5 -apple-system, system-ui, sans-serif; text-align: center; padding: 0 30px; margin-top: 22px; display: none; }
 </style>
 </head>
 <body>
 
-<div id="boot">
-  <img src="apple-touch-icon.png" alt="">
-  <div class="ring"></div>
-  <div>LOADING</div>
+<div id="boot" role="status" aria-label="Loading">
+  <div class="stage">
+    <div class="halo"></div>
+    <canvas id="orbitBack" aria-hidden="true"></canvas>
+    <div class="logo"><div class="in"><img src="apple-touch-icon.png" alt=""></div></div>
+    <canvas id="orbitFront" aria-hidden="true"></canvas>
+  </div>
+  <canvas id="chart" aria-hidden="true"></canvas>
+  <div class="title">Class Fees</div>
+  <div class="sub" id="sub">Preparing your records…</div>
   <div id="setup">Open <b>index.html</b> on GitHub and paste your Apps Script <b>/exec</b> link into <b>APP_URL</b>.</div>
 </div>
 
@@ -58,14 +135,150 @@
   const APP_URL = 'https://script.google.com/macros/s/AKfycbzX5T-ICfPyIrRdkzjteu-iAd29GKyRcRIoYIc9jAlkbv0EL2tVs6_9oV8WMgy5ux6drQ/exec';
 
   const boot = document.getElementById('boot');
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // gold coins drifting up
+  for (let i = 0; i < 14; i++) {
+    const c = document.createElement('span');
+    c.className = 'coin';
+    const s = 6 + Math.random() * 10;
+    c.style.width = c.style.height = s + 'px';
+    c.style.left = (Math.random() * 100) + '%';
+    c.style.animationDuration = (7 + Math.random() * 7) + 's';
+    c.style.animationDelay = (-Math.random() * 14) + 's';
+    boot.appendChild(c);
+  }
+
+  // short messages that change while it loads
+  const msgs = ['Preparing your records…', 'Checking payments…', 'Almost ready…'];
+  let mi = 0; const sub = document.getElementById('sub');
+  const msgTimer = setInterval(function () {
+    sub.style.opacity = 0;
+    setTimeout(function () { mi = (mi + 1) % msgs.length; sub.textContent = msgs[mi]; sub.style.opacity = 1; }, 400);
+  }, 1800);
+
+  function setupCanvas(c) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const r = c.getBoundingClientRect();
+    c.width = Math.max(1, r.width * dpr); c.height = Math.max(1, r.height * dpr);
+    const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: r.width, h: r.height };
+  }
+  let B, F, C;
+  function sizeAll() {
+    B = setupCanvas(document.getElementById('orbitBack'));
+    F = setupCanvas(document.getElementById('orbitFront'));
+    C = setupCanvas(document.getElementById('chart'));
+  }
+  sizeAll(); window.addEventListener('resize', sizeAll);
+
+  // ---- 3 gold coins orbiting the logo, passing behind and in front ----
+  function coin(ctx, x, y, r, depth) {
+    ctx.save();
+    ctx.globalAlpha = 0.45 + 0.55 * depth;
+    ctx.shadowColor = 'rgba(240,185,11,.9)'; ctx.shadowBlur = 14 * depth + 4;
+    const g = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r);
+    g.addColorStop(0, '#fff3c4'); g.addColorStop(.45, '#f0b90b'); g.addColorStop(1, '#7a5205');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(255,236,170,.7)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(x, y, r * .68, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+  function drawOrbit(t) {
+    [B, F].forEach(function (S) { S.ctx.clearRect(0, 0, S.w, S.h); });
+    const cx = B.w / 2, cy = B.h / 2, rx = 128, ry = 34, tilt = -0.18;
+    // orbit path (faint ellipse)
+    [B, F].forEach(function (S, i) {
+      const ctx = S.ctx; ctx.save(); ctx.translate(cx, cy); ctx.rotate(tilt);
+      ctx.strokeStyle = 'rgba(247,220,138,.28)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, i ? 0 : Math.PI, i ? Math.PI : Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    });
+    for (let k = 0; k < 3; k++) {
+      const a = t * 1.1 + k * (Math.PI * 2 / 3);
+      const ex = Math.cos(a) * rx, ey = Math.sin(a) * ry;
+      const x = cx + ex * Math.cos(tilt) - ey * Math.sin(tilt);
+      const y = cy + ex * Math.sin(tilt) + ey * Math.cos(tilt);
+      const depth = (Math.sin(a) + 1) / 2;           // 0 = far, 1 = near
+      coin(depth > .5 ? F.ctx : B.ctx, x, y, 6 + depth * 6, depth);
+    }
+  }
+
+  // ---- glowing line that climbs like a payments chart ----
+  const pts = [0.78, 0.66, 0.72, 0.52, 0.58, 0.40, 0.46, 0.26, 0.32, 0.12];
+  function drawChart(t) {
+    const ctx = C.ctx, w = C.w, h = C.h;
+    ctx.clearRect(0, 0, w, h);
+    const cycle = 3.2, p = (t % cycle) / cycle;
+    const grow = Math.min(1, p / 0.6);                       // draw in
+    const fade = p < 0.8 ? 1 : 1 - (p - 0.8) / 0.2;          // then fade out
+    const e = 1 - Math.pow(1 - grow, 3);
+    const n = pts.length - 1, upto = e * n;
+    const P = function (i) { return [8 + (w - 16) * (i / n), 6 + (h - 16) * pts[i]]; };
+
+    const path = [];
+    for (let i = 0; i <= Math.floor(upto); i++) path.push(P(i));
+    if (upto < n) {
+      const i = Math.floor(upto), f = upto - i, a = P(i), b = P(i + 1);
+      path.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
+    }
+    if (path.length < 2) return;
+    ctx.globalAlpha = fade;
+
+    // soft gold fill under the line
+    const fill = ctx.createLinearGradient(0, 0, 0, h);
+    fill.addColorStop(0, 'rgba(240,185,11,.28)'); fill.addColorStop(1, 'rgba(240,185,11,0)');
+    ctx.beginPath(); ctx.moveTo(path[0][0], h);
+    path.forEach(function (q) { ctx.lineTo(q[0], q[1]); });
+    ctx.lineTo(path[path.length - 1][0], h); ctx.closePath();
+    ctx.fillStyle = fill; ctx.fill();
+
+    // the line
+    const lg = ctx.createLinearGradient(0, 0, w, 0);
+    lg.addColorStop(0, 'rgba(240,185,11,.2)'); lg.addColorStop(1, '#ffe7a3');
+    ctx.beginPath(); path.forEach(function (q, i) { i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); });
+    ctx.strokeStyle = lg; ctx.lineWidth = 2.4; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.shadowColor = 'rgba(240,185,11,.9)'; ctx.shadowBlur = 12; ctx.stroke();
+
+    // dots on each point that has been reached
+    for (let i = 0; i <= Math.floor(upto); i++) {
+      const q = P(i); ctx.beginPath(); ctx.arc(q[0], q[1], 2.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#f7dc8a'; ctx.fill();
+    }
+    // bright head of the line
+    const hd = path[path.length - 1];
+    ctx.beginPath(); ctx.arc(hd[0], hd[1], 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff6d5'; ctx.shadowBlur = 20; ctx.fill();
+    ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+  }
+
+  let running = true; const t0 = performance.now();
+  function loop(now) {
+    if (!running) return;
+    const t = (now - t0) / 1000;
+    drawOrbit(t); drawChart(t);
+    if (!reduce) requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  // rotate the logo's gold border
+  if (!reduce && window.CSS && CSS.registerProperty) {
+    try { CSS.registerProperty({ name: '--a', syntax: '<angle>', inherits: false, initialValue: '0deg' }); } catch (e) {}
+    document.querySelector('.logo').animate([{ '--a': '0deg' }, { '--a': '360deg' }], { duration: 3000, iterations: Infinity });
+  }
+
   if (!/^https:\/\/script\.google\.com\/.+\/exec/.test(APP_URL)) {
-    document.querySelector('#boot .ring').style.display = 'none';
+    document.getElementById('sub').style.display = 'none';
     document.getElementById('setup').style.display = 'block';
   } else {
     const frame = document.getElementById('app');
-    frame.addEventListener('load', function () {
-      setTimeout(function () { boot.classList.add('hide'); }, 300);
-    });
+    let done = false;
+    function reveal() {
+      if (done) return; done = true;
+      boot.classList.add('hide');
+      setTimeout(function () { running = false; clearInterval(msgTimer); boot.remove(); }, 800);
+    }
+    frame.addEventListener('load', function () { setTimeout(reveal, 250); });
     frame.src = APP_URL;
   }
 </script>
