@@ -1,6 +1,6 @@
 // Keeps Class Fees on the phone so it opens without internet.
 // The app is fetched fresh when online (so updates come at once) and from this copy when offline.
-const CACHE = 'classfees-23';
+const CACHE = 'classfees-25b';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', function (e) {

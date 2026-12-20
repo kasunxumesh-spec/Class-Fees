@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <base target="_top">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0f1218">
 <!-- iPhone app settings (used when the app is opened from GitHub) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -245,6 +245,10 @@
     background: var(--paid); color: #0b2a20; cursor: pointer; transition: transform .12s, opacity .15s;
   }
   .collectBtn:active { transform: scale(.98); }
+  #cMonth { font-weight: 700; color: var(--accent); border-color: rgba(var(--accent-rgb),.45); }
+  .cmnote { margin-top: 10px; padding: 9px 12px; border-radius: 11px; font-size: 13px; font-weight: 600;
+            background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(var(--accent-rgb),.35); }
+  .cmnote:empty { display: none; }
   .collectBtn:disabled { opacity: .55; cursor: not-allowed; }
 
   .recent { display: flex; justify-content: space-between; align-items: center; padding: 9px 2px; border-bottom: 1px solid #202635; font-size: 13.5px; }
@@ -1086,6 +1090,105 @@
   .wanow { display: flex; align-items: center; gap: 8px; font-size: 16px; }
   .wanow svg { width: 22px; height: 22px; fill: #25D366; stroke: #25D366; stroke-width: 1; }
   .wacard .feebox .btn { padding: 12px 20px; }
+
+  /* ===== v25 ===== */
+  html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+  @media (pointer: coarse) { input, select, textarea { font-size: 16px !important; } }
+  .vsel { -webkit-appearance: none; appearance: none; background: var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a93a6' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center;
+    border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 7px 30px 7px 11px; font-size: 13px; font-weight: 600; font-family: inherit; max-width: 100%; }
+  .stat .vsel { margin-top: 8px; display: block; }
+  .vrow { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .vrow .lbl2 { margin: 0; }
+  .si { display: block; font-size: 9.5px; font-weight: 500; opacity: .8; letter-spacing: 0; text-transform: none; line-height: 1.2; margin-top: 1px; }
+  .tag { text-align: center; }
+  .tag .si { font-size: 8.5px; margin-top: 0; }
+  th .si { font-size: 9px; }
+  .stat .lbl .si { font-size: 10px; margin-top: 2px; }
+  td.m.over { background: var(--danger-soft); color: var(--danger); font-weight: 700; box-shadow: inset 0 0 0 1px rgba(240,98,122,.55); }
+  tr.sel td.m.over { background-color: rgba(240,98,122,.3) !important; }
+  .coll .collh { cursor: pointer; display: flex; align-items: center; gap: 8px; margin: 0; user-select: none; }
+  .coll .collh .cnt { margin-left: auto; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .coll .chev { width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .2s; margin: 0 4px 0 2px; flex: 0 0 auto; }
+  .coll.open .chev { transform: rotate(45deg); }
+  .coll .collb { display: none; margin-top: 12px; }
+  .coll.open .collb { display: block; }
+  .langbar { display: flex; margin: 0 0 12px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); }
+  .langbar button { flex: 1; padding: 10px; border: 0; background: transparent; color: var(--muted); font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; }
+  .langbar button.on { background: var(--accent); color: #0f1218; }
+  .hexp { margin: 10px 2px 0; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+  .hexp b { color: var(--text); }
+  .cfilt { display: flex; gap: 6px; margin: 0 0 10px; }
+  .cfilt button { flex: 1; padding: 8px 6px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); font-weight: 700; font-size: 13px; font-family: inherit; cursor: pointer; }
+  .cfilt button.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .atiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  @media (min-width: 700px) { .atiles { grid-template-columns: repeat(4, 1fr); } }
+  .atile { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 12px; text-align: left; color: var(--text); cursor: pointer; display: flex; flex-direction: column; gap: 5px; font: inherit; }
+  .atile .ti { font-size: 24px; line-height: 1.1; }
+  .atile b { font-size: 14px; }
+  .atile small { color: var(--muted); font-size: 11.5px; line-height: 1.4; }
+  .atile.on { border-color: var(--accent); background: linear-gradient(135deg, rgba(var(--accent-rgb),.15), var(--surface)); }
+  .apanel { margin-bottom: 14px; }
+  .apanel .ph { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .apanel .ph h3 { margin: 0; }
+  .apanel .ph button { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); border-radius: 9px; padding: 5px 11px; font-size: 12.5px; cursor: pointer; font-family: inherit; }
+  .abtn { display: block; width: 100%; padding: 12px; margin-top: 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 14.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .abtn.pri { background: var(--accent); color: #0f1218; border-color: var(--accent); }
+  .abtn.wa { background: #25d366; color: #06210f; border-color: #25d366; }
+  .sharetxt { white-space: pre-wrap; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 11px; font-size: 13px; line-height: 1.6; margin-top: 8px; }
+  .tedbtn { font-weight: 800; letter-spacing: -.5px; }
+  .tedbtn.on { background: var(--accent) !important; color: #0f1218 !important; border-color: var(--accent) !important; }
+  body.tedit { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+  #tedBar { display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 80; text-align: center; font-size: 12px; font-weight: 700; padding: calc(5px + env(safe-area-inset-top)) 8px 5px; background: var(--accent); color: #0f1218; }
+  body.tedit #tedBar { display: block; }
+  #teInput, .dupbox input[type=text] { width: 100%; padding: 11px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-family: inherit; }
+  #teInput { min-height: 84px; resize: vertical; }
+  .dupbox { max-height: 86vh; overflow-y: auto; }
+  .dupitem { border: 1px solid var(--border); border-radius: 14px; padding: 11px; margin: 10px 0; background: var(--surface-2); }
+  .dupitem h4 { margin: 0 0 6px; font-size: 14px; }
+  .dupitem .dsub { color: var(--muted); font-size: 12.5px; margin-bottom: 8px; }
+  .dopt { display: block; border: 1px solid var(--border); border-radius: 11px; padding: 9px 10px; margin-top: 7px; cursor: pointer; font-size: 13.5px; background: var(--surface); }
+  .dopt.on { border-color: var(--accent); background: var(--accent-soft); }
+  .dopt small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .dopt .dfields { margin-top: 8px; display: grid; gap: 6px; }
+  .dopt .dfields label { font-size: 11.5px; color: var(--muted); }
+  /* share edition: register + reset */
+  .overlay.show { display: flex; }
+  #resetOverlay { z-index: 300; }
+  .abtn svg { width: 20px; height: 20px; vertical-align: -4px; margin-right: 6px; }
+  .share-only { display: none; }
+  body.share .share-only { display: inline-block; }
+  #reg { position: fixed; inset: 0; z-index: 120; overflow-y: auto; background: var(--bg); padding: calc(18px + env(safe-area-inset-top)) 16px 40px; display: none; }
+  #reg.show { display: block; }
+  #reg .rin { max-width: 460px; margin: 0 auto; }
+  #reg h1 { font-size: 24px; margin: 8px 0 4px; }
+  #reg p.sub { color: var(--muted); font-size: 13.5px; line-height: 1.6; margin: 0 0 14px; }
+  #reg label { display: block; font-size: 12.5px; color: var(--muted); margin: 12px 2px 4px; font-weight: 600; }
+  #reg input[type=text], #reg input[type=tel], #reg input[type=email], #reg input[type=password], #reg select { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; font-size: 16px; }
+  #reg .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #reg .agree { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+  #reg .agree input { margin-top: 3px; width: 18px; height: 18px; }
+  #reg .err { color: var(--danger); font-size: 13px; margin-top: 10px; min-height: 18px; white-space: pre-wrap; }
+
+  #gate { position: fixed; inset: 0; z-index: 120; overflow-y: auto; background: var(--bg); padding: calc(40px + env(safe-area-inset-top)) 16px 40px; display: none; }
+  #gate.show { display: block; }
+  #gate .rin { max-width: 460px; margin: 0 auto; }
+  #gate h1 { font-size: 24px; margin: 8px 0 8px; }
+  #gate p.sub { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0 0 18px; }
+  #adm { position: fixed; inset: 0; z-index: 250; overflow-y: auto; background: var(--bg); padding: calc(12px + env(safe-area-inset-top)) 14px 60px; display: none; }
+  #adm.show { display: block; }
+  #adm .admtop { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  #adm .card { margin-bottom: 12px; }
+  #adm .empty { text-align: center; color: var(--muted); padding: 22px; }
+  #adm .av { width: 38px; height: 38px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800; flex: none; }
+  #adm .abtn { width: 100%; }
+  #adm .atile { text-align: center; align-items: center; }
+  #adm .atile .ti { font-size: 26px; font-weight: 800; }
+  #mdl { z-index: 260; }
+  #mdl .box { max-height: 88vh; overflow-y: auto; }
+  #mdl .box button { display: block; width: 100%; padding: 13px; border-radius: 12px; border: 0; font: inherit; font-weight: 700; margin-top: 8px; cursor: pointer; }
+  #mdl .box h3 { margin: 0 0 6px; }
+  #mdl .box .sub { color: var(--muted); font-size: 13.5px; line-height: 1.6; margin-bottom: 8px; }
+  #mdl .box .abtn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
 </style>
 </head>
 <body class="onhome">
@@ -1140,6 +1243,7 @@
       <button class="sp" tabindex="-1"></button>
     </div>
     <div class="pin-foot">
+      <button class="pin-txt share-only" id="pinForgot" onclick="openReset()">Forgot PIN?</button>
       <button class="pin-txt" id="pinCancelBtn" onclick="closePinBox()">Cancel</button>
       <button class="pin-txt" id="pinDelBtn" onclick="pinBack()">Delete</button>
     </div>
@@ -1167,6 +1271,7 @@
       <div class="hright">
         <button class="sbtn palbtn" onclick="openPalette()" title="Colour theme">🎨<span class="lt"> Theme</span></button>
         <button class="tswitch" id="themeBtn" onclick="toggleTheme()" aria-label="Dark / Light mode"><span class="knob" id="themeKnob"></span></button>
+        <button class="sbtn tedbtn" onclick="toggleTextEdit()" title="Edit any text (hold a text)">Aa✎</button>
         <button class="sbtn editbtn" id="editBtn" onclick="toggleEdit()" title="Edit the table">✏️<span class="lt"> Edit</span></button>
         <button class="sbtn lockbtn" onclick="lockNow()" title="Lock this device">🔒<span class="lt"> Lock</span></button>
       </div>
@@ -1176,14 +1281,17 @@
       <div class="stat big">
         <div class="lbl" id="ypLbl">Class Fees Collected</div>
         <div class="val"><span class="cur">LKR</span> <span id="yp">0.00</span></div>
+        <div id="homeSel"></div>
       </div>
       <div class="stat">
         <div class="lbl">Students</div>
         <div class="val" id="cnt">0</div>
       </div>
       <div class="stat">
-        <div class="lbl">Paid Months</div>
+        <div class="lbl">Paid Months<small class="si">ලැබුණු මාස</small></div>
         <div class="val" id="pm" style="color:var(--paid)">0</div>
+        <div id="pmSel"></div>
+        <div class="hint" id="pmSub" style="margin:6px 0 0;font-size:11.5px;line-height:1.5"></div>
       </div>
     </div>
 
@@ -1244,6 +1352,7 @@
       <div class="stat big">
         <div class="lbl" id="cmLabel">Collected This Month</div>
         <div class="val" id="cmVal">0</div>
+        <div id="cmSel"></div>
       </div>
     </div>
 
@@ -1268,6 +1377,7 @@
           <input id="cAmt" type="number" inputmode="numeric" placeholder="Amount">
         </div>
       </div>
+      <div class="cmnote" id="cMonthNote"></div>
       <button class="collectBtn" id="cBtn" onclick="collect()">✔ Collected</button>
     </div>
 
@@ -1332,6 +1442,7 @@
       <h3>Select class</h3>
       <div class="chips" id="allChips"></div>
       <div class="hint" id="allPeriod" style="margin:6px 2px 0"></div>
+      <div class="vrow" id="allMonthSel"></div>
     </div>
 
     <div class="hint" id="allHint" style="margin:0 2px 12px">Tap a class above to see who came each week.</div>
@@ -1442,6 +1553,73 @@
   </div>
 </div>
 
+
+<div id="tedBar">✎ Text edit is ON · hold any text to change it · tap Aa✎ again to finish</div>
+
+<div class="overlay" id="teOverlay" onclick="if(event.target===this)txClose()">
+  <div class="box">
+    <h3>✎ Change this text</h3>
+    <div class="sub" id="teOrig"></div>
+    <textarea id="teInput" rows="3"></textarea>
+    <button id="teSave" onclick="txSave()" style="background:var(--accent);color:#0f1218">Save</button>
+    <button id="teReset" onclick="txReset()">Back to the original text</button>
+    <button id="teCancel" onclick="txClose()" style="background:transparent;color:var(--muted)">Cancel</button>
+  </div>
+</div>
+
+<div class="overlay" id="dupOverlay" onclick="if(event.target===this)closeDup()">
+  <div class="box dupbox">
+    <h3>Same name already exists</h3>
+    <div class="sub">This class already has a student with the same name. What should happen?</div>
+    <div id="dupBody"></div>
+    <button id="dupOk" onclick="dupConfirm()" style="background:var(--accent);color:#0f1218">Continue</button>
+    <button id="dupCancel" onclick="closeDup()" style="background:transparent;color:var(--muted)">Cancel</button>
+  </div>
+</div>
+
+<div class="overlay" id="resetOverlay" onclick="if(event.target===this)closeReset()">
+  <div class="box">
+    <h3>🔑 Forgot the PIN?</h3>
+    <div class="sub" id="rsSub">We will email a 6-digit code to the email you registered with.</div>
+    <div id="rsStep1"><button id="rsSend" onclick="resetSend()" style="background:var(--accent);color:#0f1218">Send the code to my email</button></div>
+    <div id="rsStep2" style="display:none">
+      <input id="rsCode" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit code from the email" autocomplete="one-time-code" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);margin-top:8px">
+      <input id="rsPin" type="password" inputmode="numeric" maxlength="4" placeholder="New PIN (4 digits)" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);margin-top:8px">
+      <input id="rsPin2" type="password" inputmode="numeric" maxlength="4" placeholder="New PIN again" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);margin-top:8px">
+      <button id="rsOk" onclick="resetConfirm()" style="background:var(--accent);color:#0f1218">Set the new PIN</button>
+    </div>
+    <div class="err" id="rsErr" style="color:var(--danger);font-size:13px;margin-top:8px;white-space:pre-wrap"></div>
+    <button id="rsCancel" onclick="closeReset()" style="background:transparent;color:var(--muted)">Close</button>
+  </div>
+</div>
+
+<div id="reg"><div class="rin">
+  <h1>📚 Class Fees</h1>
+  <p class="sub">Request එකක් යවන්න. Owner අනුමත කළාම ඔයාගේම Google Drive එකේ අලුත් Sheet එකක් ඉබේම හැදෙනවා. ඔයාගේ ළමයින්ගේ දත්ත තියෙන්නේ ඒ Sheet එකේ විතරයි. වෙන කාටවත් ඒවා පේන්නේ නැහැ.</p>
+  <label>ඔයාගේ නම · Your name</label><input type="text" id="rgName" autocomplete="name">
+  <label>Sir / Miss ගේ නම · Teacher name</label><input type="text" id="rgTeacher" placeholder="e.g. Kasun Sir">
+  <label>WhatsApp number</label><input type="tel" id="rgWa" inputmode="tel" placeholder="07X XXX XXXX">
+  <label>Email (PIN අමතක වුණාම code එක එන්නේ මේකට)</label><input type="email" id="rgEmail" autocomplete="email">
+  <div class="two"><div><label>PIN (ඉලක්කම් 4)</label><input type="password" id="rgPin" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
+  <div><label>PIN නැවත</label><input type="password" id="rgPin2" inputmode="numeric" maxlength="4" autocomplete="new-password"></div></div>
+  <label>පන්ති batch එක පටන් ගන්න මාසය (මාස 13ක් පෙන්නනවා)</label>
+  <div class="two"><select id="rgMonth"></select><select id="rgYear"></select></div>
+  <label class="agree"><input type="checkbox" id="rgAgree"><span>මේ app එකේ දාන දත්ත, කරන වෙනස්කම් සහ ගණන් හැදීම් වලට මම විතරයි වග කියන්නේ. App එක හදපු කෙනා ඒවාට වග කියන්නේ නැහැ. මගේ Sheet එක මම backup කරගන්නවා.</span></label>
+  <div class="err" id="rgErr"></div>
+  <button class="abtn pri" id="rgBtn" onclick="doRegister()">Send request</button>
+  <button class="abtn" id="rgOwner" style="display:none" onclick="admOpen()">👑 Owner panel</button>
+</div></div>
+
+<div id="gate"><div class="rin" id="gateBody"></div></div>
+
+<div class="overlay" id="mdl"><div class="box" id="mdlBox"></div></div>
+
+<div id="adm">
+  <div class="admtop"><button class="abtn" onclick="admClose()" style="margin:0;width:auto;padding:8px 14px">‹ Close</button><b>👑 Owner panel</b><button class="abtn" onclick="admRefresh()" style="margin:0;width:auto;padding:8px 12px">↻</button></div>
+  <div class="chips" id="admTabs"></div>
+  <div id="admBody"></div>
+</div>
+
 <div id="netpill"><i></i><span id="netText"></span></div>
 <div id="toast"></div>
 <div id="loader"><div class="spin"></div><span id="loaderText">Updating…</span></div>
@@ -1453,6 +1631,7 @@
    - when the internet is back, the queue is sent to the Sheet by itself.
    Every change has its own id, so the Sheet never saves the same change twice.
    Adding / deleting / renaming students still needs internet. */
+const SHARE = !!window.CF_SHARE;   // true in the shared edition (every person has their own Sheet)
 const CF_NATIVE = typeof google !== 'undefined' && google.script && google.script.run;   // opened from Apps Script
 const CF_API_URL = (window.CF_API && /^https:\/\/script\.google\.com\/.+\/exec/.test(window.CF_API)) ? window.CF_API : '';
 const K_DATA = 'cf_cache_data', K_ATT = 'cf_cache_att', K_Q = 'cf_queue', K_PINH = 'cf_pinh';
@@ -1653,6 +1832,7 @@ function afterSynced() {
 
 // everything the app asks the server goes through here
 function api(fn, args) {
+  if (SHARE) return withTimeout(transport(fn, args), 60000);   // the shared edition always talks to the server directly
   try {
     if (OFFLINE_FNS[fn]) return Promise.resolve(queueWrite(fn, args));
     if (fn === 'getData') return readData();
@@ -1775,7 +1955,8 @@ function splashHideNow() {
 // ---------- PIN lock (checked on the server; stays unlocked for 30 days) ----------
 const PIN_LEN = 4;
 const UNLOCK_DAYS = 30;
-const UNLOCK_KEY = 'classfees_unlock_until';
+const UNLOCK_BASE = 'classfees_unlock_until';
+let UNLOCK_KEY = UNLOCK_BASE;
 let pinEntered = '';
 let pinBusy = false;
 let appStarted = false;
@@ -1840,7 +2021,7 @@ function checkPin() {
       pinBusy = false;
       setPinSub(/offline-no-pin/.test(String(err && err.message))
         ? 'Connect to the internet once, then the PIN works offline too.'
-        : 'No connection. Try again.');
+        : (SHARE && err && err.message && !/network|http 0/i.test(err.message) ? err.message : 'No connection. Try again.'));
       pinWrong();
     })
     .verifyPin(pin);
@@ -1910,6 +2091,7 @@ function refreshAll() {
     .withSuccessHandler(function (d) {
       render(d);
       splashDone();
+      if (SHARE && !window.__shAfter) { window.__shAfter = true; setTimeout(shareAfterStart, 600); }
     })
     .withFailureHandler(function (err) {
       splashDone();
@@ -1921,6 +2103,7 @@ function refreshAll() {
 
 // Already unlocked on this device in the last 30 days? Skip the PIN screen.
 (function () {
+  if (SHARE) { document.body.classList.add('share'); shareBoot(); return; }
   const until = Number(storeGet(UNLOCK_KEY));
   if (until && until > Date.now()) {
     pinOpen = false;
@@ -1981,6 +2164,42 @@ let manyMode = false;
 let allGrade = null;     // Attendance All tab: '*' = all classes
 let allRecs = null;      // [[ 'yyyy-MM-dd', 'grade|name' ], ...]
 let allYear = new Date().getFullYear();
+let HOME = null;
+// which month each tab shows: -1 = whole year, 0.. = a month of the class period
+const VIEW = { home: -1, pm: -1, collect: null, cfilter: 'all', all: -1 };
+const SI_DUE = '<small class="si">ලැබිය යුතු</small>', SI_PAID = '<small class="si">ලැබුණා</small>';
+function tagDue() { return '<span class="tag due">Due' + SI_DUE + '</span>'; }
+function tagPaid() { return '<span class="tag paid">Paid' + SI_PAID + '</span>'; }
+function monthOpts(cur) {
+  let o = '<option value="-1"' + (cur === -1 ? ' selected' : '') + '>Whole year</option>';
+  for (let i = 0; i < NM(); i++) o += '<option value="' + i + '"' + (cur === i ? ' selected' : '') + '>' + esc(pLong(i)) + '</option>';
+  return o;
+}
+function viewSel(tab, cur) {
+  return '<select class="vsel" onchange="setView(\'' + tab + '\',this.value)" aria-label="Month">' + monthOpts(cur) + '</select>';
+}
+function setView(tab, v) {
+  VIEW[tab] = Number(v);
+  if (tab === 'home' || tab === 'pm') drawHome();
+  else if (tab === 'collect') renderCollect();
+  else if (tab === 'all') renderAll();
+}
+function setCFilter(f) { VIEW.cfilter = f; renderCollect(); }
+function homeValue() { if (!HOME) return 0; return VIEW.home < 0 ? HOME.year : (HOME.tot[VIEW.home] || 0); }
+function drawHome() {
+  if (!HOME) return;
+  const v = VIEW.home, p = VIEW.pm;
+  document.getElementById('ypLbl').textContent = v < 0
+    ? 'Class fees collected · ' + pLong(0).slice(0, 3) + ' ' + pYM(0).y + ' - ' + pLong(NM() - 1).slice(0, 3) + ' ' + pYM(NM() - 1).y
+    : 'Class fees collected · ' + pLong(v);
+  document.getElementById('homeSel').innerHTML = viewSel('home', v);
+  showYearly(homeValue());
+  document.getElementById('pmSel').innerHTML = viewSel('pm', p);
+  document.getElementById('pm').textContent = p < 0 ? HOME.pm : HOME.pmBy[p];
+  document.getElementById('pmSub').innerHTML = p < 0
+    ? 'Whole year: LKR ' + money2(HOME.year)
+    : esc(pLong(p)) + ': LKR ' + money2(HOME.tot[p]) + '<br>Whole year: ' + HOME.pm + ' paid · LKR ' + money2(HOME.year);
+}
 
 function fmt(n) {
   const x = Number(n);
@@ -2066,7 +2285,9 @@ function run(text, call, after) {
       hideLoader();
       resetAddBtn();
       resetCollectBtn();
-      alert('Something went wrong: ' + (err && err.message ? err.message : err));
+      const em = String((err && err.message) || err);
+      if (SHARE && em.indexOf('SUBSCRIBE:') !== -1) { showSub(null, em.slice(em.indexOf('SUBSCRIBE:') + 10)); return; }
+      alert('Something went wrong: ' + em);
     }));
 }
 function resetAddBtn() {
@@ -2098,6 +2319,7 @@ function render(data) {
   let feeTotal = 0;
   let yearlyCollected = 0;
   let paidMonths = 0;
+  const paidByM = new Array(NM()).fill(0);
   let freeCount = 0;
   const grades = [];
 
@@ -2131,9 +2353,9 @@ function render(data) {
       monthTotals[m] += a;
       yearlyCollected += a;
       let cls = 'unpaid', label = '';
-      if (a > 0 && a >= s.fee) { cls = 'paid'; label = fmt(a); paidMonths++; }
+      if (a > 0 && a >= s.fee) { cls = 'paid'; label = fmt(a); paidMonths++; paidByM[m]++; if (a > s.fee) cls = 'paid over'; }
       else if (a > 0) { cls = 'part'; label = fmt(a); }
-      html += '<td class="m ' + cls + '" onclick="openBox(' + r + ',' + m + ')">' + label + '</td>';
+      html += '<td class="m ' + cls + '" onclick="openBox(' + r + ',' + m + ')"' + (cls === 'paid over' ? ' title="Paid more than the fee"' : '') + '>' + label + '</td>';
     });
     if (editMode) html += '<td><button class="del" onclick="removeS(' + r + ')">✕</button></td>';
     html += '</tr>';
@@ -2144,12 +2366,12 @@ function render(data) {
   html += (editMode ? '<td></td>' : '') + '</tr></tbody>';
 
   document.getElementById('tbl').innerHTML = html;
-  showYearly(yearlyCollected);
+  HOME = { tot: monthTotals, year: yearlyCollected, pm: paidMonths, pmBy: paidByM };
+  if (data.texts != null) txFromServer(data.texts);
   drawYear();
-  document.getElementById('ypLbl').textContent = 'Class fees collected · ' + pLong(0).slice(0, 3) + ' ' + pYM(0).y + ' - ' + pLong(NM() - 1).slice(0, 3) + ' ' + pYM(NM() - 1).y;
+  drawHome();
   document.getElementById('cnt').innerHTML = data.students.length +
     (freeCount ? ' <small>(' + freeCount + ' free)</small>' : '');
-  document.getElementById('pm').textContent = paidMonths;
   document.getElementById('verTag').textContent = data.version ? 'v' + data.version : '';
 
   document.getElementById('gradeList').innerHTML =
@@ -2292,7 +2514,7 @@ function anaChart(collected, due, cur) {
 }
 // WhatsApp number that opens when you tap the WhatsApp button (94 = Sri Lanka, no leading 0)
 // the teacher's WhatsApp number comes from the sheet (About -> Teacher WhatsApp)
-function teacherWa() { return (currentData && currentData.teacherWa) || '94702953260'; }
+function teacherWa() { return (currentData && currentData.teacherWa) || (SHARE ? '' : '94702953260'); }
 let anaLate = [];
 const WA_SVG = '<svg viewBox="0 0 24 24"><path d="M12 2.5A9.5 9.5 0 0 0 3.8 16.8L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z"/><path d="M8.6 7.6c.3 0 .5 0 .7.5l.8 1.9c.1.2 0 .4-.1.6l-.6.7c.7 1.3 1.8 2.3 3.1 3l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .6-.3 1.5-1.2 1.9-.8.4-1.8.4-2.8 0-2.2-.8-4-2.6-4.9-4.8-.4-1-.4-2 0-2.8.4-.6.9-1 1.4-1z" fill="#fff" stroke="none"/></svg>';
 // A neat WhatsApp message for one student: the last 3 months only
@@ -2376,12 +2598,67 @@ function copyReminders(openWa) {
   };
   try { navigator.clipboard.writeText(txt).then(done, fallback); } catch (e) { fallback(); }
 }
+/* =====================  ANALYSIS (English / සිංහල)  ===================== */
+let ANA_LANG = (function () { try { return localStorage.getItem('cf_ana_lang') === 'si' ? 'si' : 'en'; } catch (e) { return 'en'; } })();
+const ANA_OPEN = { best: false, late: false, gone: false };
+const SI = {
+  'Loading…': 'පූරණය වෙමින්…',
+  'Collected': 'ලැබුණු මුදල',
+  'Paying students': 'ගාස්තු ගෙවන ළමයි',
+  'Free card': 'නොමිලේ (Free) ළමයි',
+  'Monthly collection': 'මාසික ලැබීම්',
+  'Fees for students who came': 'පන්තියට ආපු ළමයින්ගේ ගාස්තු',
+  'Payment health': 'ගෙවීම් තත්ත්වය',
+  'Up to date': 'හරි (ගෙවලා)',
+  'Owes a little': 'පොඩ්ඩක් ගෙවන්න තියෙනවා',
+  'Not paying': 'ගෙවන්නේ නැහැ',
+  '⭐ Best payers': '⭐ හොඳම ගෙවන අය',
+  '⚠ Not paying': '⚠ ගෙවන්නේ නැති අය',
+  '💤 Stopped coming': '💤 නවත්තලා ගිය අය',
+  'By class': 'පන්ති අනුව',
+  'Class': 'පන්තිය',
+  'Students': 'ළමයි',
+  'Rate': 'ප්‍රතිශතය',
+  'Month by month': 'මාසෙන් මාසෙට',
+  'Month': 'මාසය',
+  'Came': 'ආවා',
+  'Paid': 'ලැබුණා',
+  'Part': 'කොටසක්',
+  'Not paid': 'නොගෙවූ',
+  'Total': 'එකතුව',
+  'Due so far': 'මෙතෙක් ලැබිය යුතු',
+  'Still to collect': 'තාම ලැබිය යුතු',
+  'No ratings yet. Ratings start when fees are paid.': 'තාම rating නැහැ. ගාස්තු ගෙවුවාම rating පටන් ගන්නවා.',
+  'No one has come 3 weeks without paying. 🎉': 'ගෙවන්නේ නැතුව සති 3ක් ආපු කවුරුත් නැහැ. 🎉',
+  'Their class met in the last 3 weeks, but they did not come.': 'ඔවුන්ගේ පන්තිය පහුගිය සති 3 තුළ තිබුණා, ඒත් ඔවුන් ආවේ නැහැ.',
+  'Loading attendance…': 'Attendance පූරණය වෙමින්…',
+  '📋 Copy': '📋 Copy',
+  'How is this counted? See the <b>About</b> tab.': 'මේක ගණන් කරන්නේ කොහොමද? <b>About</b> tab එක බලන්න.'
+};
+function t(s) { return ANA_LANG === 'si' && SI[s] ? SI[s] : s; }
+function siSub(w) { return ANA_LANG === 'si' ? '' : (w === 'paid' ? SI_PAID : SI_DUE); }
+function setAnaLang(l) { ANA_LANG = l; try { localStorage.setItem('cf_ana_lang', l); } catch (e) {} renderAnalysis(); }
+function anaToggle(k) {
+  ANA_OPEN[k] = !ANA_OPEN[k];
+  const el = document.getElementById('ana-' + k);
+  if (el) el.classList.toggle('open', ANA_OPEN[k]);
+}
+function collCard(key, title, count, inner) {
+  return '<div class="card coll' + (ANA_OPEN[key] ? ' open' : '') + '" id="ana-' + key + '">' +
+    '<h3 class="collh" onclick="anaToggle(\'' + key + '\')"><span>' + title + '</span><span class="cnt">' + count + '</span><i class="chev"></i></h3>' +
+    '<div class="collb">' + inner + '</div></div>';
+}
+
 function renderAnalysis() {
   const body = document.getElementById('anaBody');
-  if (!currentData) { body.innerHTML = '<div class="card empty">Loading…</div>'; return; }
+  const si = ANA_LANG === 'si';
+  const lang = '<div class="langbar"><button class="' + (si ? '' : 'on') + '" onclick="setAnaLang(\'en\')">English</button>' +
+               '<button class="' + (si ? 'on' : '') + '" onclick="setAnaLang(\'si\')">සිංහල</button></div>';
+  if (!currentData) { body.innerHTML = lang + '<div class="card empty">' + t('Loading…') + '</div>'; return; }
   const C = anaCompute(), rows = C.rows, N = NM(), cur = Math.max(0, Math.min(N - 1, C.nowP));
   const studs = currentData.students;
   const sum = function (a) { return a.reduce(function (t, x) { return t + x; }, 0); };
+  const pl = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
 
   const Z = function () { return new Array(N).fill(0); };
   const collected = Z(), due = Z(), cameCnt = Z(), fullCnt = Z(), partCnt = Z(), noneCnt = Z(), paidOnDue = Z();
@@ -2401,46 +2678,53 @@ function renderAnalysis() {
   const late = rows.filter(function (r) { return r.late; });
   const watch = rows.filter(function (r) { return !r.late && (r.owed > 0 || r.unpaidWeeks > 0); });
   const ok = rows.filter(function (r) { return !r.late && r.owed === 0 && r.unpaidWeeks === 0; });
-  const loadingNote = allRecs ? '' : '<div class="hint" style="margin:8px 2px 0">Loading attendance…</div>';
+  const loadingNote = allRecs ? '' : '<div class="hint" style="margin:8px 2px 0">' + t('Loading attendance…') + '</div>';
 
-  let h = '';
+  let h = lang;
   h += '<div class="kpis">' +
-    '<div class="kpi wide"><div class="lbl">Collected · ' + pLong(0) + ' - ' + pLong(N - 1) + '</div><div class="val"><span class="cur">LKR</span> ' + money2(periodCollected) + '</div>' +
+    '<div class="kpi wide"><div class="lbl">' + t('Collected') + ' · ' + pLong(0) + ' - ' + pLong(N - 1) + '</div><div class="val"><span class="cur">LKR</span> ' + money2(periodCollected) + '</div>' +
       '<div class="meter"><i style="width:' + rate + '%"></i></div>' +
-      '<div class="hint" style="margin:6px 0 0">' + (dueTotal ? rate + '% of the fees for the months students came' : 'No fees are due yet this month (first ' + FREE_WEEKS + ' weeks)') + '</div></div>' +
-    '<div class="kpi"><div class="lbl">Paying students</div><div class="val">' + rows.length + '</div></div>' +
-    '<div class="kpi"><div class="lbl">Free card</div><div class="val" style="color:var(--free)">' + (studs.length - rows.length) + '</div></div>' +
+      '<div class="hint" style="margin:6px 0 0">' + (dueTotal
+        ? (si ? 'ළමයි ආපු මාස වල ගාස්තුවෙන් ' + rate + '%ක් ලැබිලා' : rate + '% of the fees for the months students came')
+        : (si ? 'මේ මාසෙ ගාස්තු තාම ගෙවන්න ඕන නැහැ (මුල් සති ' + FREE_WEEKS + ')' : 'No fees are due yet this month (first ' + FREE_WEEKS + ' weeks)')) + '</div></div>' +
+    '<div class="kpi"><div class="lbl">' + t('Paying students') + '</div><div class="val">' + rows.length + '</div></div>' +
+    '<div class="kpi"><div class="lbl">' + t('Free card') + '</div><div class="val" style="color:var(--free)">' + (studs.length - rows.length) + '</div></div>' +
   '</div>';
 
-  h += '<div class="card"><h3>Monthly collection</h3><div class="chartwrap">' + anaChart(collected, due, C.nowP) + '</div>' +
-       '<div class="chartkey"><span><i style="background:var(--accent);box-shadow:0 0 6px var(--accent)"></i>Collected</span>' +
-       '<span><i style="background:repeating-linear-gradient(90deg,var(--muted) 0 5px,transparent 5px 9px)"></i>Fees for students who came</span></div>' + loadingNote + '</div>';
+  h += '<div class="card"><h3>' + t('Monthly collection') + '</h3><div class="chartwrap">' + anaChart(collected, due, C.nowP) + '</div>' +
+       '<div class="chartkey"><span><i style="background:var(--accent);box-shadow:0 0 6px var(--accent)"></i>' + t('Collected') + '</span>' +
+       '<span><i style="background:repeating-linear-gradient(90deg,var(--muted) 0 5px,transparent 5px 9px)"></i>' + t('Fees for students who came') + '</span></div>' + loadingNote + '</div>';
 
   const n = rows.length || 1;
-  h += '<div class="card"><h3>Payment health</h3>' +
+  h += '<div class="card"><h3>' + t('Payment health') + '</h3>' +
        '<div class="health"><i style="width:' + (ok.length / n * 100) + '%;background:var(--paid)"></i>' +
        '<i style="width:' + (watch.length / n * 100) + '%;background:var(--part)"></i>' +
        '<i style="width:' + (late.length / n * 100) + '%;background:var(--danger)"></i></div>' +
-       '<div class="hkey"><div><b style="color:var(--paid)">' + ok.length + '</b><small>Up to date</small></div>' +
-       '<div><b style="color:var(--part)">' + watch.length + '</b><small>Owes a little</small></div>' +
-       '<div><b style="color:var(--danger)">' + late.length + '</b><small>Not paying</small></div></div></div>';
+       '<div class="hkey"><div><b style="color:var(--paid)">' + ok.length + '</b><small>' + t('Up to date') + '</small></div>' +
+       '<div><b style="color:var(--part)">' + watch.length + '</b><small>' + t('Owes a little') + '</small></div>' +
+       '<div><b style="color:var(--danger)">' + late.length + '</b><small>' + t('Not paying') + '</small></div></div>' +
+       '<div class="hexp">' + (si
+         ? '<b>හරි (ගෙවලා)</b> = ගෙවන්න කිසිවක් ඉතුරු නැහැ.<br><b>පොඩ්ඩක් ගෙවන්න තියෙනවා</b> = ගාස්තුවෙන් කොටසක් ගෙවන්න තියෙනවා, නැත්නම් ගෙවන්නේ නැතුව සති 1-2ක් ආවා. තාම සති 3ක් / මාස 3ක් වෙලා නැහැ.<br><b>ගෙවන්නේ නැහැ</b> = ගෙවන්නේ නැතුව සති 3ක් හරි ඊට වැඩියෙන් ආවා, නැත්නම් මාස 3ක් හරි ඊට වැඩියෙන් ගෙවලා නැහැ.'
+         : '<b>Up to date</b> = nothing left to pay.<br><b>Owes a little</b> = still owes part of a fee, or came 1-2 weeks without paying. Not yet 3 weeks / 3 months behind.<br><b>Not paying</b> = came 3 or more weeks without paying, or has 3 or more months unpaid.') +
+       '</div></div>';
 
   const best = rows.filter(function (r) { return r.rated > 0 && r.rating > 0; })
     .sort(function (a, b) { return (b.rating - a.rating) || (b.early - a.early) || (b.rated - a.rated) || (b.total - a.total); }).slice(0, 10);
-  h += '<div class="card"><h3>⭐ Best payers</h3>' + (best.length ? best.map(function (r, i) {
+  h += collCard('best', t('⭐ Best payers'), best.length, best.length ? best.map(function (r, i) {
     return '<div class="arow"><span class="rk">' + (i + 1) + '</span><div class="av">' + esc(initials(r.s.name)) + '</div>' +
       '<div class="sinfo"><div class="sname">' + esc(r.s.name) + '</div><div class="ssub">' + esc(r.s.grade) + ' | ' +
-      (r.early ? r.early + ' of ' + r.rated + ' month' + (r.rated === 1 ? '' : 's') + ' paid early' : r.rated + ' month' + (r.rated === 1 ? '' : 's') + ' rated') + '</div></div>' +
+      (si ? (r.early ? 'මාස ' + r.rated + 'න් ' + r.early + 'ක් කලින් ගෙව්වා' : 'මාස ' + r.rated + 'ක් ඇගයුවා')
+          : (r.early ? r.early + ' of ' + pl(r.rated, 'month', 'months') + ' paid early' : pl(r.rated, 'month', 'months') + ' rated')) + '</div></div>' +
       anaStars(r.rating) + '</div>';
-  }).join('') : '<div class="empty" style="padding:10px">No ratings yet. Ratings start when fees are paid.</div>') + '</div>';
+  }).join('') : '<div class="empty" style="padding:10px">' + t('No ratings yet. Ratings start when fees are paid.') + '</div>');
 
   late.sort(function (a, b) { return (b.unpaidWeeks - a.unpaidWeeks) || (b.owed - a.owed); });
   anaLate = late;
-  h += '<div class="card"><h3>⚠ Not paying</h3>' + (late.length ? late.map(function (r) {
+  h += collCard('late', t('⚠ Not paying'), late.length, (late.length ? late.map(function (r) {
     const heat = Math.min(0.5, 0.14 + r.unpaidWeeks * 0.04);
     const flags = [];
-    if (r.unpaidWeeks) flags.push('<span class="strong">came ' + r.unpaidWeeks + ' week' + (r.unpaidWeeks === 1 ? '' : 's') + ' without paying</span>');
-    if (r.unpaidMonths) flags.push('<span>' + r.unpaidMonths + ' month' + (r.unpaidMonths === 1 ? '' : 's') + ' not paid</span>');
+    if (r.unpaidWeeks) flags.push('<span class="strong">' + (si ? 'ගෙවන්නේ නැතුව සති ' + r.unpaidWeeks + 'ක් ආවා' : 'came ' + pl(r.unpaidWeeks, 'week', 'weeks') + ' without paying') + '</span>');
+    if (r.unpaidMonths) flags.push('<span>' + (si ? 'මාස ' + r.unpaidMonths + 'ක් ගෙවලා නැහැ' : pl(r.unpaidMonths, 'month', 'months') + ' not paid') + '</span>');
     return '<div class="arow bad latecard" style="background:rgba(240,98,122,' + heat.toFixed(2) + ')" onclick="openStudent(' + r.s.rowIndex + ')">' +
       '<div class="lrow"><div class="av">' + esc(initials(r.s.name)) + '</div>' +
       '<div class="sinfo"><div class="sname">' + esc(r.s.name) + '</div><div class="ssub">' + esc(r.s.grade) + (r.s.phone ? ' | 📞 ' + esc(r.s.phone) : '') + '</div>' +
@@ -2448,15 +2732,15 @@ function renderAnalysis() {
       '<span class="amt">LKR ' + money2(r.owed) + '</span></div>' +
       '<div class="lbtns"><button class="sbtn" onclick="event.stopPropagation();sendReminder(' + r.s.rowIndex + ',false)">📋 Copy</button>' +
       '<button class="sbtn wabtn" onclick="event.stopPropagation();sendReminder(' + r.s.rowIndex + ',true)">' + WA_SVG + ' WhatsApp</button></div></div>';
-  }).join('') : '<div class="empty" style="padding:10px">No one has come 3 weeks without paying. 🎉</div>') + loadingNote + '</div>';
+  }).join('') : '<div class="empty" style="padding:10px">' + t('No one has come 3 weeks without paying. 🎉') + '</div>') + loadingNote);
 
   const gone = rows.filter(function (r) { return r.stopped; }).sort(function (a, b) { return b.stopped.weeks - a.stopped.weeks; });
   if (gone.length) {
-    h += '<div class="card"><h3>💤 Stopped coming</h3>' + gone.map(function (r) {
+    h += collCard('gone', t('💤 Stopped coming'), gone.length, gone.map(function (r) {
       return '<div class="arow"><div class="av">' + esc(initials(r.s.name)) + '</div>' +
-        '<div class="sinfo"><div class="sname">' + esc(r.s.name) + '</div><div class="ssub">' + esc(r.s.grade) + ' | last came ' + esc(r.stopped.last) + '</div></div>' +
-        '<span class="amt" style="color:var(--muted)">' + r.stopped.weeks + ' weeks</span></div>';
-    }).join('') + '<div class="hint" style="margin:8px 2px 0">Their class met in the last 3 weeks, but they did not come.</div></div>';
+        '<div class="sinfo"><div class="sname">' + esc(r.s.name) + '</div><div class="ssub">' + esc(r.s.grade) + ' | ' + (si ? 'අන්තිමට ආවේ ' : 'last came ') + esc(r.stopped.last) + '</div></div>' +
+        '<span class="amt" style="color:var(--muted)">' + (si ? 'සති ' + r.stopped.weeks : r.stopped.weeks + ' weeks') + '</span></div>';
+    }).join('') + '<div class="hint" style="margin:8px 2px 0">' + t('Their class met in the last 3 weeks, but they did not come.') + '</div>');
   }
 
   const cls = {};
@@ -2466,8 +2750,8 @@ function renderAnalysis() {
     c.n++; c.col += r.total; c.due += r.dueAmt; c.paid += r.paidOnDue; if (r.late) c.late++;
   });
   const order = Object.keys(cls).sort(gradeSort);
-  h += '<div class="card wrap"><h3 style="padding:14px 14px 0">By class</h3><div class="mscroll"><table class="anatbl"><thead><tr>' +
-    '<th>Class</th><th>Students</th><th>Collected</th><th>Not paying</th><th>Rate</th></tr></thead><tbody>' +
+  h += '<div class="card wrap"><h3 style="padding:14px 14px 0">' + t('By class') + '</h3><div class="mscroll"><table class="anatbl"><thead><tr>' +
+    '<th>' + t('Class') + '</th><th>' + t('Students') + '</th><th>' + t('Collected') + '</th><th>' + t('Not paying') + '</th><th>' + t('Rate') + '</th></tr></thead><tbody>' +
     order.map(function (g) {
       const c = cls[g], rt = c.due ? Math.min(100, Math.round(c.paid / c.due * 100)) : 100, cc = classColour(g);
       return '<tr><td><span class="pill" style="color:' + cc[0] + ';background:' + cc[1] + '">' + esc(g) + '</span></td>' +
@@ -2476,8 +2760,8 @@ function renderAnalysis() {
         '<td class="rate"><b>' + rt + '%</b><span class="minibar"><i style="width:' + rt + '%"></i></span></td></tr>';
     }).join('') + '</tbody></table></div></div>';
 
-  h += '<div class="card wrap"><h3 style="padding:14px 14px 0">Month by month</h3><div class="mscroll"><table class="anatbl"><thead><tr>' +
-    '<th>Month</th><th>Came</th><th>Collected</th><th>Paid</th><th>Part</th><th>Not paid</th><th>Rate</th></tr></thead><tbody>' +
+  h += '<div class="card wrap"><h3 style="padding:14px 14px 0">' + t('Month by month') + '</h3><div class="mscroll"><table class="anatbl"><thead><tr>' +
+    '<th>' + t('Month') + '</th><th>' + t('Came') + '</th><th>' + t('Collected') + '</th><th>' + t('Paid') + siSub('paid') + '</th><th>' + t('Part') + '</th><th>' + t('Not paid') + siSub('due') + '</th><th>' + t('Rate') + '</th></tr></thead><tbody>' +
     currentData.months.map(function (mn, m) {
       const future = m > C.nowP;
       const rt = due[m] ? Math.min(100, Math.round(paidOnDue[m] / due[m] * 100)) : null;
@@ -2487,17 +2771,18 @@ function renderAnalysis() {
         '<td style="color:' + (noneCnt[m] ? 'var(--danger)' : 'var(--muted)') + '">' + (future ? '-' : noneCnt[m]) + '</td>' +
         '<td class="rate">' + (rt === null ? '<span style="color:var(--muted)">-</span>' : '<b>' + rt + '%</b><span class="minibar"><i style="width:' + rt + '%"></i></span>') + '</td></tr>';
     }).join('') +
-    '<tr class="total"><td>Total</td><td></td><td>' + fmt(periodCollected) + '</td><td></td><td></td><td></td><td>' + rate + '%</td></tr>' +
+    '<tr class="total"><td>' + t('Total') + '</td><td></td><td>' + fmt(periodCollected) + '</td><td></td><td></td><td></td><td>' + rate + '%</td></tr>' +
     '</tbody></table></div></div>';
 
   h += '<div class="kpis">' +
-    '<div class="kpi"><div class="lbl">Due so far</div><div class="val">LKR ' + money2(dueTotal) + '</div></div>' +
-    '<div class="kpi"><div class="lbl">Still to collect</div><div class="val" style="color:' + (outstanding ? 'var(--danger)' : 'var(--paid)') + '">LKR ' + money2(outstanding) + '</div></div>' +
+    '<div class="kpi"><div class="lbl">' + t('Due so far') + siSub('due') + '</div><div class="val">LKR ' + money2(dueTotal) + '</div></div>' +
+    '<div class="kpi"><div class="lbl">' + t('Still to collect') + '</div><div class="val" style="color:' + (outstanding ? 'var(--danger)' : 'var(--paid)') + '">LKR ' + money2(outstanding) + '</div></div>' +
   '</div>' +
-  '<p class="hint" style="text-align:center">How is this counted? See the <b>About</b> tab.</p>';
+  '<p class="hint" style="text-align:center">' + t('How is this counted? See the <b>About</b> tab.') + '</p>';
 
   body.innerHTML = h;
 }
+
 
 /* =====================  SEARCH + STUDENT PAGE  ===================== */
 let stuRow = null, stuName = '', stuFrom = 'home';
@@ -2572,7 +2857,7 @@ function stuCollect() {
   if (!s) return;
   cGrade = s.grade; cStudentRow = s.rowIndex;
   showTab('collect');
-  renderCollect(); fillAmount();
+  renderCollect(); pickCollectMonth();
   setTimeout(function () { document.getElementById('cbox').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
 }
 function renderStudent() {
@@ -2626,9 +2911,10 @@ function renderStudent() {
     if (m > nowP && !a) continue;                        // future months: only if paid ahead
     let st = '<span style="color:var(--muted)">-</span>';
     if (s.free) st = '<span class="tag free">Free</span>';
-    else if (a > 0 && a >= s.fee) st = '<span class="tag paid">Paid</span>';
+    else if (a > s.fee && s.fee > 0) st = '<span class="tag bad">Paid twice?' + SI_PAID + '</span>';
+    else if (a > 0 && a >= s.fee) st = tagPaid();
     else if (a > 0) st = '<span class="tag part">Part</span>';
-    else if (came && (r && r.status[m] === 'due')) st = '<span class="tag due">Not paid</span>';
+    else if (came && (r && r.status[m] === 'due')) st = '<span class="tag due">Not paid' + SI_DUE + '</span>';
     else if (came) st = '<span class="tag no">Not due yet</span>';
     else st = '<span style="color:var(--muted)">Did not come</span>';
     const t = s.payT && s.payT[m];
@@ -2653,6 +2939,7 @@ function renderStudent() {
 (function () {
   const tools = '<div class="htools">' +
     '<button class="sbtn palbtn" onclick="openPalette()" title="Colour theme">🎨</button>' +
+    '<button class="sbtn tedbtn" onclick="toggleTextEdit()" title="Edit any text (hold a text)">Aa✎</button>' +
     '<button class="tswitch" onclick="toggleTheme()" aria-label="Dark / Light mode"><span class="knob"></span></button>' +
     '<button class="sbtn lockbtn" onclick="lockNow()" title="Lock this device">🔒</button></div>';
   ['pageCollect', 'pageAttend', 'pageAll', 'pageAna', 'pageAbout', 'pageStudent'].forEach(function (id) {
@@ -2666,7 +2953,7 @@ function renderStudent() {
 /* =====================  ABOUT (Sinhala guide to the whole app)  ===================== */
 function renderAbout() {
   const P0 = pLong(0), P1 = pLong(NM() - 1), FW = FREE_WEEKS;
-  document.getElementById('aboutBody').innerHTML = '<div class="card guide">' +
+  const raw = '<!--T:start|📌|App & PIN|ගැන, PIN, Search-->' +
   '<h4>📌 මේ app එක ගැන</h4>' +
   '<p>මේ app එකෙන් පන්ති ගාස්තු, පැමිණීම (attendance) සහ ඒ ඔක්කොම ගැන විශ්ලේෂණය එක තැනකින් බලාගන්න පුළුවන්. App එකේ කරන හැම දෙයක්ම ඔයාගේ Google Sheet එකේ එවෙලේම save වෙනවා. ටීචර් mark කරන දේවල් අනුව තමයි app එකේ හැම ගණනක්ම හැදෙන්නේ.</p>' +
   '<p><b>මේ පන්ති කාලය: ' + P0 + ' සිට ' + P1 + ' දක්වා (මාස ' + NM() + ')</b>. මේ batch එකේ පන්ති පටන් ගත්තේ ' + P0 + ' නිසා, මේ පාර විතරක් මාස 13ක් ගණන් වෙනවා. ඊළඟ batch එකේ ඉඳන් අවුරුද්දකට මාස 12 ගානේ යන්න පුළුවන්.</p>' +
@@ -2677,6 +2964,7 @@ function renderAbout() {
   '<h4>🔍 Search</h4>' +
   '<p>උඩින්ම තියෙන search bar එකේ ළමයාගේ නම (නැත්නම් පන්තිය) type කරන්න. පේන list එකෙන් ළමයාව තෝරපු ගමන් ඒ ළමයාගේ සම්පූර්ණ විස්තර වෙනම පිටුවක පේනවා: මුළු ගෙවීම, තාම ගෙවන්න තියෙන මුදල, තරු rating එක, මාසෙන් මාසෙට ආපු සති ගාන, ගෙව්ව මුදල සහ ගෙව්ව දිනය, සහ පන්තියට ආපු දින. <b>Still to pay</b> කියන්නේ ළමයා ආපු, ගෙවන්න ඕන වුණ මාස වලින් තාම ගෙවලා නැති මුළු මුදල. ගෙවන්න තියෙනවා නම් ඒක රතු පාටින් පේනවා. ඒ පිටුවේ <b>📞 Phone number</b> එකක් add කරන්නත් පුළුවන් (Sheet එකේ <b>Contacts</b> පිටුවේ save වෙනවා). ගෙවන්න තියෙන ළමයෙක් නම් එතනින්ම WhatsApp reminder එකත් යවන්න පුළුවන්. ඒ පිටුවෙන්ම "Collect a payment" ඔබලා ගෙවීමක් එකතු කරන්නත් පුළුවන්. ‹ button එකෙන් කලින් හිටපු පිටුවට ආපහු යන්න පුළුවන්.</p>' +
 
+  '<!--T:dash|▦|Dashboard|table, ගෙවීම්, ළමයි-->' +
   '<h4>▦ Dashboard</h4>' +
   '<ul><li>උඩ රන්වන් කොටුවේ පේන්නේ මේ පන්ති කාලයේ ලැබුණ මුළු මුදල (LKR).</li>' +
   '<li><b>Add Student</b>: Class box එක ඔබුවම තියෙන පන්ති list එක එනවා. නම, ගාස්තුව (1500 / Free / වෙන ගාණක්) දීලා Add කරන්න. "Add many names at once" එකෙන් නම් ගොඩක් එකපාර දාන්න පුළුවන්.</li>' +
@@ -2685,9 +2973,11 @@ function renderAbout() {
   '<li><b>තෝරපු හැමෝටම එකපාර ගෙවීමක්</b>: ළමයි තෝරලා, තෝරපු ළමයෙක්ගේ මාසයක් tap කරන්න. එතකොට "Mark all fully paid" (හැමෝටම තමන්ගේ ගාස්තුව), "Add this amount to each" හරි "Clear this month for all" හරි තෝරුවම, ඒක තෝරපු ඔක්කොටම එකපාර save වෙනවා. Free card ළමයි මේකට ගණන් ගන්නේ නැහැ.</li>' +
   '<li>කොළ කොටුව = සම්පූර්ණයෙන් ගෙවලා. තැඹිලි = කොටසක් ගෙවලා. දම් පාට = Free card.</li></ul>' +
 
+  '<!--T:collect|💰|Collect|ගෙවීම් එකතු කිරීම-->' +
   '<h4>💰 Collect</h4>' +
   '<p>පන්තිය tap කරලා ළමයාව තෝරලා, මාසය සහ මුදල දීලා "Collected" ඔබන්න. එකම පන්තිය ආයේ tap කළොත් list එක වැහෙනවා. හැම ගෙවීමක්ම වෙලාවත් එක්ක Sheet එකේ <b>Payments</b> කියන පිටුවේ ලියවෙනවා. තරු rating එක හදන්නේ ඒකෙන්.</p>' +
 
+  '<!--T:att|✅|Attendance|Attend සහ Att. All-->' +
   '<h4>✅ Attend</h4>' +
   '<ul><li>දිනය තෝරලා, පන්තිය tap කරන්න. ළමයි list එක පහළට ඇරෙනවා. ආයේ ඒ පන්තියම tap කළොත් list එක වැහෙනවා. වෙන පන්තියක් tap කළොත් ඒ පන්තියට මාරු වෙනවා.</li>' +
   '<li>ළමයාව tap කළ ගමන් mark වෙනවා. යටින් "Marked / Unmarked" කියලා පේනවා. Save වෙන්නේ පිටිපස්සෙන්, පිළිවෙළට. Save වෙනකම් පහළ bar එකට උඩින් රන්වන් ඉරක් දුවනවා.</li>' +
@@ -2699,6 +2989,7 @@ function renderAbout() {
   '<li><span class="dot" style="background:var(--paid)"></span>කොළ ✔ = ආවා. <span class="dot" style="background:var(--danger)"></span>රතු ✔ = ආවා, ගෙවලා නැහැ. ළමයා සති ' + (FW + 1) + ' හරි ඊට පස්සේ හරි ආවම (නැත්නම් මාසේ ඉවර වුණාම) ගෙවලා නැත්නම්, ඒ මාසේ ආපු හැම සතියක්ම රතු වෙනවා. <span class="dot" style="background:var(--part)"></span>තැඹිලි ✔ = කොටසක් ගෙවලා.</li>' +
   '<li><b>✏️ Edit</b> (PIN එක්ක): හිස් කොටුවක් (+) tap කරලා mark එකක් දාන්න පුළුවන්. Mark 3න් එකක් තෝරන්න: <b>Came · Paid</b> (ගෙවීමත් save වෙනවා), <b>Came · Part paid</b> (මුදල type කරන්න), <b>Came · Not paid</b>. ✔ එකක් tap කළොත් ඒ සතියේ mark එක අයින් වෙනවා. වම් පැත්තේ checkbox වලින් ළමයි තෝරලා 🗑 Clear marks කළොත් ඒ මාසේ ඒ අයගේ marks ඔක්කොම අයින් වෙනවා.</li></ul>' +
 
+  '<!--T:ana|📈|Analysis|ගෙවීම් තත්ත්වය, rating-->' +
   '<h4>📈 Analysis</h4>' +
   '<p><b>මූලිකම නීතිය:</b> ගාස්තුව ගණන් වැටෙන්නේ ළමයා <b>පන්තියට ආපු මාස වලට විතරයි</b>. ආපු නැති මාසෙකට කිසිම මුදලක් ගණන් වැටෙන්නේ නැහැ. ඒ නිසා මාස කීපයක් ඇවිත් ගෙවලා නතර වුණ ළමයෙක්ට ලොකු ගාණක් පේන්නේ නැහැ.</p>' +
   '<p><b>මාසෙක ගාස්තුව ගෙවන්න ඕන වෙන්නේ කවදාද?</b> මාසේ මුල් සති ' + FW + ' ගෙවන්න දෙන කාලය. ඒ ඇතුළත ආපු දවස් ගණන් වැටෙන්නේ නැහැ. හැබැයි ළමයා සති ' + (FW + 1) + ' හරි ඊට පස්සේ හරි පන්තියට ආපු ගමන් (attendance mark කරපු ගමන්), නැත්නම් සති ' + FW + ' ඉවර වුණ ගමන්, ඒ මාසේ ගාස්තුව ගෙවන්න ඕන වෙනවා. දිනය පහුවෙනකම් බලන් ඉන්න ඕන නැහැ. එතකොට ගෙවලා නැත්නම්, ඒ මාසේ ආපු <b>හැම සතියක්ම</b> (සති 1, 2 ත් එක්ක) "ගෙවන්නේ නැතුව ආපු සති" විදිහට ගණන් වැටෙනවා. උදා: සති 1, 2, 3 ආවා, ගෙව්වේ නැහැ = ගෙවන්නේ නැතුව සති 3ක් ආවා, ඒ නිසා Not paying list එකට වැටෙනවා.</p>' +
@@ -2725,6 +3016,7 @@ function renderAbout() {
   '<tr><td>පන්තියට ආවා, ගෙව්වේ නැහැ</td><td>☆</td></tr></tbody></table>' +
   '<p class="hint" style="margin-top:8px">Payments log එක පටන් ගන්න කලින් දාපු ගෙවීම් වල දිනය නැති නිසා ඒවා ★★★★ (වෙලාවට ගෙව්වා) කියලා ගණන් ගන්නවා.</p>' +
 
+  '<!--T:sheet|🗂|Settings & Sheet|theme, Sheet, batch, tips-->' +
   '<h4>📶 Internet නැතුව (Offline)</h4>' +
   '<p>GitHub එකෙන් iPhone එකට install කරපු app එක internet නැතුවත් open වෙනවා. අන්තිමට internet තිබ්බ වෙලාවේ data phone එකේ save වෙලා තියෙනවා. Offline ඉන්නකොට <b>attendance mark කරන එකයි, fees collect කරන එකයි</b> කලින් වගේම කරන්න පුළුවන්. ඒ වෙනස්කම් phone එකේ save වෙලා, උඩින් "Offline · වෙනස්කම් N" කියලා පේනවා. Internet ආපු ගමන් ඒවා ඉබේම Sheet එකට යනවා ("✔ All changes saved"). හැම වෙනස්කමකටම වෙනම අංකයක් තියෙන නිසා එකක්වත් දෙපාරක් save වෙන්නේ නැහැ. ළමයි add / delete / rename කරන්න internet ඕන.</p>' +
   '<h4>🎨 පෙනුම</h4>' +
@@ -2744,8 +3036,8 @@ function renderAbout() {
   '<ul><li>Analysis එක හරියට එන්න attendance හැම පන්ති දවසකම mark කරන්න.</li>' +
   '<li>ළමයාගේ නම වෙනස් කළොත් පරණ ගෙවීම් වල වෙලාවල් (rating) ඒ නමට ගැලපෙන්නේ නැහැ. නම් හැකි තරම් එක විදිහට තියාගන්න.</li>' +
   '<li>Dashboard එකේ පහළ දකුණු කෙළවරේ app version එක පේනවා (දැන් v' + (currentData && currentData.version || '') + ').</li></ul>' +
-  '</div>' +
-  '<div class="card wacard"><h3>📲 Teacher WhatsApp</h3>' +
+  '';
+  document.getElementById('aboutBody').innerHTML = aboutTiles(raw) + '<div class="card wacard"><h3>📲 Teacher WhatsApp</h3>' +
   '<div class="hint" style="margin:0 2px 10px">ළමයාගේ phone number එකක් නැති වෙලාවට reminder එක copy වෙලා open වෙන්නේ මේ number එකේ WhatsApp chat එක. Number එක හරි wa.me link එක හරි දාලා Save කරන්න (PIN එක ඕන).</div>' +
   '<div class="lbl2">Now</div><div class="wanow">' + WA_SVG + ' <b>' + esc(waPretty(teacherWa())) + '</b></div>' +
   '<div class="lbl2" style="margin-top:12px">New number or link</div>' +
@@ -2770,21 +3062,25 @@ function saveTeacherWa() {
 /* ---------- Yearly total: counts up from 0 the first time, then glows ---------- */
 let ypDone = false;
 function money2(n) { return Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+let ypRun = 0;
 function showYearly(v) {
   const el = document.getElementById('yp');
   const fmt = money2;
-  if (ypDone) { el.textContent = fmt(v); return; }
+  if (ypDone) { ypRun++; el.textContent = fmt(v); return; }   // a new choice stops the count-up
   ypDone = true;
+  const my = ++ypRun;
   el.textContent = '0.00';
   (function wait() {                                   // start when the loading screen has gone
+    if (my !== ypRun) return;
     if (!document.getElementById('splash').classList.contains('gone')) { setTimeout(wait, 100); return; }
     const t0 = performance.now(), dur = 1300;
     (function step(now) {
+      if (my !== ypRun) return;
       const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
       el.textContent = fmt(Math.round(v * e));
       if (p < 1) requestAnimationFrame(step);
       else {
-        el.textContent = fmt(currentData ? yearlyNow() : v);
+        el.textContent = fmt(HOME ? homeValue() : v);
         const box = el.parentNode;
         box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
       }
@@ -3043,6 +3339,7 @@ function toggleMany() {
   document.getElementById(manyMode ? 'names' : 'name').focus();
 }
 
+function nameKey(n) { return String(n).trim().toLowerCase().replace(/\s+/g, ' '); }
 function add() {
   const g = document.getElementById('grade').value.trim();
   const raw = manyMode ? document.getElementById('names').value.split(/\r?\n/)
@@ -3051,22 +3348,116 @@ function add() {
   const f = parseFeeInput(document.getElementById('fee').value);
   if (!names.length) { alert('Please enter the student name'); return; }
   if (f === null) { alert('Type a fee amount, or choose 1500 / Free'); return; }
-
+  const seen = {};
+  for (let i = 0; i < names.length; i++) {
+    const k = nameKey(names[i]);
+    if (seen[k]) { alert('"' + names[i] + '" is typed twice. Give them different names, for example "' + names[i] + ' A" and "' + names[i] + ' B".'); return; }
+    seen[k] = 1;
+  }
+  const dups = [];
+  if (g && currentData) names.forEach(function (n) {
+    const ex = currentData.students.filter(function (s) { return sameGrade(s.grade, g) && nameKey(s.name) === nameKey(n); });
+    if (ex.length) dups.push({ name: n, ex: ex[0] });
+  });
+  if (dups.length) { openDup(g, names, f, dups); return; }
+  doAdd(g, names, f, [], []);
+}
+function doAdd(g, names, f, renames, feeRows) {
   const b = document.getElementById('addBtn');
   b.disabled = true;
   b.textContent = 'Adding…';
-
   selectedRow = null;
   cStudentRow = null;
   picked = {};
-  const label = names.length > 1 ? 'Adding ' + names.length + ' students…' : 'Adding student…';
-  run(label, function (r) { r.addStudents(g, names, f); }, function () {
+  const label = names.length > 1 ? 'Adding ' + names.length + ' students…' : (names.length ? 'Adding student…' : 'Saving…');
+  run(label, function (r) { r.addWithResolve(g, names, f, renames, feeRows); }, function () {
     document.getElementById('name').value = '';
     document.getElementById('names').value = '';
     setFeeVal('fee', String(DEFAULT_FEE));   // back to the default 1500
     resetAddBtn();
     document.getElementById(manyMode ? 'names' : 'name').focus();
   });
+}
+
+/* ---------- Same name in the same class: keep both (Kasun A / Kasun B) or replace ---------- */
+let DUP = null;
+function classKeys(g) { return currentData.students.filter(function (s) { return sameGrade(s.grade, g); }).map(function (s) { return nameKey(s.name); }); }
+function suggestAB(base, g, pending) {
+  const used = {};
+  classKeys(g).concat(pending).forEach(function (k) { used[k] = 1; });
+  const out = { ex: base + ' A', nw: '' };
+  if (used[nameKey(base + ' A')]) out.ex = base;          // "A" is already taken: leave the old student's name alone
+  for (let c = 66; c <= 90; c++) {
+    const cand = base + ' ' + String.fromCharCode(c);
+    if (!used[nameKey(cand)]) { out.nw = cand; break; }
+  }
+  return out.nw ? out : { ex: base, nw: base + ' 2' };
+}
+function openDup(g, names, f, dups) {
+  const pending = names.map(nameKey);
+  DUP = { g: g, names: names, f: f, items: dups.map(function (d) {
+    const sg = suggestAB(d.name, g, pending);
+    return { name: d.name, ex: d.ex, choice: 'both', exNew: sg.ex, newNew: sg.nw };
+  }) };
+  drawDup();
+  document.getElementById('dupOverlay').classList.add('show');
+}
+function drawDup() {
+  document.getElementById('dupBody').innerHTML = DUP.items.map(function (it, i) {
+    const tot = it.ex.amounts.reduce(function (t, x) { return t + x; }, 0);
+    const opt = function (k, title, sub, inner) {
+      return '<div class="dopt' + (it.choice === k ? ' on' : '') + '" onclick="dupPick(' + i + ',\'' + k + '\')"><b>' + title + '</b><small>' + sub + '</small>' + (it.choice === k && inner ? inner : '') + '</div>';
+    };
+    return '<div class="dupitem"><h4>“' + esc(it.name) + '” is already in ' + esc(DUP.g) + '</h4>' +
+      '<div class="dsub">Existing: fee ' + (it.ex.free ? 'Free' : fmt(it.ex.fee)) + ' · paid so far LKR ' + money2(tot) + '</div>' +
+      opt('both', 'Keep both students', 'Give them different names so you can tell them apart.',
+        '<div class="dfields" onclick="event.stopPropagation()"><label>Old student will be called</label>' +
+        '<input type="text" value="' + esc(it.exNew) + '" oninput="DUP.items[' + i + '].exNew=this.value">' +
+        '<label>New student will be called</label>' +
+        '<input type="text" value="' + esc(it.newNew) + '" oninput="DUP.items[' + i + '].newNew=this.value"></div>') +
+      opt('replace', 'Replace the old one', 'Use the new fee for the existing student. Their payments and attendance stay. No second student is added.') +
+      opt('skip', 'Do not add this one', 'Leave everything as it is.') + '</div>';
+  }).join('');
+}
+function dupPick(i, k) { DUP.items[i].choice = k; drawDup(); }
+function closeDup() { document.getElementById('dupOverlay').classList.remove('show'); DUP = null; }
+function dupConfirm() {
+  try { dupConfirm_(); } catch (e) { if (e !== 0) throw e; }
+}
+function dupConfirm_() {
+  const D = DUP, g = D.g;
+  const keys = {};
+  classKeys(g).forEach(function (k) { keys[k] = (keys[k] || 0) + 1; });
+  const renames = [], feeRows = [], sub = {};
+  D.items.forEach(function (it) {
+    if (it.choice === 'both') {
+      const en = String(it.exNew).trim(), nn = String(it.newNew).trim();
+      if (!nn) { alert('Type a name for the new student.'); throw 0; }
+      if (en && nameKey(en) !== nameKey(it.ex.name)) {
+        renames.push({ row: it.ex.rowIndex, name: en });
+        keys[nameKey(it.ex.name)]--; keys[nameKey(en)] = (keys[nameKey(en)] || 0) + 1;
+      }
+      sub[nameKey(it.name)] = nn;
+    } else if (it.choice === 'replace') {
+      feeRows.push({ row: it.ex.rowIndex, name: it.ex.name });
+      sub[nameKey(it.name)] = null;
+    } else sub[nameKey(it.name)] = null;
+  });
+  const finalNames = [];
+  D.names.forEach(function (n) {
+    const k = nameKey(n);
+    const v = Object.prototype.hasOwnProperty.call(sub, k) ? sub[k] : n;
+    if (v) finalNames.push(v);
+  });
+  for (let i = 0; i < finalNames.length; i++) {
+    const k = nameKey(finalNames[i]);
+    if (keys[k] > 0) { alert('"' + finalNames[i] + '" is already used in this class. Please choose a different name.'); return; }
+    keys[k] = 1;
+  }
+  const names = finalNames;
+  closeDup();
+  if (!names.length && !feeRows.length && !renames.length) return;
+  doAdd(g, names, D.f, renames, feeRows);
 }
 
 function removeS(rowIndex) {
@@ -3234,12 +3625,14 @@ function sameGrade(a, b) {
 
 function renderCollect() {
   if (!currentData) return;
-  const nowM = pNow();
-
+  const vm = (VIEW.collect === null) ? pNow() : VIEW.collect, yearView = vm < 0, nowM = yearView ? pNow() : vm;
   let monthTotal = 0;
-  currentData.students.forEach(function (s) { monthTotal += s.amounts[nowM]; });
-  document.getElementById('cmLabel').textContent = 'Collected in ' + pLong(nowM);
+  currentData.students.forEach(function (s) {
+    if (yearView) s.amounts.forEach(function (a) { monthTotal += a; }); else monthTotal += s.amounts[nowM];
+  });
+  document.getElementById('cmLabel').textContent = yearView ? 'Collected · whole year' : 'Collected in ' + pLong(nowM);
   document.getElementById('cmVal').textContent = 'LKR ' + money2(monthTotal);
+  document.getElementById('cmSel').innerHTML = viewSel('collect', vm);
 
   const grades = allGrades();
   if (cGrade && !grades.some(function (g) { return sameGrade(g, cGrade); })) {
@@ -3257,19 +3650,39 @@ function renderCollect() {
   if (!cGrade) {
     // keep the old list while it slides closed
   } else {
-    const studs = currentData.students.filter(function (s) { return sameGrade(s.grade, cGrade); });
-    list.innerHTML = studs.map(function (s) {
+    const all = currentData.students.filter(function (s) { return sameGrade(s.grade, cGrade); });
+    const stOf = function (s) {
       const a = s.amounts[nowM];
-      let tg = '<span class="tag due">Due</span>';
-      if (s.free) tg = '<span class="tag free">Free</span>';
-      else if (a > 0 && a >= s.fee) tg = '<span class="tag paid">Paid</span>';
-      else if (a > 0) tg = '<span class="tag part">' + fmt(a) + ' paid</span>';
+      return s.free ? 'free' : (a > 0 && a >= s.fee ? (a > s.fee ? 'over' : 'paid') : (a > 0 ? 'part' : 'due'));
+    };
+    const f = VIEW.cfilter;
+    const studs = (yearView || f === 'all') ? all : all.filter(function (s) {
+      const k = stOf(s);
+      return f === 'paid' ? (k === 'paid' || k === 'over') : (k === 'due' || k === 'part');
+    });
+    const bar = yearView ? '' : '<div class="cfilt">' +
+      '<button class="' + (f === 'all' ? 'on' : '') + '" onclick="setCFilter(\'all\')">All</button>' +
+      '<button class="' + (f === 'paid' ? 'on' : '') + '" onclick="setCFilter(\'paid\')">Paid' + SI_PAID + '</button>' +
+      '<button class="' + (f === 'due' ? 'on' : '') + '" onclick="setCFilter(\'due\')">Due' + SI_DUE + '</button></div>';
+    list.innerHTML = bar + (studs.length ? studs.map(function (s) {
+      const a = s.amounts[nowM];
+      let tg = tagDue();
+      if (yearView) {
+        const n = s.amounts.filter(function (x) { return x > 0 && x >= s.fee; }).length, tot = s.amounts.reduce(function (t, x) { return t + x; }, 0);
+        tg = s.free ? '<span class="tag free">Free</span>' : (n ? '<span class="tag paid">' + n + ' month' + (n === 1 ? '' : 's') + SI_PAID + '</span>' : tagDue());
+      } else {
+        const k = stOf(s);
+        if (k === 'free') tg = '<span class="tag free">Free</span>';
+        else if (k === 'over') tg = '<span class="tag bad">Paid twice?' + SI_PAID + '</span>';
+        else if (k === 'paid') tg = tagPaid();
+        else if (k === 'part') tg = '<span class="tag part">' + fmt(a) + ' paid' + SI_PAID + '</span>';
+      }
       return '<div class="sitem' + (s.rowIndex === cStudentRow ? ' on' : '') + '"' +
         (s.free ? ' style="cursor:default"' : ' onclick="pickStudent(' + s.rowIndex + ')"') + '>' +
         '<div class="av">' + esc(initials(s.name)) + '</div>' +
         '<div class="sinfo"><div class="sname">' + esc(s.name) + '</div>' +
-        '<div class="ssub">' + (s.free ? 'Free card' : 'Fee ' + fmt(s.fee)) + '</div></div>' + tg + '</div>';
-    }).join('');
+        '<div class="ssub">' + (s.free ? 'Free card' : 'Fee ' + fmt(s.fee) + (yearView ? ' · paid LKR ' + money2(s.amounts.reduce(function (t, x) { return t + x; }, 0)) : '')) + '</div></div>' + tg + '</div>';
+    }).join('') : '<div class="empty" style="padding:10px">No students here for ' + esc(pLong(nowM)) + '.</div>');
   }
 
   const box = document.getElementById('cbox');
@@ -3286,7 +3699,7 @@ function renderCollect() {
         return '<option value="' + i + '">' + pLong(i) + '</option>';
       }).join('');
       msel.value = String(nowM);
-      msel.onchange = fillAmount;
+      msel.onchange = function () { fillAmount(); drawCollectMonth(); };
     }
   }
 
@@ -3344,7 +3757,7 @@ function pickStudent(rowIndex) {
   cStudentRow = (cStudentRow === rowIndex) ? null : rowIndex;
   renderCollect();
   if (cStudentRow) {
-    fillAmount();
+    pickCollectMonth();
     const b = document.getElementById('cbox');
     b.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
@@ -3353,7 +3766,31 @@ function pickStudent(rowIndex) {
 function resetCollectBtn() {
   const b = document.getElementById('cBtn');
   b.disabled = false;
-  b.textContent = '✔ Collected';
+  drawCollectMonth();
+}
+// The first month from now that is not fully paid (Dec paid -> Jan). Used when a student is picked.
+function nextUnpaidMonth(s) {
+  for (let m = pNow(); m < NM(); m++) if (!(s.amounts[m] >= s.fee && s.fee > 0)) return m;
+  return pNow();
+}
+// Say clearly which month the money goes to, on the button and in a note
+function drawCollectMonth() {
+  const b = document.getElementById('cBtn'), note = document.getElementById('cMonthNote');
+  const msel = document.getElementById('cMonth');
+  if (!msel.options.length || b.disabled) return;
+  const m = Number(msel.value), now = pNow();
+  b.textContent = '✔ Collected for ' + pLong(m);
+  note.textContent = m > now ? '⏩ Paying in advance for ' + pLong(m)
+                   : m < now ? '⏪ Paying for a past month: ' + pLong(m)
+                   : '';
+}
+function pickCollectMonth() {
+  const st = cStudentRow ? findStudent(cStudentRow) : null;
+  const msel = document.getElementById('cMonth');
+  if (!st || !msel.options.length) return;
+  msel.value = String(nextUnpaidMonth(st));
+  fillAmount();
+  drawCollectMonth();
 }
 
 function collect() {
@@ -3365,6 +3802,7 @@ function collect() {
   if (!amt || amt <= 0) { alert('Enter the amount'); return; }
   const m = Number(document.getElementById('cMonth').value);
   if (!overpayOk(st, m, amt)) return;
+  if (m !== pNow() && !confirm('Save LKR ' + money2(amt) + ' for ' + st.name + ' in ' + pLong(m).toUpperCase() + '?\n\n(This month is ' + pLong(pNow()) + '.)')) return;
 
   b.disabled = true;
   b.textContent = 'Saving…';
@@ -3807,6 +4245,7 @@ function renderAll() {
     chips || '<div class="empty" style="padding:8px">No classes yet. Add students on the Dashboard tab.</div>';
 
   document.getElementById('allPeriod').textContent = 'Class period: ' + pLong(0) + ' - ' + pLong(NM() - 1);
+  document.getElementById('allMonthSel').innerHTML = '<span class="lbl2">Show</span>' + viewSel('all', VIEW.all);
 
   const body = document.getElementById('allBody');
   accSet('allAcc', allGrade);
@@ -3847,10 +4286,11 @@ function renderAll() {
   if (curP >= 0 && curP < NM() && months.indexOf(curP) === -1) months.push(curP);
   months.sort(function (a, b) { return b - a; });   // newest month first
 
-  if (!months.length) {
+  if (!months.length && VIEW.all < 0) {
     body.innerHTML = '<div class="card empty">No attendance marked in this class period for this class.</div>';
     return;
   }
+  const shown = VIEW.all >= 0 ? [VIEW.all] : months;
 
   allStuds = studs;
   const showGrade = allGrade === '*';
@@ -3863,7 +4303,25 @@ function renderAll() {
   const editHint = allEdit
     ? '<p class="hint">Edit mode: tap an empty box (+) to add a mark, tap a ✔ to remove that week\'s mark, or tick students on the left and tap 🗑 Clear marks to remove all their marks in that month. Tap ✔ Done when finished.</p>'
     : '';
-  body.innerHTML = editHint + legend + months.map(function (m) {
+  let summary = '';
+  if (VIEW.all < 0 && months.length) {
+    const asc = months.slice().sort(function (a, b) { return a - b; });
+    summary = '<div class="card wrap"><h3 style="padding:14px 14px 0">Whole year · weeks came</h3><div class="mscroll"><table class="atbl"><thead><tr><th>Name</th>' +
+      (showGrade ? '<th>Class</th>' : '') + asc.map(function (m) { return '<th>' + esc(currentData.months[m]) + '</th>'; }).join('') + '<th>Total</th></tr></thead><tbody>' +
+      studs.map(function (s) {
+        const key = attKey(s);
+        let tot = 0;
+        const cells = asc.map(function (m) {
+          const n = Object.keys((byMonth[m] && byMonth[m].pres[key]) || {}).length;
+          tot += n;
+          return '<td>' + (n || '–') + '</td>';
+        }).join('');
+        return '<tr' + (s.free ? ' class="freerow"' : '') + '><td class="nm">' + esc(s.name) + '</td>' +
+          (showGrade ? '<td class="cls"><span class="pill" style="color:' + classColour(s.grade)[0] + ';background:' + classColour(s.grade)[1] + '">' + esc(s.grade || '-') + '</span></td>' : '') +
+          cells + '<td class="tot">' + tot + '</td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+  }
+  body.innerHTML = editHint + legend + summary + shown.map(function (m) {
     const bm = byMonth[m] || { days: {}, pres: {} };
     const ymd = pYM(m), mName = MONTH_LONG[ymd.m].slice(0, 3);
     const weeks = Math.ceil(new Date(ymd.y, ymd.m + 1, 0).getDate() / 7);   // 4 or 5
@@ -3934,7 +4392,7 @@ function renderAll() {
 }
 
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape') { closeBox(); closeRename(); closeFee(); closePinBox(); closePalette(); closeMark(); }
+  if (e.key === 'Escape') { closeBox(); closeRename(); closeFee(); closePinBox(); closePalette(); closeMark(); txClose(); closeReset(); }
   if (e.key === 'Enter') {
     const id = document.activeElement && document.activeElement.id;
     if (['grade', 'name', 'fee'].indexOf(id) !== -1) add();
@@ -3951,6 +4409,739 @@ function drawYear() {
 }
 drawYear();
 setInterval(drawYear, 60 * 60 * 1000);   // re-check every hour, so it flips on 1 January
+
+
+/* ---------- About: category tiles (tap a tile to open it, tap again to close) ---------- */
+let ABOUT_OPEN = null;
+const FEATURES_HTML =
+  '<ul><li><b>ළමයි සහ ගාස්තු</b>: ළමයි add / delete / පන්තිය මාරු කිරීම, ගාස්තුව 1500 / Free / ඕන මුදලක්, එකපාර ගොඩක් ළමයි තෝරලා වෙනස් කිරීම.</li>' +
+  '<li><b>ගෙවීම්</b>: මාසෙන් මාසෙට ගෙවීම්, කොටසක් ගෙවුවොත් එකතු වීම, "Mark fully paid", Payments log එකේ දිනය/වෙලාව.</li>' +
+  '<li><b>මාස තේරීම</b>: Dashboard, Paid Months, Collect, Att. All වල Whole year හෝ එක මාසයක් තෝරලා බලන්න පුළුවන්.</li>' +
+  '<li><b>Attendance</b>: පන්තියෙන් පන්තිය mark කිරීම, Att. All එකේ සති/මාස අනුව ✔ සහ ගෙවලා නැති අයට රතු පාට.</li>' +
+  '<li><b>Analysis</b>: ලැබුණු මුදල, chart එක, ගෙවීම් තත්ත්වය, තරු rating, ගෙවන්නේ නැති අය, සිංහල/English.</li>' +
+  '<li><b>Search</b> සහ ළමයාගේ පිටුව, phone number, WhatsApp reminder.</li>' +
+  '<li><b>ආරක්ෂාව</b>: PIN එක, දින 30ක් unlock, delete වලට PIN.</li>' +
+  '<li><b>පෙනුම</b>: පාට theme 7ක්, dark / light, Aa✎ බොත්තමෙන් ඕන text එකක් වෙනස් කිරීම.</li>' +
+  '<li><b>Share</b>: app එක WhatsApp වලින් අලුත් කෙනෙක්ට යවන්න පුළුවන්. එයාගේ දත්ත එයාගේම Sheet එකේ.</li></ul>';
+function aboutTiles(raw) {
+  const parts = raw.split('<!--T:').slice(1).map(function (x) {
+    const e = x.indexOf('-->'), m = x.slice(0, e).split('|');
+    return { id: m[0], ic: m[1], ti: m[2], sub: m[3], html: x.slice(e + 3) };
+  });
+  const T = [{ id: 'feat', ic: '⭐', ti: 'Features', sub: 'මේ app එකේ තියෙන දේවල්', html: '<h4>⭐ මේ app එකේ features</h4>' + FEATURES_HTML }];
+  parts.forEach(function (p) {
+    if (SHARE && p.id === 'sheet') p.html = p.html.replace(/<h4>📶[\s\S]*?(?=<h4>)/, '');
+    T.push(p);
+  });
+  T.push({ id: 'txt', ic: '✏️', ti: 'Edit texts', sub: 'ඕන text එකක් වෙනස් කරන්න', html: aboutTextHtml() });
+  T.push({ id: 'share', ic: '📤', ti: 'Share app', sub: 'අලුත් කෙනෙක්ට යවන්න', html: aboutShareHtml() });
+  if (SHARE) T.push({ id: 'acct', ic: '👤', ti: 'My account', sub: 'PIN, batch, Sheet', html: aboutAcctHtml() });
+  if (SHARE && ST) {
+    T.push({ id: 'subs', ic: '⭐', ti: 'Subscription', sub: 'Plans and Premium', html: subTileHtml() });
+    T.push({ id: 'news', ic: '🆕', ti: "What's new", sub: 'Update notes', html: whatsNewTileHtml() });
+    if (ST.isOwner) T.push({ id: 'own', ic: '👑', ti: 'Owner panel', sub: 'People, payments, plans', html: '<p>Approve people, see payments and usage, edit plans and update notes.</p><button class="abtn pri" onclick="admOpen()">Open the Owner panel</button>' });
+  }
+  T.push({ id: 'resp', ic: '⚖️', ti: 'Responsibility', sub: 'වගකීම', html: aboutRespHtml() });
+  const cur = T.filter(function (t) { return t.id === ABOUT_OPEN; })[0];
+  return '<div class="atiles">' + T.map(function (t) {
+    return '<button class="atile' + (t.id === ABOUT_OPEN ? ' on' : '') + '" onclick="aboutOpen(\'' + t.id + '\')"><span class="ti">' + t.ic + '</span><b>' + esc(t.ti) + '</b><small>' + esc(t.sub) + '</small></button>';
+  }).join('') + '</div>' +
+  (cur ? '<div class="card guide apanel"><div class="ph"><h3>' + cur.ic + ' ' + esc(cur.ti) + '</h3><button onclick="aboutOpen(null)">✕ Close</button></div>' + cur.html + '</div>' : '');
+}
+function aboutOpen(id) {
+  ABOUT_OPEN = (id === ABOUT_OPEN) ? null : id;
+  renderAbout();
+  if (ABOUT_OPEN) { const a = document.querySelector('.apanel'); if (a) a.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+}
+function aboutTextHtml() {
+  return '<p>App එකේ තියෙන ඕන text එකක් (බොත්තම්, මාතෘකා, ලියලා තියෙන දේවල්) ඔයාට කැමති විදියට වෙනස් කරගන්න පුළුවන්.</p>' +
+    '<ul><li>උඩ තියෙන <b>Aa✎</b> බොත්තම ඔබන්න. උඩින් පාට තීරුවක් ඇවිත් Text edit ON කියලා පෙන්නනවා.</li>' +
+    '<li>වෙනස් කරන්න ඕන text එක <b>ටිකක් වෙලා ඔබාගෙන</b> (hold කරලා) ඉන්න. පෙට්ටියක් ඇවිත් අලුත් text එක type කරන්න දෙනවා.</li>' +
+    '<li><b>Save</b> කළාම ඒ විදියටම save වෙනවා. App එක ආයෙත් open කළත් ඒ text එකම තියෙනවා. <b>Back to the original text</b> එකෙන් පරණ text එකම ආපහු එනවා.</li>' +
+    '<li>ළමයින්ගේ නම්, ගාණ වගේ දත්ත මේකෙන් වෙනස් කරන්න බැහැ. ඒවා වෙනස් කරන්න Dashboard එකේ ✏️ Edit පාවිච්චි කරන්න.</li>' +
+    '<li>Aa✎ ආයෙත් ඔබලා Text edit ඉවර කරන්න.</li></ul>' +
+    '<button class="abtn pri" onclick="toggleTextEdit();aboutOpen(null)">Aa✎ Text edit ON කරන්න</button>';
+}
+function aboutRespHtml() {
+  return '<p>මේ app එක පාවිච්චි කරන කෙනා තමයි තමන් <b>දාන දත්ත, කරන වෙනස්කම්, ගණන් හැදීම් සහ ගෙවීම් වාර්තා</b> වලට වග කියන්න ඕන.</p>' +
+    '<ul><li>ළමයි add කිරීම, ගාස්තු, ගෙවීම්, attendance, delete කිරීම්, ඒ හැමදේම හරිද කියලා බලාගන්න ඔයාගේ වගකීම.</li>' +
+    '<li>දත්ත තියෙන්නේ ඔයාගේම Google Sheet එකේ. Sheet එක backup කරගන්න, PIN එක වෙන කාටවත් කියන්න එපා.</li>' +
+    '<li>App එක හදපු කෙනා දත්ත නැති වීම්, වැරදි ගණන්, ඒ නිසා වෙන පාඩු වලට වග කියන්නේ නැහැ.</li>' +
+    '<li>Google Sheet එකේ තියෙන Backup tabs සහ Google Drive එකේ version history පාවිච්චි කරලා පරණ දත්ත ආපහු ගන්න පුළුවන්.</li></ul>';
+}
+function shareUrl() { return (currentData && currentData.shareUrl) || storeGet('cf_share_url') || ''; }
+function shareMsg(u) {
+  return '📚 *Class Fees* · පන්ති ගාස්තු app එක\n' +
+    'පන්තියේ ගාස්තු, ළමයින්ගේ ගෙවීම් සහ පැමිණීම ලේසියෙන් බලාගන්න:\n\n' +
+    '1️⃣ මේ link එක open කරන්න:\n' + u + '\n' +
+    '2️⃣ ඔයාගේ Google account එකෙන් Allow කරන්න ("Google hasn\'t verified" කිව්වොත් Advanced → Go to Class Fees ඔබන්න)\n' +
+    '3️⃣ නම, WhatsApp number, email සහ PIN එකක් (ඉලක්කම් 4) දීලා Register වෙන්න\n' +
+    '4️⃣ ඔයාගේම Google Drive එකේ Sheet එකක් ඉබේම හැදෙනවා. ඔයාගේ දත්ත තියෙන්නේ ඒකේ විතරයි\n' +
+    '5️⃣ ළමයි add කරලා, Collect / Attend tabs වලින් ගෙවීම් සහ පැමිණීම mark කරන්න\n\n' +
+    '📲 iPhone: Safari → Share → Add to Home Screen';
+}
+function aboutShareHtml() {
+  const u = shareUrl();
+  let h = '<p>මේ app එක වෙන කෙනෙක්ට (sir කෙනෙක්ට, miss කෙනෙක්ට) යවන්න පුළුවන්. ඒ යන්නේ <b>හිස් app එක</b> විතරයි. ඔයා දාපු ළමයි, ගෙවීම්, නම්, ඔයාගේ Sheet එකේ කිසිම දෙයක් යන්නේ නැහැ.</p>' +
+    '<ul><li>අලුත් කෙනා link එක open කරලා Google එකෙන් Allow කරලා, නම / WhatsApp / email / PIN දීලා Register වෙනවා.</li>' +
+    '<li>එතකොට එයාගේම Google Drive එකේ අලුත් Sheet එකක් ඉබේම හැදෙනවා. එයාගේ දත්ත ඔක්කොම තියෙන්නේ ඒකේ.</li>' +
+    '<li>ඔයාගේ GitHub එකට හෝ Sheet එකට එයාට කිසිම සම්බන්ධයක් නැහැ. ඉස්සරහට app එක update කළොත් එයාලටත් ඉබේම update වෙනවා.</li></ul>';
+  if (!u) {
+    h += '<div class="hint" style="margin:8px 2px">Share edition එකේ web app link එක (script.google.com/…/exec) මෙතන paste කරලා Save කරන්න. එක පාරක් විතරයි.</div>' +
+      '<input id="shUrl" type="text" placeholder="https://script.google.com/macros/s/…/exec" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)">' +
+      '<button class="abtn pri" onclick="saveShareUrl()">Save link</button>';
+  } else {
+    h += '<div class="lbl2">යවන්න තියෙන message එක</div><div class="sharetxt">' + esc(shareMsg(u)) + '</div>' +
+      '<button class="abtn wa" onclick="shareWA()">' + WA_SVG + ' WhatsApp වලින් share කරන්න</button>' +
+      '<button class="abtn" onclick="shareCopy()">📋 Message එක copy කරන්න</button>' +
+      (SHARE ? '' : '<button class="abtn" onclick="storeDel(\'cf_share_url\');aboutOpen(\'share\')" style="font-weight:500;color:var(--muted)">Link එක වෙනස් කරන්න</button>');
+  }
+  return h;
+}
+function saveShareUrl() {
+  const v = (document.getElementById('shUrl').value || '').trim();
+  if (!/^https:\/\/script\.google\.com\/.+\/exec/.test(v)) { alert('That is not a web app link. It looks like https://script.google.com/macros/s/…/exec'); return; }
+  storeSet('cf_share_url', v);
+  renderAbout();
+}
+function shareWA() { const u = shareUrl(); if (u) window.open('https://wa.me/?text=' + encodeURIComponent(shareMsg(u)), '_blank'); }
+function shareCopy() { const u = shareUrl(); if (u) copyText(shareMsg(u), function () { toast('✔ Message copied', 'ok'); }); }
+function aboutAcctHtml() {
+  const P = (currentData && currentData.profile) || {};
+  return '<p><b>' + esc(P.name || '') + '</b>' + (P.teacher ? ' · ' + esc(P.teacher) : '') + '<br><span style="color:var(--muted)">' + esc(P.email || '') + '</span></p>' +
+    '<h4>🔑 PIN එක වෙනස් කරන්න</h4>' +
+    '<input id="acOld" type="password" inputmode="numeric" maxlength="4" placeholder="දැන් තියෙන PIN" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);margin-bottom:8px">' +
+    '<input id="acNew" type="password" inputmode="numeric" maxlength="4" placeholder="අලුත් PIN (ඉලක්කම් 4)" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)">' +
+    '<button class="abtn pri" onclick="acChangePin()">PIN එක වෙනස් කරන්න</button>' +
+    '<p class="hint">PIN එක අමතක වුණොත් PIN screen එකේ "Forgot PIN?" ඔබන්න. Register වෙද්දි දුන්න email එකට code එකක් එනවා.</p>' +
+    '<h4>🗓 අලුත් batch එකක්</h4>' +
+    '<p>මාසයක් තෝරලා PIN එක දීලා Save කළාම මාස 13ක batch එක ඒ මාසෙන් පටන් ගන්නවා. පරණ Sheet එකේ Backup copy එකක් ඉබේම හැදෙනවා.</p>' +
+    '<div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><select id="acMonth" class="vsel">' + monthNameOpts() + '</select><select id="acYear" class="vsel">' + yearOpts() + '</select></div>' +
+    '<input id="acPin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);margin-top:8px">' +
+    '<button class="abtn" onclick="acPeriod()">Batch එක මාරු කරන්න</button>' +
+    '<h4>📊 ඔයාගේ Google Sheet එක</h4><button class="abtn" onclick="acOpenSheet()">Sheet එක open කරන්න</button>';
+}
+function monthNameOpts() { return MONTH_LONG.map(function (m, i) { return '<option value="' + (i + 1) + '"' + (i === new Date().getMonth() ? ' selected' : '') + '>' + m + '</option>'; }).join(''); }
+function yearOpts() { const y = new Date().getFullYear(); let o = ''; for (let i = y - 1; i <= y + 2; i++) o += '<option' + (i === y ? ' selected' : '') + '>' + i + '</option>'; return o; }
+function acChangePin() {
+  const o = document.getElementById('acOld').value, n = document.getElementById('acNew').value;
+  if (!/^\d{4}$/.test(n)) { alert('The new PIN must be 4 digits.'); return; }
+  showLoader('Saving…');
+  google.script.run.withSuccessHandler(function () { hideLoader(); document.getElementById('acOld').value = ''; document.getElementById('acNew').value = ''; toast('✔ PIN changed', 'ok'); })
+    .withFailureHandler(function (e) { hideLoader(); alert(e && e.message ? e.message : e); }).changePin(o, n);
+}
+function acPeriod() {
+  const m = Number(document.getElementById('acMonth').value), y = Number(document.getElementById('acYear').value), pin = document.getElementById('acPin').value;
+  if (!confirm('Start the new batch from ' + MONTH_LONG[m - 1] + ' ' + y + '?\n\nA backup copy of your Sheet is made first.')) return;
+  showLoader('Setting up the new batch…');
+  google.script.run.withSuccessHandler(function () { hideLoader(); location.reload(); })
+    .withFailureHandler(function (e) { hideLoader(); alert(e && e.message ? e.message : e); }).setPeriod(y, m, pin);
+}
+function acOpenSheet() {
+  google.script.run.withSuccessHandler(function (u) { window.open(u, '_blank'); })
+    .withFailureHandler(function (e) { alert(e && e.message ? e.message : e); }).getSheetUrl();
+}
+
+/* ---------- Edit any text: hold a text while Aa✎ is ON ---------- */
+const TX = { map: {}, on: false };
+try { TX.map = JSON.parse(storeGet('cf_texts') || '{}') || {}; } catch (e) { TX.map = {}; }
+const TX_SKIP = '#tbl tbody td, .sname, .who, .nm, .av, .pill, script, style, textarea, input, select, .pad, #teOverlay, #dupOverlay, #splash, #reg, #tedBar, #stuName, .sharetxt, [data-noedit]';
+const TX_ORIG = new WeakMap();
+function txApplyNode(n) {
+  const cur = n.nodeValue, tt = cur.trim();
+  if (!tt || /^[\d\s.,:\/+\-–%]+$/.test(tt)) return;
+  let o = TX_ORIG.get(n);
+  if (o !== undefined && tt !== o && tt !== TX.map[o]) o = undefined;     // the app changed this text by itself
+  if (o === undefined) o = tt;
+  const want = TX.map[o];
+  const target = (want != null && want !== '') ? want : o;
+  if (tt !== target) n.nodeValue = cur.replace(tt, function () { return target; });
+  if (target !== o) TX_ORIG.set(n, o); else TX_ORIG.delete(n);
+}
+function txWalk(root) {
+  const w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+    const pe = n.parentElement;
+    if (!pe || pe.closest(TX_SKIP)) return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;
+  } });
+  const list = [];
+  while (w.nextNode()) list.push(w.currentNode);
+  list.forEach(txApplyNode);
+}
+function txFromServer(str) {
+  if (storeGet('cf_texts_dirty') === '1') return;
+  const nv = String(str || ''), cur = storeGet('cf_texts') || '';
+  if (!nv || nv === cur) return;
+  try { TX.map = JSON.parse(nv) || {}; storeSet('cf_texts', nv); setTimeout(function () { txWalk(); }, 0); } catch (e) {}
+}
+function txPersist() {
+  const j = JSON.stringify(TX.map);
+  storeSet('cf_texts', j);
+  storeSet('cf_texts_dirty', '1');
+  try {
+    srv().withSuccessHandler(function () { storeDel('cf_texts_dirty'); }).withFailureHandler(function () {}).saveTexts(j);
+  } catch (e) {}
+}
+let txT = null;
+new MutationObserver(function () {
+  clearTimeout(txT);
+  txT = setTimeout(function () { if (Object.keys(TX.map).length) txWalk(); }, 70);
+}).observe(document.body, { childList: true, subtree: true });
+if (Object.keys(TX.map).length) setTimeout(txWalk, 0);
+
+function toggleTextEdit() {
+  TX.on = !TX.on;
+  document.body.classList.toggle('tedit', TX.on);
+  document.querySelectorAll('.tedbtn').forEach(function (b) { b.classList.toggle('on', TX.on); });
+  if (!TX.on) txClose();
+  toast(TX.on ? '✎ Text edit ON · hold any text' : 'Text edit finished', 'ok');
+}
+let txNode = null, txOrig = '', txPress = null, txPressT = null, txBlockUntil = 0;
+function txNodeAt(x, y, el) {
+  let n = null;
+  try {
+    if (document.caretPositionFromPoint) { const p = document.caretPositionFromPoint(x, y); n = p && p.offsetNode; }
+    else if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(x, y); n = r && r.startContainer; }
+  } catch (e) {}
+  if (!n || n.nodeType !== 3 || !n.nodeValue.trim()) {
+    n = null;
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) { if (w.currentNode.nodeValue.trim()) { n = w.currentNode; break; } }
+  }
+  return n;
+}
+function txOpen(x, y, el) {
+  const n = txNodeAt(x, y, el);
+  if (!n || !n.parentElement) return;
+  if (n.parentElement.closest(TX_SKIP) || /^[\d\s.,:\/+\-–%]+$/.test(n.nodeValue.trim())) {
+    toast('That is your data. Change it with ✏️ Edit on the Dashboard.', 'ok'); return;
+  }
+  txNode = n;
+  txOrig = TX_ORIG.has(n) ? TX_ORIG.get(n) : n.nodeValue.trim();
+  document.getElementById('teOrig').textContent = 'Original: ' + txOrig;
+  document.getElementById('teInput').value = n.nodeValue.trim();
+  document.getElementById('teOverlay').classList.add('show');
+  txBlockUntil = Date.now() + 700;
+  if (navigator.vibrate) navigator.vibrate(25);
+}
+function txClose() { document.getElementById('teOverlay').classList.remove('show'); txNode = null; }
+function txSave() {
+  const v = document.getElementById('teInput').value.trim();
+  if (!txNode) { txClose(); return; }
+  if (!v || v === txOrig) delete TX.map[txOrig]; else TX.map[txOrig] = v;
+  txClose(); txPersist(); txWalk();
+  toast('✔ Text saved', 'ok');
+}
+function txReset() { if (txNode) { delete TX.map[txOrig]; txClose(); txPersist(); txWalk(); toast('Original text is back', 'ok'); } }
+document.addEventListener('pointerdown', function (e) {
+  if (!TX.on || e.target.closest('#teOverlay, #lock, input, textarea, select, #tedBar')) return;
+  txPress = { x: e.clientX, y: e.clientY, el: e.target };
+  clearTimeout(txPressT);
+  txPressT = setTimeout(function () { if (txPress) { txOpen(txPress.x, txPress.y, txPress.el); txPress = null; } }, 550);
+}, true);
+document.addEventListener('pointermove', function (e) {
+  if (txPress && (Math.abs(e.clientX - txPress.x) > 10 || Math.abs(e.clientY - txPress.y) > 10)) { clearTimeout(txPressT); txPress = null; }
+}, true);
+['pointerup', 'pointercancel'].forEach(function (ev) { document.addEventListener(ev, function () { clearTimeout(txPressT); txPress = null; }, true); });
+document.addEventListener('click', function (e) { if (TX.on && Date.now() < txBlockUntil && !e.target.closest('#teOverlay')) { e.preventDefault(); e.stopPropagation(); } }, true);
+document.addEventListener('contextmenu', function (e) { if (TX.on) e.preventDefault(); });
+// no pinch zoom on iPhone
+['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) { document.addEventListener(ev, function (e) { e.preventDefault(); }); });
+
+/* ---------- Shared edition: register, sign in, forgot PIN ---------- */
+function fillRegSelects() {
+  document.getElementById('rgMonth').innerHTML = monthNameOpts();
+  document.getElementById('rgYear').innerHTML = yearOpts();
+}
+/* ---------- Shared edition: approval, subscription, owner panel ---------- */
+let ST = null, MD_DONE = null, SUB_SEL = null, SUB_MSG = '';
+function waLink(num, text) { return 'https://wa.me/' + String(num).replace(/\D/g, '') + '?text=' + encodeURIComponent(text); }
+function dt(ms) {
+  if (!ms) return '-';
+  const d = new Date(ms), p = function (n) { return ('0' + n).slice(-2); };
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function dday(ms) { return ms ? dt(ms).slice(0, 10) : '-'; }
+function errMsg(e) { return String((e && e.message) || e).replace(/^Error:\s*/, ''); }
+function openModal(html, done) {
+  MD_DONE = done || null;
+  document.getElementById('mdlBox').innerHTML = html;
+  document.getElementById('mdl').classList.add('show');
+}
+function closeModal() {
+  document.getElementById('mdl').classList.remove('show');
+  const cb = MD_DONE; MD_DONE = null;
+  if (cb) setTimeout(cb, 150);
+}
+
+function loadStatus() {
+  google.script.run.withSuccessHandler(function (st) { ST = st; routeStatus(); })
+    .withFailureHandler(function (e) { splashHideNow(); alert('Could not start the app: ' + errMsg(e)); }).getStatus();
+}
+function shareBoot() {
+  pinOpen = false;
+  document.getElementById('lock').classList.add('hidden');
+  loadStatus();
+}
+function routeStatus() {
+  const st = ST;
+  document.getElementById('reg').classList.remove('show');
+  document.getElementById('gate').classList.remove('show');
+  if (st.status === 'none' || st.status === 'owner') {
+    fillRegSelects();
+    document.getElementById('rgOwner').style.display = st.isOwner ? '' : 'none';
+    splashHideNow();
+    document.getElementById('reg').classList.add('show');
+    return;
+  }
+  if (st.status !== 'approved') { showGate(); splashHideNow(); return; }
+  UNLOCK_KEY = UNLOCK_BASE + '_' + st.uid;
+  const until = Number(storeGet(UNLOCK_KEY));
+  if (until && until > Date.now()) {
+    pinOpen = false;
+    document.getElementById('lock').classList.add('hidden');
+    if (!appStarted) setTimeout(startApp, 0);
+  } else {
+    pinOpen = true;
+    document.getElementById('lock').classList.remove('hidden');
+    drawDots();
+    splashHideNow();
+  }
+}
+function showGate() {
+  const st = ST, S = st.settings, P = st.profile || {};
+  const m = {
+    pending:   ['⏳', 'Waiting for approval', S.pendingMsg],
+    rejected:  ['✖', 'Request not approved', S.rejectMsg],
+    suspended: ['⏸', 'Account paused', S.suspendMsg]
+  }[st.status] || ['⏳', 'Waiting', ''];
+  let h = '<h1>' + m[0] + ' ' + m[1] + '</h1><p class="sub">' + esc(m[2]) + '</p>';
+  if (S.subWa) h += '<button class="abtn wa" onclick="gateWa()">' + WA_SVG + ' Message the owner on WhatsApp</button>';
+  h += '<button class="abtn pri" onclick="gateCheck()">↻ Check again</button>' +
+       '<p class="hint" style="text-align:center;margin-top:14px">The app opens here as soon as the owner approves you.</p>';
+  document.getElementById('gateBody').innerHTML = h;
+  document.getElementById('gate').classList.add('show');
+}
+function gateWa() {
+  const st = ST, P = st.profile || {};
+  window.open(waLink(st.settings.subWa, 'Class Fees - please approve my request.\nGoogle account: ' + (P.email || '') + '\nThank you!'), '_blank');
+}
+function gateCheck() { loadStatus(); }
+
+function doRegister() {
+  const g = function (id) { return document.getElementById(id).value.trim(); };
+  const err = document.getElementById('rgErr');
+  err.textContent = '';
+  const p = { name: g('rgName'), teacher: g('rgTeacher'), wa: g('rgWa'), email: g('rgEmail'), pin: g('rgPin'),
+              sm: Number(g('rgMonth')), sy: Number(g('rgYear')) };
+  if (!p.name) { err.textContent = 'Please type your name.'; return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) { err.textContent = 'Please type a correct email.'; return; }
+  if (p.wa.replace(/\D/g, '').length < 9) { err.textContent = 'Please type your WhatsApp number.'; return; }
+  if (!/^\d{4}$/.test(p.pin)) { err.textContent = 'The PIN must be 4 digits.'; return; }
+  if (p.pin !== g('rgPin2')) { err.textContent = 'The two PINs are not the same.'; return; }
+  if (!document.getElementById('rgAgree').checked) { err.textContent = 'Please tick the box to continue.'; return; }
+  const b = document.getElementById('rgBtn');
+  b.disabled = true; b.textContent = 'Sending…';
+  google.script.run.withSuccessHandler(function (st) {
+    b.disabled = false; b.textContent = 'Send request';
+    ST = st;
+    if (st.status === 'approved') storeSet(UNLOCK_BASE + '_' + st.uid, String(Date.now() + UNLOCK_DAYS * 864e5));
+    routeStatus();
+  }).withFailureHandler(function (e) {
+    b.disabled = false; b.textContent = 'Send request';
+    err.textContent = errMsg(e);
+  }).register(p);
+}
+
+/* what runs once the app has opened: backup request, what's new, subscribe popup */
+function shareAfterStart() {
+  if (!SHARE || !ST) return;
+  const steps = [];
+  if (ST.backupReq) steps.push(showBackupAsk);
+  const n = ST.notes && ST.notes[0];
+  if (n && n.id !== ST.seenNote) steps.push(function (next) { showWhatsNew(n, next); });
+  if (ST.needsPay && subDue()) steps.push(function (next) { showSub(next); });
+  (function go() { const f = steps.shift(); if (f) f(go); })();
+}
+function showBackupAsk(done) {
+  openModal('<h3>📦 Backup request</h3><div class="sub">The owner asked for a backup copy of your Class Fees Sheet. If you allow it, a copy is made in your Google Drive and shared with the owner (view only). If you do not want that, tap "Not now". Your Sheet stays private either way.</div>' +
+    '<button style="background:var(--accent);color:#0f1218" onclick="bkAllow()">Allow</button><button onclick="bkNo()" style="background:transparent;color:var(--muted)">Not now</button>', done);
+}
+function bkAllow() {
+  showLoader('Making the copy…');
+  google.script.run.withSuccessHandler(function () { hideLoader(); ST.backupReq = false; closeModal(); toast('✔ Backup shared with the owner', 'ok'); })
+    .withFailureHandler(function (e) { hideLoader(); alert(errMsg(e)); }).allowBackup();
+}
+function bkNo() {
+  google.script.run.withSuccessHandler(function () { ST.backupReq = false; closeModal(); }).withFailureHandler(function () { closeModal(); }).declineBackup();
+}
+function showWhatsNew(n, done) {
+  openModal('<h3>🆕 ' + esc(n.title) + '</h3><div class="sub">Version ' + esc(n.version) + ' · ' + esc(dday(n.at)) + '</div>' +
+    (n.items || []).map(function (x) { return '<div class="dupitem"><h4>' + esc(x.t) + '</h4>' + (x.d ? '<div class="dsub" style="margin:0">' + esc(x.d) + '</div>' : '') + '</div>'; }).join('') +
+    '<button style="background:var(--accent);color:#0f1218" onclick="wnSeen(\'' + esc(n.id) + '\')">Got it</button>', done);
+}
+function wnSeen(id) {
+  ST.seenNote = id;
+  google.script.run.markNoteSeen(id);
+  closeModal();
+}
+function subDue() {
+  const e = (ST.settings && ST.settings.popupEvery) || 'daily';
+  if (e === 'open') return true;
+  const last = Number(storeGet('cf_sub_last') || 0), gap = e === 'weekly' ? 7 : 1;
+  return Date.now() - last > gap * 864e5 - 36e5;
+}
+function planCard(p, sel, cur) {
+  return '<div class="dopt' + (sel ? ' on' : '') + '" onclick="subPick(\'' + esc(p.id) + '\')"><b>' + esc(p.name) + '</b> · ' + esc(cur) + ' ' + money2(p.price).replace('.00', '') + ' / ' + p.days + ' days' +
+    '<ul style="margin:6px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted)">' + (p.features || []).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>';
+}
+function bankBlock(S) {
+  const B = S.bank || {};
+  if (!(B.bank || B.number)) return '';
+  return '<div class="dupitem"><h4>🏦 Bank details</h4><div style="font-size:13.5px;line-height:1.7">' +
+    (B.bank ? esc(B.bank) + (B.branch ? ' · ' + esc(B.branch) : '') + '<br>' : '') + (B.name ? 'Name: <b>' + esc(B.name) + '</b><br>' : '') +
+    (B.number ? 'Account: <b>' + esc(B.number) + '</b>' : '') + (B.note ? '<br><span style="color:var(--muted)">' + esc(B.note) + '</span>' : '') + '</div>' +
+    (B.number ? '<button class="abtn" onclick="copyText(\'' + esc(B.number) + '\',function(){toast(\'✔ Account number copied\',\'ok\')})">📋 Copy account number</button>' : '') + '</div>';
+}
+function showSub(done, msg) {
+  if (!ST) return;
+  SUB_MSG = msg || '';
+  storeSet('cf_sub_last', String(Date.now()));
+  const S = ST.settings, cur = S.currency || 'LKR';
+  if (!S.plans.some(function (p) { return p.id === SUB_SEL; })) SUB_SEL = S.plans[0] && S.plans[0].id;
+  let h = '<h3>⭐ ' + esc(S.popupTitle) + '</h3><div class="sub">' + esc(S.popupBody) + '</div>';
+  if (ST.plan && ST.plan.kind === 'expired') h += '<div class="hint" style="color:var(--part);margin:0 0 8px">Your Premium ended on ' + esc(dday(ST.plan.until)) + '.</div>';
+  if (SUB_MSG) h += '<div class="hint" style="color:var(--part);margin:0 0 8px">' + esc(SUB_MSG) + '</div>';
+  h += S.plans.map(function (p) { return planCard(p, p.id === SUB_SEL, cur); }).join('') + bankBlock(S);
+  h += (S.subWa ? '<button style="background:#25d366;color:#06210f" onclick="payClaim()">' + WA_SVG.replace('<svg', '<svg style="width:18px;height:18px;vertical-align:-3px"') + ' I have paid · send the receipt on WhatsApp</button>'
+                : '<div class="hint">The owner has not added a WhatsApp number yet.</div>') +
+       '<button onclick="closeModal()" style="background:transparent;color:var(--muted)">Later</button>';
+  openModal(h, done || MD_DONE);
+}
+function subPick(id) { SUB_SEL = id; const d = MD_DONE; showSub(d, SUB_MSG); }
+function payClaim() {
+  const S = ST.settings, P = ST.profile || {}, plan = S.plans.filter(function (p) { return p.id === SUB_SEL; })[0];
+  if (!plan) return;
+  showLoader('Sending…');
+  google.script.run.withSuccessHandler(function (r) {
+    hideLoader();
+    const txt = 'Class Fees - Premium payment\nName: ' + (P.name || '') + '\nEmail: ' + (P.email || '') + '\nWhatsApp: ' + (P.wa || '') +
+      '\nPlan: ' + plan.name + '\nAmount: ' + (S.currency || 'LKR') + ' ' + plan.price + '\nRef: ' + r.id + '\n(I will send the receipt photo here.)';
+    window.open(waLink(S.subWa, txt), '_blank');
+    toast('✔ Sent. The owner will activate Premium after checking.', 'ok');
+  }).withFailureHandler(function (e) { hideLoader(); alert(errMsg(e)); }).submitPayClaim(plan.id, '');
+}
+function subTileHtml() {
+  const k = ST && ST.plan ? ST.plan.kind : 'unpaid', S = ST.settings;
+  let st;
+  if (k === 'gift') st = '✅ You have free access to everything. Thank you!';
+  else if (k === 'premium') st = '✅ Premium is active until <b>' + esc(dday(ST.plan.until)) + '</b>.';
+  else if (k === 'expired') st = '⚠ Your Premium ended on ' + esc(dday(ST.plan.until)) + '.';
+  else st = 'You can add up to <b>' + S.unpaidLimit + '</b> students for free. Subscribe to add more.';
+  return '<p>' + st + '</p>' + S.plans.map(function (p) { return planCard(p, false, S.currency || 'LKR').replace(/onclick="[^"]*"/, ''); }).join('') +
+    (k === 'gift' ? '' : '<button class="abtn pri" onclick="showSub(null)">⭐ Subscribe / renew</button>');
+}
+function whatsNewTileHtml() {
+  const L = (ST && ST.notes) || [];
+  if (!L.length) return '<p>No update notes yet.</p>';
+  return L.map(function (n) {
+    return '<h4>🆕 ' + esc(n.title) + ' <span style="color:var(--muted);font-weight:500;font-size:12px">v' + esc(n.version) + ' · ' + esc(dday(n.at)) + '</span></h4><ul>' +
+      (n.items || []).map(function (x) { return '<li><b>' + esc(x.t) + '</b>' + (x.d ? ': ' + esc(x.d) : '') + '</li>'; }).join('') + '</ul>';
+  }).join('');
+}
+
+/* =====================  OWNER PANEL  ===================== */
+let AD = null, AD_TAB = 'home', AD_USER = null, AD_FILTER = 'all', AD_Q = '', NOTE_ED = null;
+function admOpen() { document.getElementById('adm').classList.add('show'); admRefresh(); }
+function admClose() { document.getElementById('adm').classList.remove('show'); }
+function admRefresh(cb) {
+  showLoader('Loading…');
+  google.script.run.withSuccessHandler(function (d) { AD = d; hideLoader(); admRender(); if (cb) cb(); })
+    .withFailureHandler(function (e) { hideLoader(); alert(errMsg(e)); }).admLoad();
+}
+function admCall(fn, args, after, text) {
+  showLoader(text || 'Saving…');
+  const r = google.script.run.withSuccessHandler(function (res) { hideLoader(); admRefresh(function () { if (after) after(res); }); })
+    .withFailureHandler(function (e) { hideLoader(); alert(errMsg(e)); });
+  r[fn].apply(r, args);
+}
+function admGo(tab, filter) {
+  AD_TAB = tab; AD_USER = null;
+  if (filter) AD_FILTER = filter;
+  admRender();
+  document.getElementById('adm').scrollTop = 0;
+}
+function ukind(u) {
+  if (u.status !== 'approved') return u.status;
+  if (u.plan === 'gift') return 'gift';
+  if (u.plan === 'premium') return u.until > AD.now ? 'premium' : 'expired';
+  return 'unpaid';
+}
+const UK_LABEL = { gift: 'Free (gift)', premium: 'Premium', expired: 'Expired', unpaid: 'Unpaid', pending: 'Pending', rejected: 'Rejected', suspended: 'Suspended' };
+const UK_COLOR = { gift: 'var(--free)', premium: 'var(--paid)', expired: 'var(--part)', unpaid: 'var(--part)', pending: 'var(--accent)', rejected: 'var(--danger)', suspended: 'var(--danger)' };
+function ukChip(u) { const k = ukind(u); return '<span class="tag" style="background:transparent;border:1px solid ' + UK_COLOR[k] + ';color:' + UK_COLOR[k] + '">' + UK_LABEL[k] + '</span>'; }
+function admCounts() {
+  const U = AD.users, now = AD.now, c = { total: U.length, pending: 0, premium: 0, gift: 0, unpaid: 0, suspended: 0, rejected: 0, active7: 0, opens: 0, claims: 0, backups: 0 };
+  U.forEach(function (u) {
+    const k = ukind(u);
+    if (k === 'pending') c.pending++; else if (k === 'premium') c.premium++; else if (k === 'gift') c.gift++;
+    else if (k === 'unpaid' || k === 'expired') c.unpaid++; else if (k === 'suspended') c.suspended++; else if (k === 'rejected') c.rejected++;
+    if (u.lastSeen && u.lastSeen > now - 7 * 864e5) c.active7++;
+    c.opens += u.opens || 0;
+    c.claims += (u.claims || []).filter(function (x) { return x.state === 'open'; }).length;
+    c.backups += (u.backups || []).length;
+  });
+  c.revenue = AD.pays.reduce(function (t, p) { return t + (p.amount || 0); }, 0);
+  return c;
+}
+function admRender() {
+  if (!AD) return;
+  const C = admCounts(), cur = AD.settings.currency || 'LKR';
+  const tabs = [['home', 'Overview'], ['req', 'Requests' + (C.pending ? ' (' + C.pending + ')' : '')], ['users', 'People (' + C.total + ')'],
+                ['pay', 'Payments' + (C.claims ? ' (' + C.claims + ')' : '')], ['plans', 'Plans & bank'], ['notes', "What's new"], ['bk', 'Backup']];
+  document.getElementById('admTabs').innerHTML = tabs.map(function (t) {
+    return '<div class="chip' + (AD_TAB === t[0] && !AD_USER ? ' on' : '') + '" onclick="admGo(\'' + t[0] + '\')">' + esc(t[1]) + '</div>';
+  }).join('');
+  let h = '';
+  if (AD_USER) h = admUserHtml(AD.users.filter(function (u) { return u.acct === AD_USER; })[0], cur);
+  else if (AD_TAB === 'home') h = admHomeHtml(C, cur);
+  else if (AD_TAB === 'req') h = admReqHtml();
+  else if (AD_TAB === 'users') h = admUsersHtml();
+  else if (AD_TAB === 'pay') h = admPayHtml(cur);
+  else if (AD_TAB === 'plans') h = admPlansHtml();
+  else if (AD_TAB === 'notes') h = admNotesHtml();
+  else if (AD_TAB === 'bk') h = admBackupHtml();
+  document.getElementById('admBody').innerHTML = h;
+}
+function admTile(n, label, tab, filter, color) {
+  return '<button class="atile" onclick="admGo(\'' + tab + '\'' + (filter ? ',\'' + filter + '\'' : '') + ')"><span class="ti" style="color:' + (color || 'var(--text)') + '">' + n + '</span><small>' + esc(label) + '</small></button>';
+}
+function admHomeHtml(C, cur) {
+  const reqs = AD.users.filter(function (u) { return u.status === 'pending'; }).sort(function (a, b) { return b.reqAt - a.reqAt; }).slice(0, 5);
+  const pays = AD.pays.slice().reverse().slice(0, 5);
+  return '<div class="atiles">' +
+    admTile(C.pending, 'Waiting for approval', 'req', '', C.pending ? 'var(--accent)' : '') +
+    admTile(C.total, 'All people', 'users', 'all') +
+    admTile(C.premium, 'Premium now', 'users', 'premium', 'var(--paid)') +
+    admTile(C.gift, 'Free (gift)', 'users', 'gift', 'var(--free)') +
+    admTile(C.unpaid, 'Not paid / expired', 'users', 'unpaid', 'var(--part)') +
+    admTile(C.active7, 'Opened in the last 7 days', 'users', 'active') +
+    admTile(cur + ' ' + money2(C.revenue).replace('.00', ''), 'Payments received', 'pay') +
+    admTile(C.claims, 'Payment receipts to check', 'pay', '', C.claims ? 'var(--accent)' : '') + '</div>' +
+    '<div class="card"><h3>Latest requests</h3>' + (reqs.length ? reqs.map(admRow).join('') : '<div class="empty" style="padding:10px">No requests waiting.</div>') + '</div>' +
+    '<div class="card"><h3>Latest payments</h3>' + (pays.length ? pays.map(admPayRow).join('') : '<div class="empty" style="padding:10px">No payments yet.</div>') + '</div>' +
+    '<p class="hint" style="text-align:center">App version ' + esc(AD.version) + ' · ' + C.opens + ' app opens in total</p>';
+}
+function admRow(u) {
+  return '<div class="arow" onclick="admShow(\'' + esc(u.acct) + '\')" style="cursor:pointer"><div class="av">' + esc(initials(u.name || '?')) + '</div>' +
+    '<div class="sinfo"><div class="sname">' + esc(u.name) + '</div><div class="ssub">' + esc(u.teacher || '') + (u.teacher ? ' · ' : '') + '📞 ' + esc(u.wa) + ' · ' + esc(dday(u.reqAt)) + '</div>' +
+    '<div class="ssub">Opened ' + (u.opens || 0) + '× · last ' + esc(dt(u.lastSeen)) + (u.students ? ' · ' + u.students + ' students' : '') + '</div></div>' + ukChip(u) + '</div>';
+}
+function admPayRow(p) {
+  return '<div class="arow" onclick="admShow(\'' + esc(p.acct) + '\')" style="cursor:pointer"><div class="sinfo"><div class="sname">' + esc(p.name) + ' · ' + esc(p.planName) + '</div>' +
+    '<div class="ssub">' + esc(dt(p.at)) + ' · ' + p.days + ' days' + (p.note ? ' · ' + esc(p.note) : '') + '</div></div><span class="amt" style="color:var(--paid)">' + esc(AD.settings.currency) + ' ' + money2(p.amount).replace('.00', '') + '</span></div>';
+}
+function admShow(acct) { AD_USER = acct; admRender(); document.getElementById('adm').scrollTop = 0; }
+function admReqHtml() {
+  const L = AD.users.filter(function (u) { return u.status === 'pending'; }).sort(function (a, b) { return a.reqAt - b.reqAt; });
+  if (!L.length) return '<div class="card empty">No requests waiting. 🎉</div>';
+  return L.map(function (u) {
+    const a = esc(u.acct);
+    return '<div class="card"><div class="arow" style="margin:0 0 10px;cursor:pointer" onclick="admShow(\'' + a + '\')"><div class="av">' + esc(initials(u.name)) + '</div><div class="sinfo"><div class="sname">' + esc(u.name) + '</div>' +
+      '<div class="ssub">' + esc(u.teacher || '') + ' · 📞 ' + esc(u.wa) + '</div><div class="ssub">' + esc(u.email) + ' · asked ' + esc(dt(u.reqAt)) + '</div></div></div>' +
+      '<button class="abtn pri" onclick="admDo(\'admApprove\',[\'' + a + '\',\'free\'],\'Approve ' + esc(u.name) + ' with FREE full access?\')">✔ Approve · Free (no payment)</button>' +
+      '<button class="abtn" onclick="admDo(\'admApprove\',[\'' + a + '\',\'paid\'],\'Approve ' + esc(u.name) + '? They must pay for a plan to add more than ' + AD.settings.unpaidLimit + ' students.\')">💳 Approve · must pay</button>' +
+      '<button class="abtn" style="color:var(--danger)" onclick="admDo(\'admSetStatus\',[\'' + a + '\',\'rejected\'],\'Reject ' + esc(u.name) + '?\')">✕ Reject</button></div>';
+  }).join('');
+}
+function admDo(fn, args, q) { if (q && !confirm(q)) return; admCall(fn, args); }
+function admUsersHtml() {
+  const f = AD_FILTER, q = AD_Q.toLowerCase();
+  const chips = [['all', 'All'], ['premium', 'Premium'], ['gift', 'Free'], ['unpaid', 'Unpaid'], ['pending', 'Pending'], ['active', 'Active 7d'], ['suspended', 'Paused'], ['rejected', 'Rejected']];
+  const L = AD.users.filter(function (u) {
+    const k = ukind(u);
+    const okf = f === 'all' || (f === 'unpaid' ? (k === 'unpaid' || k === 'expired') : f === 'active' ? (u.lastSeen && u.lastSeen > AD.now - 7 * 864e5) : k === f);
+    return okf && (!q || (u.name + ' ' + u.wa + ' ' + u.email + ' ' + u.teacher).toLowerCase().indexOf(q) !== -1);
+  }).sort(function (a, b) { return (b.lastSeen || 0) - (a.lastSeen || 0) || a.name.localeCompare(b.name); });
+  return '<div class="chips">' + chips.map(function (c) { return '<div class="chip' + (f === c[0] ? ' on' : '') + '" onclick="AD_FILTER=\'' + c[0] + '\';admRender()">' + c[1] + '</div>'; }).join('') + '</div>' +
+    '<input type="text" id="admQ" placeholder="Search name / number / email" value="' + esc(AD_Q) + '" oninput="AD_Q=this.value;admRender();var e=document.getElementById(\'admQ\');e.focus();e.setSelectionRange(e.value.length,e.value.length)" style="width:100%;padding:11px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);margin:2px 0 10px">' +
+    '<div class="card">' + (L.length ? L.map(admRow).join('') : '<div class="empty" style="padding:10px">Nobody here.</div>') + '</div>';
+}
+function admUserHtml(u, cur) {
+  if (!u) return '<div class="card empty">Not found.</div>';
+  const a = esc(u.acct), k = ukind(u);
+  const pays = AD.pays.filter(function (p) { return p.acct === u.acct; }).slice().reverse();
+  const claims = (u.claims || []).filter(function (c) { return c.state === 'open'; });
+  const inp = 'width:100%;padding:11px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);margin-top:6px';
+  let h = '<button class="abtn" onclick="admGo(AD_TAB)" style="margin:0 0 10px">‹ Back</button>' +
+    '<div class="card"><div class="arow" style="margin:0"><div class="av">' + esc(initials(u.name)) + '</div><div class="sinfo"><div class="sname">' + esc(u.name) + '</div>' +
+    '<div class="ssub">' + esc(u.teacher || '') + '</div></div>' + ukChip(u) + '</div>' +
+    '<div style="font-size:13.5px;line-height:1.9;margin-top:10px">📞 ' + esc(u.wa) + ' · <a href="' + waLink(u.wa, 'Hello ' + u.name) + '" target="_blank" style="color:var(--accent)">WhatsApp</a><br>✉ ' + esc(u.email) + '<br>Google account: ' + esc(u.acct) +
+    '<br>Asked: ' + esc(dt(u.reqAt)) + ' · Approved: ' + esc(dt(u.apprAt)) + (u.plan === 'premium' ? '<br>Premium until: <b>' + esc(dday(u.until)) + '</b>' : '') + '</div></div>' +
+    '<div class="card"><h3>Usage</h3><div class="hkey"><div><b>' + (u.opens || 0) + '</b><small>App opens</small></div><div><b>' + (u.days || 0) + '</b><small>Days used</small></div><div><b>' + (u.students || 0) + '</b><small>Students</small></div></div>' +
+    '<div class="hint" style="margin:8px 2px 0">Last opened ' + esc(dt(u.lastSeen)) + ' · app v' + esc(u.version || '-') + '. Only counts are shown, never their class data.</div></div>';
+  if (claims.length) h += '<div class="card"><h3>💬 Payment receipts to check</h3>' + claims.map(function (c) { return admClaimHtml(u, c, cur); }).join('') + '</div>';
+  h += '<div class="card"><h3>Payments</h3>' + (pays.length ? pays.map(admPayRow).join('') : '<div class="empty" style="padding:10px">No payments yet.</div>') + '</div>';
+  h += '<div class="card"><h3>Give / extend Premium</h3><div class="hint" style="margin:0 2px 6px">Use this when someone paid you directly. It is added to the payments list.</div>' +
+    '<select id="gPlan" class="vsel" style="width:100%" onchange="admPlanFill()">' + AD.settings.plans.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.name) + ' · ' + p.price + '</option>'; }).join('') + '</select>' +
+    '<input id="gDays" type="number" placeholder="Days" style="' + inp + '"><input id="gAmt" type="number" placeholder="Amount paid (' + esc(cur) + ')" style="' + inp + '"><input id="gNote" type="text" placeholder="Note (optional)" style="' + inp + '">' +
+    '<button class="abtn pri" onclick="admGrantGo(\'' + a + '\')">Save · give Premium</button></div>';
+  h += '<div class="card"><h3>Actions</h3>' +
+    (u.status === 'pending' ? '<button class="abtn pri" onclick="admDo(\'admApprove\',[\'' + a + '\',\'free\'],\'Approve with FREE full access?\')">✔ Approve · Free</button><button class="abtn" onclick="admDo(\'admApprove\',[\'' + a + '\',\'paid\'])">💳 Approve · must pay</button>' : '') +
+    (u.status === 'approved' && k !== 'gift' ? '<button class="abtn" onclick="admDo(\'admSetPlan\',[\'' + a + '\',\'gift\'],\'Give free full access (no payment)?\')">🎁 Make free (no payment)</button>' : '') +
+    (u.status === 'approved' && k === 'gift' ? '<button class="abtn" onclick="admDo(\'admSetPlan\',[\'' + a + '\',\'unpaid\'],\'Make this person pay?\')">💳 Make them pay</button>' : '') +
+    (u.status === 'approved' ? '<button class="abtn" onclick="admDo(\'admSetStatus\',[\'' + a + '\',\'suspended\'],\'Pause this account?\')">⏸ Pause account</button>' : '') +
+    ((u.status === 'suspended' || u.status === 'rejected') ? '<button class="abtn pri" onclick="admDo(\'admSetStatus\',[\'' + a + '\',\'approved\'])">▶ Approve / resume</button>' : '') +
+    (u.status === 'approved' ? '<button class="abtn" onclick="admDo(\'admRequestBackup\',[\'' + a + '\',' + (!u.backupReq) + '])">' + (u.backupReq ? '✖ Cancel the backup request' : '📦 Ask for a backup copy') + '</button>' : '') +
+    '<button class="abtn" style="color:var(--danger)" onclick="admRemoveGo(\'' + a + '\')">🗑 Remove from the list</button></div>';
+  if ((u.backups || []).length) h += '<div class="card"><h3>📦 Backups they shared</h3>' + u.backups.slice().reverse().map(function (b) {
+    return '<div class="arow"><div class="sinfo"><div class="sname">' + esc(b.name) + '</div><div class="ssub">' + esc(dt(b.at)) + '</div></div><a href="' + esc(b.url) + '" target="_blank" style="color:var(--accent);font-weight:700">Open</a></div>'; }).join('') +
+    '<div class="hint" style="margin:6px 2px 0">It opens as a Google Sheet. It is shared with you (view only), so find it under "Shared with me" in Drive too.</div></div>';
+  return h;
+}
+function admPlanFill() {
+  const p = AD.settings.plans.filter(function (x) { return x.id === document.getElementById('gPlan').value; })[0];
+  if (p) { document.getElementById('gDays').value = p.days; document.getElementById('gAmt').value = p.price; }
+}
+function admGrantGo(a) {
+  const id = document.getElementById('gPlan').value, d = document.getElementById('gDays').value, m = document.getElementById('gAmt').value, n = document.getElementById('gNote').value;
+  admCall('admGrant', [a, id, d, m, n]);
+}
+function admRemoveGo(a) {
+  if (!confirm('Remove this person from your list?\n\nTheir own Sheet is NOT touched. If they open the app again they have to ask for approval again.')) return;
+  admCall('admRemove', [a], function () { AD_USER = null; admRender(); });
+}
+function admClaimHtml(u, c, cur) {
+  const a = esc(u.acct), n = esc(c.id);
+  return '<div class="dupitem"><h4>' + esc(c.planName) + ' · ' + esc(cur) + ' ' + c.price + '</h4><div class="dsub">Said "I paid" on ' + esc(dt(c.at)) + ' · Ref ' + n + ' · ' + esc(u.name) + '</div>' +
+    '<div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><input id="cAmt_' + n + '" type="number" value="' + c.price + '" style="padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)" placeholder="Amount">' +
+    '<input id="cDays_' + n + '" type="number" value="' + c.days + '" style="padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)" placeholder="Days"></div>' +
+    '<button class="abtn pri" onclick="admCall(\'admConfirmClaim\',[\'' + a + '\',\'' + n + '\',document.getElementById(\'cAmt_' + n + '\').value,document.getElementById(\'cDays_' + n + '\').value])">✔ I checked the bank · activate Premium</button>' +
+    '<button class="abtn" onclick="admCall(\'admDismissClaim\',[\'' + a + '\',\'' + n + '\'])">✕ Not received</button></div>';
+}
+function admPayHtml(cur) {
+  const open = [];
+  AD.users.forEach(function (u) { (u.claims || []).forEach(function (c) { if (c.state === 'open') open.push([u, c]); }); });
+  const L = AD.pays.slice().reverse(), total = AD.pays.reduce(function (t, p) { return t + (p.amount || 0); }, 0);
+  return '<div class="card"><h3>💬 Receipts to check (' + open.length + ')</h3>' + (open.length ? open.map(function (x) {
+    return '<div class="hint" style="margin:6px 2px;cursor:pointer;color:var(--accent)" onclick="admShow(\'' + esc(x[0].acct) + '\')">' + esc(x[0].name) + ' ›</div>' + admClaimHtml(x[0], x[1], cur); }).join('') : '<div class="empty" style="padding:10px">Nothing to check.</div>') + '</div>' +
+    '<div class="card"><h3>Payment history · ' + esc(cur) + ' ' + money2(total).replace('.00', '') + '</h3>' + (L.length ? L.map(admPayRow).join('') : '<div class="empty" style="padding:10px">No payments yet.</div>') + '</div>';
+}
+function admPlansHtml() {
+  const S = AD.settings, B = S.bank || {};
+  const f = function (id, label, val, type) { return '<label class="lbl2" style="display:block;margin:10px 0 3px">' + label + '</label><input id="' + id + '" type="' + (type || 'text') + '" value="' + esc(val == null ? '' : val) + '" style="width:100%;padding:11px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)">'; };
+  const ta = function (id, label, val, rows) { return '<label class="lbl2" style="display:block;margin:10px 0 3px">' + label + '</label><textarea id="' + id + '" rows="' + (rows || 2) + '" style="width:100%;padding:11px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-family:inherit">' + esc(val == null ? '' : val) + '</textarea>'; };
+  return '<div class="card"><h3>📲 WhatsApp for requests and receipts</h3><div class="hint" style="margin:0 2px">People send their approval request and payment receipt to this number. It is not the teacher WhatsApp.</div>' + f('sWa', 'WhatsApp number or wa.me link', S.subWa) + '</div>' +
+    '<div class="card"><h3>🏦 Bank details</h3>' + f('sBank', 'Bank', B.bank) + f('sBName', 'Account name', B.name) + f('sBNum', 'Account number', B.number) + f('sBBr', 'Branch', B.branch) + ta('sBNote', 'Note shown to the buyer', B.note) + '</div>' +
+    '<div class="card"><h3>⭐ Plans</h3><div class="hint" style="margin:0 2px">Everything here is shown to people in the subscription window. Put one feature on each line.</div>' +
+    S.plans.map(function (p, i) {
+      return '<div class="dupitem"><h4>Plan ' + (i + 1) + '</h4>' + f('pN' + i, 'Name', p.name) + '<div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' + '<div>' + f('pP' + i, 'Price', p.price, 'number') + '</div><div>' + f('pD' + i, 'Days', p.days, 'number') + '</div></div>' +
+        ta('pF' + i, 'Features (one per line)', (p.features || []).join('\n'), 5) + '<input type="hidden" id="pI' + i + '" value="' + esc(p.id) + '"><button class="abtn" style="color:var(--danger)" onclick="admPlanDel(' + i + ')">🗑 Remove this plan</button></div>';
+    }).join('') + '<button class="abtn" onclick="admPlanAdd()">＋ Add a plan</button></div>' +
+    '<div class="card"><h3>🔔 Subscription window</h3>' + f('sTitle', 'Title', S.popupTitle) + ta('sBody', 'Message', S.popupBody, 3) +
+    '<label class="lbl2" style="display:block;margin:10px 0 3px">Show the window</label><select id="sEvery" class="vsel" style="width:100%"><option value="open"' + (S.popupEvery === 'open' ? ' selected' : '') + '>Every time the app opens</option><option value="daily"' + (S.popupEvery === 'daily' ? ' selected' : '') + '>Once a day</option><option value="weekly"' + (S.popupEvery === 'weekly' ? ' selected' : '') + '>Once a week</option></select>' +
+    f('sLimit', 'Students allowed before paying (0 = none)', S.unpaidLimit, 'number') + f('sCur', 'Currency', S.currency) + '</div>' +
+    '<div class="card"><h3>💬 Messages</h3>' + ta('sPend', 'While waiting for approval', S.pendingMsg, 3) + ta('sRej', 'If a request is rejected', S.rejectMsg, 2) + ta('sSus', 'If an account is paused', S.suspendMsg, 2) + '</div>' +
+    '<button class="abtn pri" onclick="admSaveSettingsGo()">💾 Save all</button>';
+}
+function admCollectSettings() {
+  const v = function (id) { const e = document.getElementById(id); return e ? e.value : ''; };
+  const plans = [];
+  for (let i = 0; document.getElementById('pN' + i); i++) {
+    plans.push({ id: v('pI' + i), name: v('pN' + i), price: v('pP' + i), days: v('pD' + i), features: v('pF' + i).split(/\r?\n/) });
+  }
+  return { subWa: v('sWa'), bank: { bank: v('sBank'), name: v('sBName'), number: v('sBNum'), branch: v('sBBr'), note: v('sBNote') }, plans: plans,
+           popupTitle: v('sTitle'), popupBody: v('sBody'), popupEvery: v('sEvery'), unpaidLimit: v('sLimit'), currency: v('sCur'),
+           pendingMsg: v('sPend'), rejectMsg: v('sRej'), suspendMsg: v('sSus') };
+}
+function admSaveSettingsGo() { admCall('admSaveSettings', [admCollectSettings()], function () { toast('✔ Saved', 'ok'); }); }
+function admPlanAdd() { const s = admCollectSettings(); AD.settings = Object.assign(AD.settings, s); AD.settings.plans.push({ id: 'p' + Date.now().toString(36), name: 'New plan', price: 0, days: 30, features: [] }); admRender(); }
+function admPlanDel(i) { if (!confirm('Remove this plan?')) return; const s = admCollectSettings(); AD.settings = Object.assign(AD.settings, s); AD.settings.plans.splice(i, 1); admRender(); }
+
+function admNotesHtml() {
+  if (NOTE_ED) {
+    const n = NOTE_ED, st = 'width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);margin-top:6px;font-family:inherit';
+    return '<div class="card"><h3>' + (n.id ? 'Edit this note' : 'New update note') + '</h3><div class="hint" style="margin:0 2px 6px">People see this once, in a window, the next time they open the app. It is also kept under About → What\'s new.</div>' +
+      '<input id="nVer" type="text" placeholder="Version" value="' + esc(n.version) + '" style="' + st + '"><input id="nTitle" type="text" placeholder="Title" value="' + esc(n.title) + '" style="' + st + '">' +
+      n.items.map(function (x, i) { return '<div class="dupitem"><input id="nT' + i + '" type="text" placeholder="Topic" value="' + esc(x.t) + '" style="' + st + ';margin-top:0"><textarea id="nD' + i + '" rows="2" placeholder="A short explanation" style="' + st + '">' + esc(x.d) + '</textarea><button class="abtn" style="color:var(--danger)" onclick="admNoteItemDel(' + i + ')">Remove this topic</button></div>'; }).join('') +
+      '<button class="abtn" onclick="admNoteItemAdd()">＋ Add a topic</button><button class="abtn pri" onclick="admNoteSave()">📣 ' + (n.id ? 'Save' : 'Publish') + '</button><button class="abtn" onclick="NOTE_ED=null;admRender()">Cancel</button></div>';
+  }
+  return '<button class="abtn pri" onclick="admNoteNew()" style="margin:0 0 10px">＋ New update note</button>' +
+    (AD.notes.length ? AD.notes.slice().reverse().map(function (n) {
+      return '<div class="card"><h3>' + esc(n.title) + ' <span style="color:var(--muted);font-size:12px;font-weight:500">v' + esc(n.version) + ' · ' + esc(dday(n.at)) + '</span></h3><ul style="margin:0 0 6px;padding-left:20px;font-size:13.5px">' +
+        (n.items || []).map(function (x) { return '<li><b>' + esc(x.t) + '</b>' + (x.d ? ': ' + esc(x.d) : '') + '</li>'; }).join('') + '</ul>' +
+        '<button class="abtn" onclick="admNoteEdit(\'' + esc(n.id) + '\')">✎ Edit</button><button class="abtn" style="color:var(--danger)" onclick="admDo(\'admDeleteNote\',[\'' + esc(n.id) + '\'],\'Delete this note?\')">🗑 Delete</button></div>';
+    }).join('') : '<div class="card empty">No notes yet. Write one when you publish an update.</div>');
+}
+function admNoteNew() { NOTE_ED = { id: '', version: AD.version, title: '', items: [{ t: '', d: '' }] }; admRender(); }
+function admNoteEdit(id) { const n = AD.notes.filter(function (x) { return x.id === id; })[0]; NOTE_ED = { id: n.id, version: n.version, title: n.title, items: (n.items || []).map(function (x) { return { t: x.t, d: x.d }; }) }; admRender(); }
+function admNoteGrab() {
+  const v = function (id) { const e = document.getElementById(id); return e ? e.value : ''; };
+  NOTE_ED.version = v('nVer'); NOTE_ED.title = v('nTitle');
+  NOTE_ED.items = NOTE_ED.items.map(function (x, i) { return { t: v('nT' + i), d: v('nD' + i) }; });
+}
+function admNoteItemAdd() { admNoteGrab(); NOTE_ED.items.push({ t: '', d: '' }); admRender(); }
+function admNoteItemDel(i) { admNoteGrab(); NOTE_ED.items.splice(i, 1); admRender(); }
+function admNoteSave() { admNoteGrab(); const n = NOTE_ED; admCall('admSaveNote', [n], function () { NOTE_ED = null; admRender(); toast('✔ Published', 'ok'); }); }
+
+function admBackupHtml() {
+  const all = [];
+  AD.users.forEach(function (u) { (u.backups || []).forEach(function (b) { all.push([u, b]); }); });
+  return '<div class="card"><h3>💾 Download everything</h3><div class="hint" style="margin:0 2px">One file with the list of people, plans, payments, settings and notes. It has no class data. Keep it on your computer.</div>' +
+    '<button class="abtn pri" onclick="admDownload()">⬇ Download the backup file</button></div>' +
+    '<div class="card"><h3>♻ Restore from a file</h3><div class="hint" style="margin:0 2px">This replaces the current list with the one in the file.</div>' +
+    '<input id="admFile" type="file" accept=".json,application/json" style="margin-top:8px;color:var(--text)"><button class="abtn" onclick="admRestoreGo()">Restore</button></div>' +
+    '<div class="card"><h3>📦 Sheet backups people shared with you (' + all.length + ')</h3>' + (all.length ? all.sort(function (a, b) { return b[1].at - a[1].at; }).map(function (x) {
+      return '<div class="arow"><div class="sinfo" onclick="admShow(\'' + esc(x[0].acct) + '\')" style="cursor:pointer"><div class="sname">' + esc(x[0].name) + '</div><div class="ssub">' + esc(dt(x[1].at)) + '</div></div><a href="' + esc(x[1].url) + '" target="_blank" style="color:var(--accent);font-weight:700">Open</a></div>'; }).join('') :
+      '<div class="empty" style="padding:10px">None yet. Open a person and tap "Ask for a backup copy". They decide whether to allow it.</div>') + '</div>';
+}
+function admDownload() {
+  showLoader('Preparing…');
+  google.script.run.withSuccessHandler(function (txt) {
+    hideLoader();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' }));
+    a.download = 'class-fees-registry-' + dt(Date.now()).slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('✔ File downloaded', 'ok');
+  }).withFailureHandler(function (e) { hideLoader(); alert(errMsg(e)); }).admExport();
+}
+function admRestoreGo() {
+  const f = document.getElementById('admFile').files[0];
+  if (!f) { alert('Choose the backup file first.'); return; }
+  if (!confirm('Replace the whole list with this file?')) return;
+  const r = new FileReader();
+  r.onload = function () { admCall('admImport', [String(r.result)], function (n) { toast('✔ Restored ' + n + ' people', 'ok'); }); };
+  r.readAsText(f);
+}
+
+function openReset() {
+  document.getElementById('rsStep1').style.display = '';
+  document.getElementById('rsStep2').style.display = 'none';
+  document.getElementById('rsErr').textContent = '';
+  document.getElementById('rsSub').textContent = 'We will email a 6-digit code to the email you registered with.';
+  document.getElementById('resetOverlay').classList.add('show');
+}
+function closeReset() { document.getElementById('resetOverlay').classList.remove('show'); }
+function resetSend() {
+  const b = document.getElementById('rsSend'), er = document.getElementById('rsErr');
+  b.disabled = true; er.textContent = '';
+  google.script.run.withSuccessHandler(function (masked) {
+    b.disabled = false;
+    document.getElementById('rsStep1').style.display = 'none';
+    document.getElementById('rsStep2').style.display = '';
+    document.getElementById('rsSub').textContent = 'A code was sent to ' + masked + '. It works for 15 minutes.';
+  }).withFailureHandler(function (e) { b.disabled = false; er.textContent = (e && e.message) ? e.message : String(e); }).requestReset();
+}
+function resetConfirm() {
+  const er = document.getElementById('rsErr'), c = document.getElementById('rsCode').value.trim(), n = document.getElementById('rsPin').value, n2 = document.getElementById('rsPin2').value;
+  er.textContent = '';
+  if (!/^\d{4}$/.test(n)) { er.textContent = 'The new PIN must be 4 digits.'; return; }
+  if (n !== n2) { er.textContent = 'The two PINs are not the same.'; return; }
+  google.script.run.withSuccessHandler(function () {
+    closeReset(); toast('✔ New PIN saved. Enter it now.', 'ok');
+  }).withFailureHandler(function (e) { er.textContent = (e && e.message) ? e.message : String(e); }).confirmReset(c, n);
+}
 
 /* ---------- Dark / Light mode ---------- */
 function isLight() {
