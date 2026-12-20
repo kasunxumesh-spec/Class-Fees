@@ -1189,6 +1189,56 @@
   #mdl .box h3 { margin: 0 0 6px; }
   #mdl .box .sub { color: var(--muted); font-size: 13.5px; line-height: 1.6; margin-bottom: 8px; }
   #mdl .box .abtn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+
+  .stat { position: relative; }
+  .vpick { position: absolute; top: 8px; right: 8px; }
+  .vpick .vl { display: inline-flex; align-items: center; gap: 4px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 11px; font-weight: 800; letter-spacing: .4px; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+  .vpick select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; }
+  .card.slim { padding: 8px 12px; margin-bottom: 10px; }
+  .card.slim .vrow { margin: 0; }
+  body:not(.ownermode) .tedbtn { display: none !important; }
+  .verline { text-align: center; color: var(--muted); font-size: 11.5px; letter-spacing: .4px; padding: 6px 0 2px; cursor: default; -webkit-user-select: none; user-select: none; }
+  .madetop { text-align: center; color: var(--muted); font-size: 12.5px; margin: 0 0 2px; }
+  .madetop b { color: var(--accent); }
+  .madecard { display: flex; align-items: center; gap: 14px; margin: 16px 0 6px; padding: 14px; border-radius: 18px; border: 1px solid var(--border); background: linear-gradient(135deg, rgba(var(--accent-rgb),.12), var(--surface)); }
+  .madecard img, .madecard .mph { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; }
+  .madecard .mph { background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; }
+  .madecard .mlb { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
+  .madecard .mnm { font-size: 18px; font-weight: 800; }
+  .madecard .mtx { font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.5; }
+  .sharehero { display: flex; align-items: center; gap: 14px; width: 100%; margin: 6px 0 12px; padding: 16px 18px; border-radius: 20px; border: 0; cursor: pointer; text-align: left; color: #1a1305; font: inherit;
+    background: linear-gradient(120deg, #ffd45e, #ffa62b 45%, #ff7a59); box-shadow: 0 10px 28px rgba(255,166,43,.28), inset 0 1px 0 rgba(255,255,255,.5); position: relative; overflow: hidden; }
+  .sharehero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%); transform: translateX(-100%); animation: shine 3.6s ease-in-out infinite; }
+  @keyframes shine { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  .sharehero .sh-ic { font-size: 30px; }
+  .sharehero .sh-tx { flex: 1; display: flex; flex-direction: column; }
+  .sharehero b { font-size: 17px; }
+  .sharehero small { font-size: 12.5px; opacity: .8; }
+  .sharehero .sh-go { font-size: 28px; font-weight: 800; }
+  .sharecard { text-align: center; padding: 18px; border-radius: 18px; margin: 4px 0 12px; color: #fff; background: linear-gradient(135deg, #583cff, #ec4899 60%, #ffa62b); }
+  .sharecard .sc-ic { font-size: 28px; } .sharecard b { display: block; font-size: 20px; } .sharecard small { opacity: .9; }
+  .wabubble { white-space: pre-wrap; background: #dcf8c6; color: #111; border-radius: 4px 16px 16px 16px; padding: 12px 14px; font-size: 13px; line-height: 1.6; margin: 8px 0; max-height: 280px; overflow-y: auto; }
+  .atiles.sm { grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 10px; }
+  .atiles.sm .atile { padding: 10px 8px; } .atiles.sm .ti { font-size: 20px; } .atiles.sm b { font-size: 12px; } .atiles.sm small { display: none; }
+  .subpanel { border-top: 1px solid var(--border); padding-top: 8px; }
+  .langgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .langbtn { background: var(--surface-2); border: 2px solid var(--border); border-radius: 16px; padding: 16px 10px; color: var(--text); font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
+  .langbtn b { font-size: 18px; } .langbtn small { color: var(--muted); }
+  .langbtn.on { border-color: var(--accent); background: var(--accent-soft); }
+  .bklink { background: var(--accent); color: #0f1218; font-weight: 800; font-size: 12px; padding: 7px 12px; border-radius: 999px; text-decoration: none; }
+  .bkb { background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 10px; width: 34px; height: 34px; cursor: pointer; }
+  .ftable { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin: 6px 0 10px; }
+  .ftable .fh, .ftable .fr { display: grid; grid-template-columns: 1fr 64px 74px; gap: 6px; padding: 9px 11px; font-size: 13px; align-items: center; }
+  .ftable .fh { background: var(--surface-2); font-weight: 800; font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+  .ftable .fr { border-top: 1px solid var(--border); }
+  .ftable .fh span:not(:first-child), .ftable .fr span:not(:first-child) { text-align: center; }
+  .ftable.edit input { width: 20px; height: 20px; }
+  #olOverlay { z-index: 320; }
+  #olOverlay input { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 16px; margin-top: 8px; }
+  #olOverlay .err { color: var(--danger); font-size: 13px; min-height: 18px; margin-top: 8px; }
+  #resetOverlay input#rsEmail { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 16px; margin-bottom: 8px; }
+  #reg .verline, #gate .verline { margin-top: 26px; }
+  .pin-ver { position: absolute; top: calc(10px + env(safe-area-inset-top)); left: 0; right: 0; text-align: center; color: rgba(255,248,230,.35); font-size: 11px; -webkit-user-select: none; user-select: none; }
 </style>
 </head>
 <body class="onhome">
@@ -1242,8 +1292,9 @@
       <button data-k="0">0<small></small></button>
       <button class="sp" tabindex="-1"></button>
     </div>
+    <div class="pin-ver" data-nol onclick="verTap()">Version 26</div>
     <div class="pin-foot">
-      <button class="pin-txt share-only" id="pinForgot" onclick="openReset()">Forgot PIN?</button>
+      <button class="pin-txt" id="pinForgot" onclick="openReset()">Forgot PIN?</button>
       <button class="pin-txt" id="pinCancelBtn" onclick="closePinBox()">Cancel</button>
       <button class="pin-txt" id="pinDelBtn" onclick="pinBack()">Delete</button>
     </div>
@@ -1281,7 +1332,7 @@
       <div class="stat big">
         <div class="lbl" id="ypLbl">Class Fees Collected</div>
         <div class="val"><span class="cur">LKR</span> <span id="yp">0.00</span></div>
-        <div id="homeSel"></div>
+        <div id="homeSel" class="vpick"></div>
       </div>
       <div class="stat">
         <div class="lbl">Students</div>
@@ -1290,8 +1341,8 @@
       <div class="stat">
         <div class="lbl">Paid Months<small class="si">ලැබුණු මාස</small></div>
         <div class="val" id="pm" style="color:var(--paid)">0</div>
-        <div id="pmSel"></div>
-        <div class="hint" id="pmSub" style="margin:6px 0 0;font-size:11.5px;line-height:1.5"></div>
+        <div id="pmSel" class="vpick"></div>
+        <div class="hint" id="pmSub" style="display:none"></div>
       </div>
     </div>
 
@@ -1438,11 +1489,11 @@
       <button class="sbtn editbtn" id="allEditBtn" onclick="toggleAllEdit()" title="Edit attendance">✏️<span class="lt"> Edit</span></button>
     </div>
 
+    <div class="card slim"><div class="vrow" id="allMonthSel"></div></div>
     <div class="card">
       <h3>Select class</h3>
       <div class="chips" id="allChips"></div>
       <div class="hint" id="allPeriod" style="margin:6px 2px 0"></div>
-      <div class="vrow" id="allMonthSel"></div>
     </div>
 
     <div class="hint" id="allHint" style="margin:0 2px 12px">Tap a class above to see who came each week.</div>
@@ -1581,7 +1632,7 @@
   <div class="box">
     <h3>🔑 Forgot the PIN?</h3>
     <div class="sub" id="rsSub">We will email a 6-digit code to the email you registered with.</div>
-    <div id="rsStep1"><button id="rsSend" onclick="resetSend()" style="background:var(--accent);color:#0f1218">Send the code to my email</button></div>
+    <div id="rsStep1"><input id="rsEmail" type="email" placeholder="Your email address" autocomplete="email"><button id="rsSend" onclick="resetSend()" style="background:var(--accent);color:#0f1218">Send the code to my email</button></div>
     <div id="rsStep2" style="display:none">
       <input id="rsCode" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit code from the email" autocomplete="one-time-code" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);margin-top:8px">
       <input id="rsPin" type="password" inputmode="numeric" maxlength="4" placeholder="New PIN (4 digits)" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);margin-top:8px">
@@ -1608,9 +1659,15 @@
   <div class="err" id="rgErr"></div>
   <button class="abtn pri" id="rgBtn" onclick="doRegister()">Send request</button>
   <button class="abtn" id="rgOwner" style="display:none" onclick="admOpen()">👑 Owner panel</button>
+  <button class="abtn" onclick="showFeatures()">⭐ See what Premium includes</button>
+  <div class="verline" data-nol onclick="verTap()" id="rgVer"></div>
 </div></div>
 
 <div id="gate"><div class="rin" id="gateBody"></div></div>
+
+<div class="overlay" id="olOverlay"><div class="box"><h3>👑 Owner login</h3><div class="sub">Owner email and password.</div>
+  <input id="olEmail" type="email" placeholder="Owner email" autocomplete="username"><input id="olPass" type="password" placeholder="Password" autocomplete="current-password">
+  <div class="err" id="olErr"></div><button id="olGo" onclick="ownerLoginGo()" style="background:var(--accent);color:#0f1218">Log in</button><button onclick="closeOL()" style="background:transparent;color:var(--muted)">Cancel</button></div></div>
 
 <div class="overlay" id="mdl"><div class="box" id="mdlBox"></div></div>
 
@@ -1864,7 +1921,7 @@ function srv() {
     if (k === 'withFailureHandler') return function (f) { bad = f; return p; };
     return function () {
       const args = Array.prototype.slice.call(arguments);
-      api(k, args).then(function (r) { if (ok) ok(r); }, function (e) { if (bad) bad(e); else console.error(e); });
+      api(k, args).then(function (r) { if (ok) ok(r); }, function (e) { logProblem(k, e); if (bad) bad(e); else console.error(e); });
     };
   } });
   return p;
@@ -2152,11 +2209,11 @@ let cStudentRow = null;
 let recent = [];
 
 // First FREE_WEEKS weeks of a month: payment status is NOT shown.
-const FREE_WEEKS = 2;
+let FREE_WEEKS = 2;
 let aGrade = null;       // '*' = all classes
 let aMarked = [];
 
-const DEFAULT_FEE = 1500;
+let DEFAULT_FEE = 1500;
 let picked = {};         // rowIndex -> true (ticked rows on Home)
 let feeCtx = null;
 let manyMode = false;
@@ -2178,6 +2235,10 @@ function monthOpts(cur) {
 function viewSel(tab, cur) {
   return '<select class="vsel" onchange="setView(\'' + tab + '\',this.value)" aria-label="Month">' + monthOpts(cur) + '</select>';
 }
+function vShort(cur) { return cur < 0 ? 'YEAR' : (pLong(cur).slice(0, 3).toUpperCase() + ' ' + String(pYM(cur).y).slice(2)); }
+function vpickHtml(tab, cur) {
+  return '<span class="vl">' + vShort(cur) + ' ▾</span><select aria-label="Month" onchange="setView(\'' + tab + '\',this.value)">' + monthOpts(cur) + '</select>';
+}
 function setView(tab, v) {
   VIEW[tab] = Number(v);
   if (tab === 'home' || tab === 'pm') drawHome();
@@ -2189,16 +2250,11 @@ function homeValue() { if (!HOME) return 0; return VIEW.home < 0 ? HOME.year : (
 function drawHome() {
   if (!HOME) return;
   const v = VIEW.home, p = VIEW.pm;
-  document.getElementById('ypLbl').textContent = v < 0
-    ? 'Class fees collected · ' + pLong(0).slice(0, 3) + ' ' + pYM(0).y + ' - ' + pLong(NM() - 1).slice(0, 3) + ' ' + pYM(NM() - 1).y
-    : 'Class fees collected · ' + pLong(v);
-  document.getElementById('homeSel').innerHTML = viewSel('home', v);
+  document.getElementById('ypLbl').textContent = 'Class Fees Collected';
+  document.getElementById('homeSel').innerHTML = vpickHtml('home', v);
   showYearly(homeValue());
-  document.getElementById('pmSel').innerHTML = viewSel('pm', p);
+  document.getElementById('pmSel').innerHTML = vpickHtml('pm', p);
   document.getElementById('pm').textContent = p < 0 ? HOME.pm : HOME.pmBy[p];
-  document.getElementById('pmSub').innerHTML = p < 0
-    ? 'Whole year: LKR ' + money2(HOME.year)
-    : esc(pLong(p)) + ': LKR ' + money2(HOME.tot[p]) + '<br>Whole year: ' + HOME.pm + ' paid · LKR ' + money2(HOME.year);
 }
 
 function fmt(n) {
@@ -2233,6 +2289,9 @@ function classColour(g) {
 
 /* ---------- Tabs ---------- */
 function showTab(t) {
+  if (t === 'attend' && !needFeat('attendance', 'Attend')) return;
+  if (t === 'all' && !needFeat('attall', 'Att. All')) return;
+  if (t === 'ana' && !needFeat('analysis', 'Analysis')) return;
   const tabs = { home: ['pageHome', 'navHome'], collect: ['pageCollect', 'navCollect'],
                  attend: ['pageAttend', 'navAttend'], all: ['pageAll', 'navAll'], ana: ['pageAna', 'navAna'],
                  about: ['pageAbout', 'navAbout'], student: ['pageStudent', null] };
@@ -2571,6 +2630,7 @@ function copyText(txt, done) {
   try { navigator.clipboard.writeText(txt).then(done, fallback); } catch (e) { fallback(); }
 }
 function sendReminder(row, openWa) {
+  if (!needFeat('whatsapp', 'WhatsApp reminders')) return;
   const r = anaCompute().rows.find(function (x) { return x.s.rowIndex === row; });
   if (!r) return;
   const txt = reminderText(r), ph = waPhone(r.s.phone);
@@ -2583,6 +2643,7 @@ function sendReminder(row, openWa) {
   });
 }
 function copyReminders(openWa) {
+  if (!needFeat('whatsapp', 'WhatsApp reminders')) return;
   if (!anaLate.length) return;
   if (openWa) window.open('https://wa.me/' + teacherWa(), '_blank');
   const txt = 'Class fees not paid (' + new Date().toLocaleDateString() + ')\n' + anaLate.map(function (r, i) {
@@ -2800,6 +2861,7 @@ function searchRun() {
   list.classList.add('show');
 }
 function openSearch() {
+  if (!needFeat('search', 'Search')) return;
   document.body.classList.add('searchopen');
   const q = document.getElementById('q');
   setTimeout(function () { q.focus(); }, 30);
@@ -3037,12 +3099,7 @@ function renderAbout() {
   '<li>ළමයාගේ නම වෙනස් කළොත් පරණ ගෙවීම් වල වෙලාවල් (rating) ඒ නමට ගැලපෙන්නේ නැහැ. නම් හැකි තරම් එක විදිහට තියාගන්න.</li>' +
   '<li>Dashboard එකේ පහළ දකුණු කෙළවරේ app version එක පේනවා (දැන් v' + (currentData && currentData.version || '') + ').</li></ul>' +
   '';
-  document.getElementById('aboutBody').innerHTML = aboutTiles(raw) + '<div class="card wacard"><h3>📲 Teacher WhatsApp</h3>' +
-  '<div class="hint" style="margin:0 2px 10px">ළමයාගේ phone number එකක් නැති වෙලාවට reminder එක copy වෙලා open වෙන්නේ මේ number එකේ WhatsApp chat එක. Number එක හරි wa.me link එක හරි දාලා Save කරන්න (PIN එක ඕන).</div>' +
-  '<div class="lbl2">Now</div><div class="wanow">' + WA_SVG + ' <b>' + esc(waPretty(teacherWa())) + '</b></div>' +
-  '<div class="lbl2" style="margin-top:12px">New number or link</div>' +
-  '<div class="feebox"><input id="waIn" type="text" inputmode="tel" placeholder="07X XXX XXXX  or  https://wa.me/94…" autocomplete="off">' +
-  '<button class="btn" onclick="saveTeacherWa()">Save</button></div></div>';
+  document.getElementById('aboutBody').innerHTML = aboutTiles(raw);
 }
 function waPretty(d) {
   d = String(d || '');
@@ -3188,6 +3245,7 @@ function pickedItems() {
     .map(function (s) { return { row: s.rowIndex, name: s.name }; });
 }
 function togglePick(r, on) {
+  if (on && !needFeat('bulk', 'Bulk actions')) return;
   if (on) picked[r] = true; else delete picked[r];
   const tr = document.getElementById('row-' + r);
   if (tr) tr.classList.toggle('picked', on);
@@ -3332,6 +3390,7 @@ function rowTap(rowIndex) {
 
 /* ---------- Add / remove ---------- */
 function toggleMany() {
+  if (!manyMode && !needFeat('bulk', 'Bulk actions')) return;
   manyMode = !manyMode;
   document.getElementById('name').style.display = manyMode ? 'none' : '';
   document.getElementById('names').style.display = manyMode ? '' : 'none';
@@ -4423,36 +4482,6 @@ const FEATURES_HTML =
   '<li><b>ආරක්ෂාව</b>: PIN එක, දින 30ක් unlock, delete වලට PIN.</li>' +
   '<li><b>පෙනුම</b>: පාට theme 7ක්, dark / light, Aa✎ බොත්තමෙන් ඕන text එකක් වෙනස් කිරීම.</li>' +
   '<li><b>Share</b>: app එක WhatsApp වලින් අලුත් කෙනෙක්ට යවන්න පුළුවන්. එයාගේ දත්ත එයාගේම Sheet එකේ.</li></ul>';
-function aboutTiles(raw) {
-  const parts = raw.split('<!--T:').slice(1).map(function (x) {
-    const e = x.indexOf('-->'), m = x.slice(0, e).split('|');
-    return { id: m[0], ic: m[1], ti: m[2], sub: m[3], html: x.slice(e + 3) };
-  });
-  const T = [{ id: 'feat', ic: '⭐', ti: 'Features', sub: 'මේ app එකේ තියෙන දේවල්', html: '<h4>⭐ මේ app එකේ features</h4>' + FEATURES_HTML }];
-  parts.forEach(function (p) {
-    if (SHARE && p.id === 'sheet') p.html = p.html.replace(/<h4>📶[\s\S]*?(?=<h4>)/, '');
-    T.push(p);
-  });
-  T.push({ id: 'txt', ic: '✏️', ti: 'Edit texts', sub: 'ඕන text එකක් වෙනස් කරන්න', html: aboutTextHtml() });
-  T.push({ id: 'share', ic: '📤', ti: 'Share app', sub: 'අලුත් කෙනෙක්ට යවන්න', html: aboutShareHtml() });
-  if (SHARE) T.push({ id: 'acct', ic: '👤', ti: 'My account', sub: 'PIN, batch, Sheet', html: aboutAcctHtml() });
-  if (SHARE && ST) {
-    T.push({ id: 'subs', ic: '⭐', ti: 'Subscription', sub: 'Plans and Premium', html: subTileHtml() });
-    T.push({ id: 'news', ic: '🆕', ti: "What's new", sub: 'Update notes', html: whatsNewTileHtml() });
-    if (ST.isOwner) T.push({ id: 'own', ic: '👑', ti: 'Owner panel', sub: 'People, payments, plans', html: '<p>Approve people, see payments and usage, edit plans and update notes.</p><button class="abtn pri" onclick="admOpen()">Open the Owner panel</button>' });
-  }
-  T.push({ id: 'resp', ic: '⚖️', ti: 'Responsibility', sub: 'වගකීම', html: aboutRespHtml() });
-  const cur = T.filter(function (t) { return t.id === ABOUT_OPEN; })[0];
-  return '<div class="atiles">' + T.map(function (t) {
-    return '<button class="atile' + (t.id === ABOUT_OPEN ? ' on' : '') + '" onclick="aboutOpen(\'' + t.id + '\')"><span class="ti">' + t.ic + '</span><b>' + esc(t.ti) + '</b><small>' + esc(t.sub) + '</small></button>';
-  }).join('') + '</div>' +
-  (cur ? '<div class="card guide apanel"><div class="ph"><h3>' + cur.ic + ' ' + esc(cur.ti) + '</h3><button onclick="aboutOpen(null)">✕ Close</button></div>' + cur.html + '</div>' : '');
-}
-function aboutOpen(id) {
-  ABOUT_OPEN = (id === ABOUT_OPEN) ? null : id;
-  renderAbout();
-  if (ABOUT_OPEN) { const a = document.querySelector('.apanel'); if (a) a.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
-}
 function aboutTextHtml() {
   return '<p>App එකේ තියෙන ඕන text එකක් (බොත්තම්, මාතෘකා, ලියලා තියෙන දේවල්) ඔයාට කැමති විදියට වෙනස් කරගන්න පුළුවන්.</p>' +
     '<ul><li>උඩ තියෙන <b>Aa✎</b> බොත්තම ඔබන්න. උඩින් පාට තීරුවක් ඇවිත් Text edit ON කියලා පෙන්නනවා.</li>' +
@@ -4470,34 +4499,6 @@ function aboutRespHtml() {
     '<li>Google Sheet එකේ තියෙන Backup tabs සහ Google Drive එකේ version history පාවිච්චි කරලා පරණ දත්ත ආපහු ගන්න පුළුවන්.</li></ul>';
 }
 function shareUrl() { return (currentData && currentData.shareUrl) || storeGet('cf_share_url') || ''; }
-function shareMsg(u) {
-  return '📚 *Class Fees* · පන්ති ගාස්තු app එක\n' +
-    'පන්තියේ ගාස්තු, ළමයින්ගේ ගෙවීම් සහ පැමිණීම ලේසියෙන් බලාගන්න:\n\n' +
-    '1️⃣ මේ link එක open කරන්න:\n' + u + '\n' +
-    '2️⃣ ඔයාගේ Google account එකෙන් Allow කරන්න ("Google hasn\'t verified" කිව්වොත් Advanced → Go to Class Fees ඔබන්න)\n' +
-    '3️⃣ නම, WhatsApp number, email සහ PIN එකක් (ඉලක්කම් 4) දීලා Register වෙන්න\n' +
-    '4️⃣ ඔයාගේම Google Drive එකේ Sheet එකක් ඉබේම හැදෙනවා. ඔයාගේ දත්ත තියෙන්නේ ඒකේ විතරයි\n' +
-    '5️⃣ ළමයි add කරලා, Collect / Attend tabs වලින් ගෙවීම් සහ පැමිණීම mark කරන්න\n\n' +
-    '📲 iPhone: Safari → Share → Add to Home Screen';
-}
-function aboutShareHtml() {
-  const u = shareUrl();
-  let h = '<p>මේ app එක වෙන කෙනෙක්ට (sir කෙනෙක්ට, miss කෙනෙක්ට) යවන්න පුළුවන්. ඒ යන්නේ <b>හිස් app එක</b> විතරයි. ඔයා දාපු ළමයි, ගෙවීම්, නම්, ඔයාගේ Sheet එකේ කිසිම දෙයක් යන්නේ නැහැ.</p>' +
-    '<ul><li>අලුත් කෙනා link එක open කරලා Google එකෙන් Allow කරලා, නම / WhatsApp / email / PIN දීලා Register වෙනවා.</li>' +
-    '<li>එතකොට එයාගේම Google Drive එකේ අලුත් Sheet එකක් ඉබේම හැදෙනවා. එයාගේ දත්ත ඔක්කොම තියෙන්නේ ඒකේ.</li>' +
-    '<li>ඔයාගේ GitHub එකට හෝ Sheet එකට එයාට කිසිම සම්බන්ධයක් නැහැ. ඉස්සරහට app එක update කළොත් එයාලටත් ඉබේම update වෙනවා.</li></ul>';
-  if (!u) {
-    h += '<div class="hint" style="margin:8px 2px">Share edition එකේ web app link එක (script.google.com/…/exec) මෙතන paste කරලා Save කරන්න. එක පාරක් විතරයි.</div>' +
-      '<input id="shUrl" type="text" placeholder="https://script.google.com/macros/s/…/exec" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)">' +
-      '<button class="abtn pri" onclick="saveShareUrl()">Save link</button>';
-  } else {
-    h += '<div class="lbl2">යවන්න තියෙන message එක</div><div class="sharetxt">' + esc(shareMsg(u)) + '</div>' +
-      '<button class="abtn wa" onclick="shareWA()">' + WA_SVG + ' WhatsApp වලින් share කරන්න</button>' +
-      '<button class="abtn" onclick="shareCopy()">📋 Message එක copy කරන්න</button>' +
-      (SHARE ? '' : '<button class="abtn" onclick="storeDel(\'cf_share_url\');aboutOpen(\'share\')" style="font-weight:500;color:var(--muted)">Link එක වෙනස් කරන්න</button>');
-  }
-  return h;
-}
 function saveShareUrl() {
   const v = (document.getElementById('shUrl').value || '').trim();
   if (!/^https:\/\/script\.google\.com\/.+\/exec/.test(v)) { alert('That is not a web app link. It looks like https://script.google.com/macros/s/…/exec'); return; }
@@ -4685,6 +4686,9 @@ function shareBoot() {
 }
 function routeStatus() {
   const st = ST;
+  syncOwnerUI();
+  if (st.settings && st.settings.app) { DEFAULT_FEE = Number(st.settings.app.defaultFee) || DEFAULT_FEE; FREE_WEEKS = st.settings.app.freeWeeks != null ? Number(st.settings.app.freeWeeks) : FREE_WEEKS; }
+  const rv = document.getElementById('rgVer'); if (rv) rv.textContent = 'Version ' + CLIENT_VER;
   document.getElementById('reg').classList.remove('show');
   document.getElementById('gate').classList.remove('show');
   if (st.status === 'none' || st.status === 'owner') {
@@ -4717,8 +4721,8 @@ function showGate() {
   }[st.status] || ['⏳', 'Waiting', ''];
   let h = '<h1>' + m[0] + ' ' + m[1] + '</h1><p class="sub">' + esc(m[2]) + '</p>';
   if (S.subWa) h += '<button class="abtn wa" onclick="gateWa()">' + WA_SVG + ' Message the owner on WhatsApp</button>';
-  h += '<button class="abtn pri" onclick="gateCheck()">↻ Check again</button>' +
-       '<p class="hint" style="text-align:center;margin-top:14px">The app opens here as soon as the owner approves you.</p>';
+  h += '<button class="abtn" onclick="showFeatures()">⭐ See what Premium includes</button>' + '<button class="abtn pri" onclick="gateCheck()">↻ Check again</button>' +
+       '<p class="hint" style="text-align:center;margin-top:14px">The app opens here as soon as the owner approves you.</p>' + verLine();
   document.getElementById('gateBody').innerHTML = h;
   document.getElementById('gate').classList.add('show');
 }
@@ -4839,7 +4843,7 @@ function subTileHtml() {
   else if (k === 'expired') st = '⚠ Your Premium ended on ' + esc(dday(ST.plan.until)) + '.';
   else st = 'You can add up to <b>' + S.unpaidLimit + '</b> students for free. Subscribe to add more.';
   return '<p>' + st + '</p>' + S.plans.map(function (p) { return planCard(p, false, S.currency || 'LKR').replace(/onclick="[^"]*"/, ''); }).join('') +
-    (k === 'gift' ? '' : '<button class="abtn pri" onclick="showSub(null)">⭐ Subscribe / renew</button>');
+    '<h4>Free and Premium</h4>' + featureCompareHtml() + (k === 'gift' ? '' : '<button class="abtn pri" onclick="showSub(null)">⭐ Subscribe / renew</button>');
 }
 function whatsNewTileHtml() {
   const L = (ST && ST.notes) || [];
@@ -4898,7 +4902,8 @@ function admRender() {
   if (!AD) return;
   const C = admCounts(), cur = AD.settings.currency || 'LKR';
   const tabs = [['home', 'Overview'], ['req', 'Requests' + (C.pending ? ' (' + C.pending + ')' : '')], ['users', 'People (' + C.total + ')'],
-                ['pay', 'Payments' + (C.claims ? ' (' + C.claims + ')' : '')], ['plans', 'Plans & bank'], ['notes', "What's new"], ['bk', 'Backup']];
+                ['pay', 'Payments' + (C.claims ? ' (' + C.claims + ')' : '')], ['plans', 'Plans & bank'], ['feat', 'Features'], ['made', 'Made by'], ['notes', "What's new"],
+                ['prob', 'Problems' + ((AD.problems || []).length ? ' (' + AD.problems.length + ')' : '')], ['bk', 'Backup'], ['sec', 'Security']];
   document.getElementById('admTabs').innerHTML = tabs.map(function (t) {
     return '<div class="chip' + (AD_TAB === t[0] && !AD_USER ? ' on' : '') + '" onclick="admGo(\'' + t[0] + '\')">' + esc(t[1]) + '</div>';
   }).join('');
@@ -4909,6 +4914,10 @@ function admRender() {
   else if (AD_TAB === 'users') h = admUsersHtml();
   else if (AD_TAB === 'pay') h = admPayHtml(cur);
   else if (AD_TAB === 'plans') h = admPlansHtml();
+  else if (AD_TAB === 'feat') h = admFeaturesHtml();
+  else if (AD_TAB === 'made') h = admMadeHtml();
+  else if (AD_TAB === 'prob') h = admProblemsHtml();
+  else if (AD_TAB === 'sec') h = admSecurityHtml();
   else if (AD_TAB === 'notes') h = admNotesHtml();
   else if (AD_TAB === 'bk') h = admBackupHtml();
   document.getElementById('admBody').innerHTML = h;
@@ -5040,7 +5049,7 @@ function admPlansHtml() {
     }).join('') + '<button class="abtn" onclick="admPlanAdd()">＋ Add a plan</button></div>' +
     '<div class="card"><h3>🔔 Subscription window</h3>' + f('sTitle', 'Title', S.popupTitle) + ta('sBody', 'Message', S.popupBody, 3) +
     '<label class="lbl2" style="display:block;margin:10px 0 3px">Show the window</label><select id="sEvery" class="vsel" style="width:100%"><option value="open"' + (S.popupEvery === 'open' ? ' selected' : '') + '>Every time the app opens</option><option value="daily"' + (S.popupEvery === 'daily' ? ' selected' : '') + '>Once a day</option><option value="weekly"' + (S.popupEvery === 'weekly' ? ' selected' : '') + '>Once a week</option></select>' +
-    f('sLimit', 'Students allowed before paying (0 = none)', S.unpaidLimit, 'number') + f('sCur', 'Currency', S.currency) + '</div>' +
+    f('sCur', 'Currency', S.currency) + '</div>' +
     '<div class="card"><h3>💬 Messages</h3>' + ta('sPend', 'While waiting for approval', S.pendingMsg, 3) + ta('sRej', 'If a request is rejected', S.rejectMsg, 2) + ta('sSus', 'If an account is paused', S.suspendMsg, 2) + '</div>' +
     '<button class="abtn pri" onclick="admSaveSettingsGo()">💾 Save all</button>';
 }
@@ -5051,7 +5060,7 @@ function admCollectSettings() {
     plans.push({ id: v('pI' + i), name: v('pN' + i), price: v('pP' + i), days: v('pD' + i), features: v('pF' + i).split(/\r?\n/) });
   }
   return { subWa: v('sWa'), bank: { bank: v('sBank'), name: v('sBName'), number: v('sBNum'), branch: v('sBBr'), note: v('sBNote') }, plans: plans,
-           popupTitle: v('sTitle'), popupBody: v('sBody'), popupEvery: v('sEvery'), unpaidLimit: v('sLimit'), currency: v('sCur'),
+           popupTitle: v('sTitle'), popupBody: v('sBody'), popupEvery: v('sEvery'), currency: v('sCur'),
            pendingMsg: v('sPend'), rejectMsg: v('sRej'), suspendMsg: v('sSus') };
 }
 function admSaveSettingsGo() { admCall('admSaveSettings', [admCollectSettings()], function () { toast('✔ Saved', 'ok'); }); }
@@ -5126,22 +5135,462 @@ function closeReset() { document.getElementById('resetOverlay').classList.remove
 function resetSend() {
   const b = document.getElementById('rsSend'), er = document.getElementById('rsErr');
   b.disabled = true; er.textContent = '';
-  google.script.run.withSuccessHandler(function (masked) {
+  srv().withSuccessHandler(function (masked) {
     b.disabled = false;
     document.getElementById('rsStep1').style.display = 'none';
     document.getElementById('rsStep2').style.display = '';
     document.getElementById('rsSub').textContent = 'A code was sent to ' + masked + '. It works for 15 minutes.';
-  }).withFailureHandler(function (e) { b.disabled = false; er.textContent = (e && e.message) ? e.message : String(e); }).requestReset();
+  }).withFailureHandler(function (e) { b.disabled = false; er.textContent = (e && e.message) ? e.message : String(e); }).requestReset(document.getElementById('rsEmail').value.trim());
 }
 function resetConfirm() {
   const er = document.getElementById('rsErr'), c = document.getElementById('rsCode').value.trim(), n = document.getElementById('rsPin').value, n2 = document.getElementById('rsPin2').value;
   er.textContent = '';
   if (!/^\d{4}$/.test(n)) { er.textContent = 'The new PIN must be 4 digits.'; return; }
   if (n !== n2) { er.textContent = 'The two PINs are not the same.'; return; }
-  google.script.run.withSuccessHandler(function () {
+  srv().withSuccessHandler(function () {
     closeReset(); toast('✔ New PIN saved. Enter it now.', 'ok');
   }).withFailureHandler(function (e) { er.textContent = (e && e.message) ? e.message : String(e); }).confirmReset(c, n);
 }
+
+/* =====================  v26: owner login, problems, language, features, backups, About  ===================== */
+const CLIENT_VER = '26';
+function ownerOn() {
+  try { if (Number(localStorage.getItem('cf_owner_until')) > Date.now()) return true; } catch (e) {}
+  return !!(SHARE && typeof ST !== 'undefined' && ST && ST.isOwner);
+}
+function setOwnerMode(on) {
+  try { localStorage.setItem('cf_owner_until', on ? String(Date.now() + 12 * 36e5) : ''); } catch (e) {}
+  syncOwnerUI();
+}
+function syncOwnerUI() { document.body.classList.toggle('ownermode', ownerOn()); }
+syncOwnerUI();
+
+/* ---- 5 taps on the version number -> owner login ---- */
+let verTaps = 0, verTapT = null;
+function verTap() {
+  verTaps++;
+  clearTimeout(verTapT);
+  verTapT = setTimeout(function () { verTaps = 0; }, 2500);
+  if (verTaps >= 5) { verTaps = 0; ownerLoginOpen(); }
+}
+function verLine(extra) {
+  return '<div class="verline" data-nol onclick="verTap()">Version ' + esc(CLIENT_VER) + (extra || '') + '</div>';
+}
+function ownerLoginOpen() {
+  document.getElementById('olErr').textContent = '';
+  document.getElementById('olPass').value = '';
+  document.getElementById('olOverlay').classList.add('show');
+}
+function closeOL() { document.getElementById('olOverlay').classList.remove('show'); }
+function ownerLoginGo() {
+  const em = document.getElementById('olEmail').value.trim(), pw = document.getElementById('olPass').value, er = document.getElementById('olErr'), b = document.getElementById('olGo');
+  er.textContent = '';
+  if (!em || !pw) { er.textContent = 'Type the owner email and password.'; return; }
+  b.disabled = true;
+  srv().withSuccessHandler(function () {
+    b.disabled = false; closeOL(); setOwnerMode(true);
+    if (SHARE) { loadStatus(); setTimeout(admOpen, 700); }
+    else {
+      const u = (currentData && currentData.shareUrl) || '';
+      openModal('<h3>👑 Owner mode is ON</h3><div class="sub">For 12 hours the Aa✎ (edit any text) button is visible in this app.' + (u ? ' The Owner panel (people, payments, plans) lives in the share app.' : '') + '</div>' +
+        (u ? '<button style="background:var(--accent);color:#0f1218" onclick="window.open(\'' + esc(u) + '\',\'_blank\');closeModal()">Open the Owner panel (share app)</button>' : '') +
+        '<button onclick="closeModal()" style="background:transparent;color:var(--muted)">Close</button>');
+    }
+  }).withFailureHandler(function (e) { b.disabled = false; er.textContent = errMsg(e); }).ownerLogin(em, pw);
+}
+function ownerLogoutGo() {
+  setOwnerMode(false);
+  if (SHARE) srv().ownerLogout();
+  toast('Owner mode is OFF', 'ok');
+  if (document.getElementById('pageAbout').classList.contains('active')) renderAbout();
+}
+
+/* ---- Problem finder: where did it happen, what does it mean ---- */
+const FN_WHERE = {
+  getData: 'Loading your data from the Sheet', getAttendance: 'Loading attendance', getAttendanceAll: 'Loading Att. All',
+  setPayment: 'Saving a payment', setPaymentMany: 'Saving payments for many students', addStudents: 'Adding a student',
+  addWithResolve: 'Adding a student (same name)', removeStudents: 'Deleting students', moveStudents: 'Moving students to another class',
+  setFees: 'Changing a fee', renameStudent: 'Renaming a student', renameGrade: 'Renaming a class', setTeacherWhatsApp: 'Saving the teacher WhatsApp',
+  setPhone: 'Saving a phone number', setAttendance: 'Marking attendance', setAttendanceMany: 'Marking attendance', removeAttendance: 'Clearing attendance marks',
+  saveTexts: 'Saving changed texts', verifyPin: 'Checking the PIN', syncOps: 'Sending offline changes to the Sheet', makeBackup: 'Making a backup',
+  listBackups: 'Reading the backup list', requestReset: 'Sending the reset code', confirmReset: 'Saving a new PIN', ownerLogin: 'Owner login',
+  changePin: 'Changing the PIN', setPeriod: 'Starting a new batch', getStatus: 'Opening the app', register: 'Sending the request', page: 'The page itself'
+};
+function diag(msg) {
+  const m = String(msg || '');
+  const R = [
+    [/internet|offline|Failed to fetch|NetworkError|timed out|Timeout/i, 'There is no working internet connection.', 'Check Wi-Fi or mobile data and try again. Payments and attendance are kept on the phone and are sent later.', 'ඉන්ටර්නෙට් සම්බන්ධතාවයක් නැහැ.', 'Wi-Fi හෝ mobile data බලලා ආයෙ try කරන්න. ගෙවීම් සහ attendance phone එකේ save වෙලා පස්සේ යනවා.'],
+    [/Wrong PIN/i, 'The PIN was wrong, so nothing was changed.', 'Type the PIN again. If you forgot it use "Forgot PIN?".', 'PIN එක වැරදියි, ඒ නිසා කිසිවක් වෙනස් වුණේ නැහැ.', 'PIN එක ආයෙ ගහන්න. අමතක නම් "Forgot PIN?" පාවිච්චි කරන්න.'],
+    [/not approved|paused|Your account/i, 'This account is not approved (or was paused) by the owner.', 'Wait for approval or message the owner on WhatsApp.', 'මේ ගිණුම owner අනුමත කරලා නැහැ (නැත්නම් pause කරලා).', 'Approval එනකම් ඉන්න, නැත්නම් owner ට WhatsApp කරන්න.'],
+    [/cannot be opened|deleted from your Google Drive|no sheet/i, 'The Google Sheet of this app cannot be opened.', 'Check the Sheet was not deleted or moved to trash in Google Drive, and that you are signed in with the same Google account.', 'මේ app එකේ Google Sheet එක open කරන්න බැහැ.', 'Google Drive එකේ Sheet එක delete වෙලාද බලන්න, එකම Google account එකෙන්ද sign වෙලා ඉන්නේ කියලත්.'],
+    [/Two columns/i, 'Two month columns in the Sheet have the same name.', 'Open the Sheet, look at row 1 and rename the month that is repeated.', 'Sheet එකේ month columns දෙකකට එකම නම තියෙනවා.', 'Sheet එකේ පළවෙනි පේළිය බලලා දෙපාරක් තියෙන මාසයේ නම හදන්න.'],
+    [/SUBSCRIBE/i, 'This needs Premium.', 'Open About -> Subscription.', 'මේකට Premium ඕන.', 'About -> Subscription බලන්න.'],
+    [/quota|too many times|maximum execution|Service invoked|Exceeded/i, 'Google is limiting this app for now (too many requests).', 'Wait a few minutes and try again.', 'Google මේ app එක තාවකාලිකව සීමා කරලා (ඉල්ලීම් වැඩියි).', 'විනාඩි කීපයක් ඉඳලා ආයෙ try කරන්න.'],
+    [/Authorization|authorize|permission|Access denied|scope|not allowed/i, 'Google has not given this app permission yet (or a new permission is needed).', 'Open the Apps Script project, press Run on any function and press Allow, then deploy a New version.', 'Google එකෙන් මේ app එකට අවසරය දීලා නැහැ.', 'Apps Script එකේ ඕනම function එකක් Run කරලා Allow ඔබන්න. ඊට පස්සේ New version එකක් Deploy කරන්න.'],
+    [/Unknown action|is not a function|is not defined|Cannot read|undefined/i, 'Index.html and Code.gs are from different versions of the app.', 'Paste BOTH files of the same version again and deploy a New version.', 'Index.html සහ Code.gs එකම version එකේ නෙවෙයි.', 'එකම version එකේ ෆයිල් දෙකම ආයෙ paste කරලා New version එකක් Deploy කරන්න.'],
+    [/No HTML file/i, 'The HTML file named Index is missing in Apps Script.', 'Add an HTML file called Index and paste Index.html into it.', 'Apps Script එකේ Index කියන HTML file එක නැහැ.', 'Index නමින් HTML file එකක් හදලා Index.html paste කරන්න.']
+  ];
+  for (let i = 0; i < R.length; i++) if (R[i][0].test(m)) return { what: R[i][1], fix: R[i][2], whatSi: R[i][3], fixSi: R[i][4] };
+  return { what: 'Something unexpected went wrong.', fix: 'Try again. If it keeps happening, copy the details below and send them to the owner.', whatSi: 'බලාපොරොත්තු නැති ගැටළුවක් වුණා.', fixSi: 'ආයෙ try කරන්න. ආයෙත් වුණොත් පහළ විස්තර copy කරලා owner ට යවන්න.' };
+}
+let rpT = null, rpBuf = [];
+function logProblem(fn, err) {
+  try {
+    if (fn === 'reportProblem' || fn === 'getStatus' && false) return;
+    const msg = String((err && err.message) || err || '');
+    if (!msg || /SUBSCRIBE:/.test(msg)) return;
+    const d = diag(msg), scr = ((document.querySelector('.page.active') || {}).id || '').replace('page', '');
+    const it = { at: Date.now(), fn: fn, where: FN_WHERE[fn] || fn, screen: scr, msg: msg.slice(0, 220), what: d.what, fix: d.fix, whatSi: d.whatSi, fixSi: d.fixSi, ver: CLIENT_VER };
+    const L = jget('cf_problems', []);
+    L.unshift(it);
+    jset('cf_problems', L.slice(0, 30));
+    if (SHARE && !/internet|offline|Failed to fetch/i.test(msg)) {
+      rpBuf.push(it); clearTimeout(rpT);
+      rpT = setTimeout(function () { srv().reportProblem(rpBuf.splice(0)); }, 3000);
+    }
+  } catch (e) {}
+}
+window.addEventListener('error', function (e) { if (e && e.message && !/ResizeObserver/.test(e.message)) logProblem('page', e.message); });
+window.addEventListener('unhandledrejection', function (e) { logProblem('page', e && e.reason); });
+function problemsHtml() {
+  const L = jget('cf_problems', []), si = LANG === 'si';
+  let h = '<p>' + (si ? 'App එකේ මොනවා හරි වැරදුණාම මෙතන ලියවෙනවා: කොතනද වුණේ, ඒකේ තේරුම මොකක්ද, කරන්න ඕන දේ මොකක්ද.' : 'When something goes wrong it is written here: where it happened, what it means and what to do.') +
+    (SHARE ? (si ? ' මේවා app owner ටත් යනවා (ළමයින්ගේ දත්ත නැතුව).' : ' They are also sent to the app owner (never your class data).') : '') + '</p>';
+  if (!L.length) return h + '<div class="empty" style="text-align:center;padding:14px;color:var(--muted)">✔ ' + (si ? 'ගැටළු නැහැ' : 'No problems') + '</div>';
+  h += L.map(function (p) {
+    const d = new Date(p.at);
+    return '<div class="dupitem"><h4>' + esc(p.where) + (p.screen ? ' · ' + esc(p.screen) : '') + '</h4><div class="dsub">' + esc(d.toLocaleString()) + ' · v' + esc(p.ver) + '</div>' +
+      '<div style="font-size:13.5px;line-height:1.6"><b>' + (si ? 'මොකද වුණේ' : 'What happened') + ':</b> ' + esc(si && p.whatSi ? p.whatSi : p.what) + '<br><b>' + (si ? 'කරන්න ඕන' : 'What to do') + ':</b> ' + esc(si && p.fixSi ? p.fixSi : p.fix) + '</div>' +
+      '<div class="hint" style="margin:6px 0 0;word-break:break-word">' + esc(p.msg) + '</div></div>';
+  }).join('');
+  h += '<button class="abtn" onclick="copyText(JSON.stringify(jget(\'cf_problems\',[]),null,1),function(){toast(\'✔ Copied\',\'ok\')})">📋 ' + (si ? 'විස්තර copy කරන්න' : 'Copy the details') + '</button>' +
+    '<button class="abtn" onclick="jset(\'cf_problems\',[]);aboutOpen(\'guide\');aboutSub(\'prob\')">🧹 ' + (si ? 'මකන්න' : 'Clear') + '</button>';
+  return h;
+}
+
+/* ---- Features: which are free, which are Premium (share edition) ---- */
+function featLocked(id) {
+  if (!SHARE || typeof ST === 'undefined' || !ST || ownerOn()) return false;
+  const S = ST.settings || {};
+  if (S.freeAll) return false;
+  const f = (S.features || []).filter(function (x) { return x.id === id; })[0];
+  if (!f) return false;
+  const full = ST.plan && (ST.plan.kind === 'gift' || ST.plan.kind === 'premium');
+  return full ? f.premium === false : f.free === false;
+}
+function needFeat(id, label) {
+  if (!featLocked(id)) return true;
+  showSub(null, label + ' is a Premium feature.');
+  return false;
+}
+function featureCompareHtml() {
+  const S = ST && ST.settings; if (!S || !S.features) return '';
+  const ck = function (v) { return v ? '<span style="color:var(--paid)">✔</span>' : '<span style="color:var(--muted)">✕</span>'; };
+  let h = '<div class="ftable"><div class="fh"><span>Feature</span><span>Free</span><span>Premium</span></div>';
+  h += '<div class="fr"><span>Students</span><span>' + (S.unpaidLimit > 0 ? 'up to ' + S.unpaidLimit : '—') + '</span><span>no limit</span></div>';
+  S.features.forEach(function (f) { h += '<div class="fr"><span>' + esc(f.label) + '</span><span>' + ck(f.free) + '</span><span>' + ck(f.premium) + '</span></div>'; });
+  return h + '</div>';
+}
+function showFeatures() {
+  openModal('<h3>⭐ What Premium includes</h3>' + featureCompareHtml() + '<button onclick="closeModal();showSub(null)" style="background:var(--accent);color:#0f1218">See plans and prices</button><button onclick="closeModal()" style="background:transparent;color:var(--muted)">Close</button>');
+}
+
+/* ---- Backups (copies inside the Sheet, PDF print) ---- */
+function backupsHtml() {
+  if (featLocked('backups')) return '<p>Backups and PDF print are a Premium feature.</p><button class="abtn pri" onclick="showSub(null,\'Backups and PDF print is a Premium feature.\')">⭐ Subscribe</button>';
+  return '<p>' + (LANG === 'si' ? 'App එක හදන backup copies (Sheet එකේ "Backup …" tabs) මෙතන පේනවා. ඒ හැම එකක්ම PDF එකක් විදියට print කරන්න / save කරන්න පුළුවන්.' :
+    'The backup copies kept in your Sheet ("Backup …" tabs) are listed here. Each one can be opened as a PDF to print or save.') + '</p>' +
+    '<button class="abtn pri" onclick="bkMake()">➕ ' + (LANG === 'si' ? 'දැන් backup එකක් හදන්න' : 'Make a backup now') + '</button>' +
+    '<div id="bkList"><div class="empty" style="padding:12px;text-align:center;color:var(--muted)">Loading…</div></div>';
+}
+function bkLoad() {
+  srv().withSuccessHandler(bkDraw).withFailureHandler(function (e) { const b = document.getElementById('bkList'); if (b) b.innerHTML = '<div class="hint" style="color:var(--danger)">' + esc(errMsg(e)) + '</div>'; }).listBackups();
+}
+function bkMake() {
+  showLoader('Making a backup…');
+  srv().withSuccessHandler(function (r) { hideLoader(); toast('✔ Backup saved in your Sheet', 'ok'); bkDraw(r); })
+    .withFailureHandler(function (e) { hideLoader(); alert(errMsg(e)); }).makeBackup();
+}
+function bkDraw(r) {
+  const b = document.getElementById('bkList'); if (!b) return;
+  const link = function (u, label) { return '<a class="bklink" href="' + esc(u) + '" target="_blank" rel="noopener">' + label + '</a>'; };
+  let h = '<div class="arow"><div class="sinfo"><div class="sname">📄 ' + (LANG === 'si' ? 'දැන් තියෙන දත්ත' : 'Current data') + '</div><div class="ssub">' + (LANG === 'si' ? 'මේ මොහොතේ Sheet එකේ තියෙන ළමයි සහ ගෙවීම්' : 'Students and payments right now') + '</div></div>' + link(r.current, 'PDF') + '</div>' +
+    '<div class="arow"><div class="sinfo"><div class="sname">🗂 ' + (LANG === 'si' ? 'සම්පූර්ණ Sheet එක' : 'The whole Sheet') + '</div><div class="ssub">' + (LANG === 'si' ? 'හැම tab එකක්ම' : 'Every tab') + '</div></div>' + link(r.full, 'PDF') + '</div>';
+  h += '<div class="lbl2" style="margin:12px 2px 6px">' + (LANG === 'si' ? 'Backup history (දිනය අනුව)' : 'Backup history (by date)') + '</div>';
+  h += r.list.length ? r.list.map(function (x) {
+    return '<div class="arow"><div class="sinfo"><div class="sname">' + esc(x.when) + '</div><div class="ssub">' + esc(x.part) + '</div></div>' + link(x.pdf, 'PDF') +
+      '<button class="bkb" onclick="copyText(\'' + esc(x.pdf) + '\',function(){toast(\'✔ Link copied\',\'ok\')})" title="Copy link">🔗</button>' +
+      '<button class="bkb" onclick="window.open(\'https://wa.me/?text=\'+encodeURIComponent(\'Class Fees backup ' + esc(x.when) + ': ' + esc(x.pdf) + '\'),\'_blank\')" title="Send on WhatsApp">📤</button></div>';
+  }).join('') : '<div class="empty" style="padding:12px;text-align:center;color:var(--muted)">' + (LANG === 'si' ? 'තාම backups නැහැ. "දැන් backup එකක් හදන්න" ඔබන්න.' : 'No backups yet. Tap "Make a backup now".') + '</div>';
+  h += '<div class="hint" style="margin:8px 2px">' + (LANG === 'si' ? 'PDF link එක Google ගිණුමට අවසරය ඇති අයට විතරයි open වෙන්නේ. වෙන කෙනෙක්ට දෙන්න ඕන නම් PDF එක download කරලා යවන්න.' : 'A PDF link opens only for people who may open your Sheet. To give a PDF to someone else, download it first and send the file.') + '</div>' +
+    '<button class="abtn" onclick="window.open(\'' + esc(r.sheetUrl) + '\',\'_blank\')">📊 ' + (LANG === 'si' ? 'Google Sheet එක open කරන්න' : 'Open the Google Sheet') + '</button>';
+  b.innerHTML = h;
+}
+
+/* ---- Made by ---- */
+function madeBy() { return (SHARE && typeof ST !== 'undefined' && ST && ST.settings && ST.settings.madeBy) || (currentData && currentData.madeBy) || {}; }
+function madeTop() {
+  const m = madeBy(); if (!m.name) return '';
+  return '<div class="madetop" data-nol>Made by <b>' + esc(m.name) + '</b></div>';
+}
+function madeFoot() {
+  const m = madeBy(); if (!m.name) return '';
+  return '<div class="madecard">' + (m.photo ? '<img src="' + esc(m.photo) + '" alt="">' : '<div class="mph">' + esc(initials(m.name)) + '</div>') +
+    '<div><div class="mlb">Made by</div><div class="mnm">' + esc(m.name) + '</div>' + (m.text ? '<div class="mtx">' + esc(m.text) + '</div>' : '') + '</div></div>';
+}
+
+/* ---- Share (attractive) ---- */
+function shareMsg(u) {
+  return '✨ *Class Fees* ✨\n' +
+    '📚 පන්ති ගාස්තු, ගෙවීම් සහ පැමිණීම එක app එකක!\n\n' +
+    '💰 කවුද ගෙව්වේ, කවුද නැත්තේ එක බැල්මකින්\n' +
+    '✅ දවසෙන් දවස attendance, මාසෙන් මාස විශ්ලේෂණය\n' +
+    '📲 ළමයින්ට WhatsApp reminder එක ක්ෂණයෙන්\n' +
+    '🔒 ඔයාගේ දත්ත ඔයාගේම Google Sheet එකේ, PIN එකකින් ආරක්ෂිතයි\n\n' +
+    '👉 මෙතනින් පටන් ගන්න:\n' + u + '\n\n' +
+    '1️⃣ Link එක open කරලා Google account එකෙන් Allow කරන්න (Google hasn\'t verified කිව්වොත්: Advanced → Go to Class Fees)\n' +
+    '2️⃣ නම, WhatsApp, email, PIN (ඉලක්කම් 4) දීලා request එක යවන්න\n' +
+    '3️⃣ අනුමත වුණාම ඔයාගේම Sheet එක හැදිලා app එක open වෙනවා 🎉\n\n' +
+    '📱 iPhone: Safari → Share → Add to Home Screen';
+}
+function aboutShareHtml() {
+  const u = shareUrl();
+  let h = '<div class="sharecard"><div class="sc-ic">✨</div><b>Class Fees</b><small>' + (LANG === 'si' ? 'සහෝදර ගුරුවරයෙකුට / ගුරුවරියකට ඉතා පහසුවෙන් යවන්න' : 'Invite another teacher in one tap') + '</small></div>' +
+    '<p>' + (LANG === 'si' ? 'යන්නේ <b>හිස් app එක</b> විතරයි. ඔයාගේ ළමයි, ගෙවීම්, Sheet එකේ කිසිම දෙයක් යන්නේ නැහැ. අලුත් කෙනා Register වුණාම owner අනුමත කළාම එයාගේම Google Drive එකේ Sheet එකක් හැදෙනවා.' :
+      'Only the <b>blank app</b> is sent. Nothing of your students, payments or Sheet goes with it. The new person registers; when the owner approves, their own Sheet is created in their own Google Drive.') + '</p>';
+  if (!u) {
+    h += '<div class="hint" style="margin:8px 2px">Paste the web app link (script.google.com/…/exec) once and Save.</div>' +
+      '<input id="shUrl" type="text" placeholder="https://script.google.com/macros/s/…/exec" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)">' +
+      '<button class="abtn pri" onclick="saveShareUrl()">Save link</button>';
+  } else {
+    h += '<div class="wabubble">' + esc(shareMsg(u)) + '</div>' +
+      '<button class="abtn wa" onclick="shareWA()">' + WA_SVG + ' ' + (LANG === 'si' ? 'WhatsApp වලින් share කරන්න' : 'Share on WhatsApp') + '</button>' +
+      '<button class="abtn" onclick="shareCopy()">📋 ' + (LANG === 'si' ? 'Message එක copy කරන්න' : 'Copy the message') + '</button>' +
+      (SHARE ? '' : '<button class="abtn" onclick="storeDel(\'cf_share_url\');aboutOpen(\'share\')" style="font-weight:500;color:var(--muted)">Change the link</button>');
+  }
+  return h;
+}
+
+/* ---- Teacher WhatsApp panel ---- */
+function teacherWaHtml() {
+  return '<div class="hint" style="margin:0 2px 10px">' + (LANG === 'si' ? 'ළමයාගේ phone number එකක් නැති වෙලාවට reminder එක open වෙන්නේ මේ number එකේ WhatsApp chat එක. Number එක හරි wa.me link එක හරි දාලා Save කරන්න (PIN එක ඕන).' : 'When a student has no phone number the reminder opens this WhatsApp chat. Type a number or a wa.me link and Save (PIN needed).') + '</div>' +
+  '<div class="lbl2">Now</div><div class="wanow">' + WA_SVG + ' <b>' + esc(waPretty(teacherWa())) + '</b></div>' +
+  '<div class="lbl2" style="margin-top:12px">New number or link</div>' +
+  '<div class="feebox"><input id="waIn" type="text" inputmode="tel" placeholder="07X XXX XXXX  or  https://wa.me/94…" autocomplete="off"><button class="btn" onclick="saveTeacherWa()">Save</button></div>';
+}
+
+/* ---- Language (whole app) ---- */
+function langHtml() {
+  return '<p>' + (LANG === 'si' ? 'App එකේ භාෂාව තෝරන්න. සිංහල තෝරපු ගමන් මුළු app එකම සිංහලට හැරෙනවා.' : 'Choose the language of the whole app. Pick Sinhala and the whole app switches at once.') + '</p>' +
+    '<div class="langgrid"><button class="langbtn' + (LANG === 'en' ? ' on' : '') + '" onclick="setLang(\'en\')"><b>English</b><small>Default</small></button>' +
+    '<button class="langbtn' + (LANG === 'si' ? ' on' : '') + '" onclick="setLang(\'si\')"><b>සිංහල</b><small>Sinhala</small></button></div>';
+}
+
+/* ---- About: only a few tiles outside, the rest inside "About this app" ---- */
+let ABOUT_SUB = null;
+function aboutSub(id) { ABOUT_SUB = (id === ABOUT_SUB) ? null : id; renderAbout(); const a = document.querySelector('.apanel'); if (a) a.scrollIntoView({ block: 'nearest' }); }
+function aboutTiles(raw) {
+  const parts = raw.split('<!--T:').slice(1).map(function (x) {
+    const e = x.indexOf('-->'), m = x.slice(0, e).split('|');
+    return { id: m[0], ic: m[1], ti: m[2], sub: m[3], html: x.slice(e + 3) };
+  });
+  const G = [{ id: 'feat', ic: '⭐', ti: 'Features', sub: 'මේ app එකේ තියෙන දේවල්', html: '<h4>⭐ ' + (LANG === 'si' ? 'මේ app එකේ features' : 'Features of this app') + '</h4>' + FEATURES_HTML }];
+  parts.forEach(function (p) {
+    if (SHARE && p.id === 'sheet') p.html = p.html.replace(/<h4>📶[\s\S]*?(?=<h4>)/, '');
+    G.push(p);
+  });
+  if (SHARE && ST) G.push({ id: 'news', ic: '🆕', ti: "What's new", sub: 'Update notes', html: whatsNewTileHtml() });
+  G.push({ id: 'prob', ic: '🛠', ti: 'Problem finder', sub: 'Where did it go wrong?', html: problemsHtml() });
+  if (ownerOn()) G.push({ id: 'txt', ic: '✏️', ti: 'Edit texts', sub: 'ඕන text එකක් වෙනස් කරන්න', html: aboutTextHtml() });
+  const T = [];
+  if (SHARE && ST) T.push({ id: 'subs', ic: '⭐', ti: 'Subscription', sub: 'Plans and Premium', html: subTileHtml() });
+  T.push({ id: 'lang', ic: '🌐', ti: 'Language', sub: 'English · සිංහල', html: langHtml() });
+  T.push({ id: 'wa', ic: '📲', ti: 'Teacher WhatsApp', sub: 'Number වෙනස් කරන්න', html: teacherWaHtml() });
+  T.push({ id: 'bk', ic: '💾', ti: 'Backups', sub: 'History · PDF print', html: backupsHtml() });
+  if (SHARE) T.push({ id: 'acct', ic: '👤', ti: 'My account', sub: 'PIN, batch, Sheet', html: aboutAcctHtml() });
+  T.push({ id: 'resp', ic: '⚖️', ti: 'Responsibility', sub: 'වගකීම', html: aboutRespHtml() });
+  T.push({ id: 'guide', ic: '📖', ti: 'About this app', sub: 'How everything works', html: '' });
+  if (SHARE && ST && ST.isOwner) T.push({ id: 'own', ic: '👑', ti: 'Owner panel', sub: 'People, payments, plans', html: '<p>Approve people, see payments and usage, edit plans and features.</p><button class="abtn pri" onclick="admOpen()">Open the Owner panel</button><button class="abtn" onclick="ownerLogoutGo()">Log out of owner mode</button>' });
+  else if (ownerOn()) T.push({ id: 'ownoff', ic: '👑', ti: 'Owner mode', sub: 'ON', html: '<p>Owner mode is ON.</p><button class="abtn" onclick="ownerLogoutGo()">Log out of owner mode</button>' });
+  T.push({ id: 'share', ic: '📤', ti: 'Share app', sub: '', html: aboutShareHtml(), hidden: true });
+  const all = T.concat(G.map(function (g) { g.sub_ = true; return g; }));
+  const curT = T.filter(function (t) { return t.id === ABOUT_OPEN; })[0];
+  let panel = '';
+  if (curT) {
+    let body = curT.html;
+    if (curT.id === 'guide') {
+      const sub = G.filter(function (g) { return g.id === ABOUT_SUB; })[0];
+      body = '<div class="atiles sm">' + G.map(function (t) {
+        return '<button class="atile' + (t.id === ABOUT_SUB ? ' on' : '') + '" onclick="aboutSub(\'' + t.id + '\')"><span class="ti">' + t.ic + '</span><b>' + esc(t.ti) + '</b><small>' + esc(t.sub) + '</small></button>';
+      }).join('') + '</div>' + (sub ? '<div class="subpanel">' + sub.html + '</div>' : '<div class="hint" style="margin:6px 2px">' + (LANG === 'si' ? 'ඉහළින් කොටසක් තෝරන්න.' : 'Choose a part above.') + '</div>');
+    }
+    panel = '<div class="card guide apanel"><div class="ph"><h3>' + curT.ic + ' ' + esc(curT.ti) + '</h3><button onclick="aboutOpen(null)">✕ Close</button></div>' + body + '</div>';
+  }
+  return madeTop() + verLine() +
+    '<button class="sharehero" onclick="aboutOpen(\'share\')"><span class="sh-ic">✨</span><span class="sh-tx"><b>' + (LANG === 'si' ? 'App එක share කරන්න' : 'Share this app') + '</b><small>' + (LANG === 'si' ? 'සහෝදර ගුරුවරුන්ට එක ඔබලා යවන්න' : 'Send it to other teachers in one tap') + '</small></span><span class="sh-go">›</span></button>' +
+    '<div class="atiles">' + T.filter(function (t) { return !t.hidden; }).map(function (t) {
+      return '<button class="atile' + (t.id === ABOUT_OPEN ? ' on' : '') + '" onclick="aboutOpen(\'' + t.id + '\')"><span class="ti">' + t.ic + '</span><b>' + esc(t.ti) + '</b><small>' + esc(t.sub) + '</small></button>';
+    }).join('') + '</div>' + panel + madeFoot();
+}
+function aboutOpen(id) {
+  ABOUT_OPEN = (id === ABOUT_OPEN) ? null : id;
+  if (ABOUT_OPEN !== 'guide') ABOUT_SUB = null;
+  renderAbout();
+  if (ABOUT_OPEN === 'bk' && !featLocked('backups')) bkLoad();
+  if (ABOUT_OPEN) { const a = document.querySelector('.apanel'); if (a) a.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+}
+
+/* ---- Owner panel: features, made by, problems, security ---- */
+function admFeaturesHtml() {
+  const S = AD.settings, inp = 'width:100%;padding:11px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)';
+  return '<div class="card"><h3>🎁 Free for everyone</h3><label class="agree" style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px"><input type="checkbox" id="fAll"' + (S.freeAll ? ' checked' : '') + ' style="width:20px;height:20px;margin-top:2px"><span>Turn the paywall OFF: every feature open and no student limit for everybody. (A person can also be made free one by one in People.)</span></label></div>' +
+    '<div class="card"><h3>👥 Student limit</h3><div class="hint" style="margin:0 2px 6px">How many students a person who has not paid can add. 0 = they cannot add any. Premium and free-gift people have no limit.</div>' +
+    '<input id="fLimit" type="number" min="0" value="' + esc(S.unpaidLimit) + '" style="' + inp + '"></div>' +
+    '<div class="card"><h3>🔓 Features: Free and Premium</h3><div class="hint" style="margin:0 2px 8px">Tick what each group may use. A feature that is not ticked for a group shows the Premium window when they try it.</div>' +
+    '<div class="ftable edit"><div class="fh"><span>Feature</span><span>Free</span><span>Premium</span></div>' +
+    S.features.map(function (f, i) { return '<div class="fr"><span>' + esc(f.label) + '</span><span><input type="checkbox" id="ff' + i + '"' + (f.free ? ' checked' : '') + '></span><span><input type="checkbox" id="fp' + i + '"' + (f.premium ? ' checked' : '') + '></span></div>'; }).join('') + '</div></div>' +
+    '<div class="card"><h3>⚙ App settings for everybody</h3><label class="lbl2" style="display:block;margin:6px 0 3px">Default monthly fee</label><input id="aFee" type="number" min="0" value="' + esc((S.app || {}).defaultFee) + '" style="' + inp + '">' +
+    '<label class="lbl2" style="display:block;margin:10px 0 3px">Weeks allowed to pay before the red marks (0-4)</label><input id="aWeeks" type="number" min="0" max="4" value="' + esc((S.app || {}).freeWeeks) + '" style="' + inp + '"></div>' +
+    '<button class="abtn pri" onclick="admSaveFeatures()">💾 Save</button>';
+}
+function admSaveFeatures() {
+  const g = function (id) { return document.getElementById(id); };
+  const feats = AD.settings.features.map(function (f, i) { return { id: f.id, label: f.label, free: g('ff' + i).checked, premium: g('fp' + i).checked }; });
+  admCall('admSaveSettings', [{ freeAll: g('fAll').checked, unpaidLimit: g('fLimit').value, features: feats, app: { defaultFee: g('aFee').value, freeWeeks: g('aWeeks').value } }], function () { toast('✔ Saved', 'ok'); });
+}
+let MB_PHOTO = null;
+function admMadeHtml() {
+  const m = AD.settings.madeBy || {}, inp = 'width:100%;padding:11px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);margin-top:6px;font-family:inherit';
+  if (MB_PHOTO === null) MB_PHOTO = m.photo || '';
+  return '<div class="card"><h3>🙋 Made by</h3><div class="hint" style="margin:0 2px 6px">Shown at the top and bottom of About in everybody\'s app.</div>' +
+    '<div id="mbPrev">' + madeFootFrom({ name: m.name, text: m.text, photo: MB_PHOTO }) + '</div>' +
+    '<input id="mbName" type="text" placeholder="Name" value="' + esc(m.name || '') + '" style="' + inp + '">' +
+    '<textarea id="mbText" rows="2" placeholder="A short line (optional)" style="' + inp + '">' + esc(m.text || '') + '</textarea>' +
+    '<label class="lbl2" style="display:block;margin:10px 0 3px">Photo</label><input id="mbFile" type="file" accept="image/*" onchange="mbPick(this)" style="color:var(--text)">' +
+    '<button class="abtn" onclick="MB_PHOTO=\'\';admRender()">Remove the photo</button>' +
+    '<button class="abtn pri" onclick="admSaveMade()">💾 Save</button></div>';
+}
+function madeFootFrom(m) {
+  if (!m.name) return '<div class="hint">Nothing yet.</div>';
+  return '<div class="madecard">' + (m.photo ? '<img src="' + esc(m.photo) + '" alt="">' : '<div class="mph">' + esc(initials(m.name)) + '</div>') + '<div><div class="mlb">Made by</div><div class="mnm">' + esc(m.name) + '</div>' + (m.text ? '<div class="mtx">' + esc(m.text) + '</div>' : '') + '</div></div>';
+}
+function mbPick(inp) {
+  const f = inp.files && inp.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = function () {
+    const im = new Image();
+    im.onload = function () {
+      const c = document.createElement('canvas'), S = 180; c.width = c.height = S;
+      const sz = Math.min(im.width, im.height), sx = (im.width - sz) / 2, sy = (im.height - sz) / 2;
+      c.getContext('2d').drawImage(im, sx, sy, sz, sz, 0, 0, S, S);
+      MB_PHOTO = c.toDataURL('image/jpeg', 0.8);
+      document.getElementById('mbPrev').innerHTML = madeFootFrom({ name: document.getElementById('mbName').value, text: document.getElementById('mbText').value, photo: MB_PHOTO });
+    };
+    im.src = r.result;
+  };
+  r.readAsDataURL(f);
+}
+function admSaveMade() {
+  admCall('admSaveSettings', [{ madeBy: { name: document.getElementById('mbName').value, text: document.getElementById('mbText').value, photo: MB_PHOTO || '' } }], function () { MB_PHOTO = null; toast('✔ Saved. It shows in everybody\'s About.', 'ok'); });
+}
+function admProblemsHtml() {
+  const L = AD.problems || [];
+  return '<div class="hint" style="margin:0 2px 8px">Problems the apps found, with where it happened and what it means. No class data is ever sent.</div>' +
+    (L.length ? '<button class="abtn" onclick="admDo(\'admClearProblems\',[],\'Clear the list?\')">🧹 Clear the list</button>' : '') +
+    (L.length ? L.map(function (p) {
+      return '<div class="card"><div class="arow" style="margin:0 0 6px"><div class="sinfo"><div class="sname">' + esc(p.where) + (p.screen ? ' · ' + esc(p.screen) : '') + '</div><div class="ssub">' + esc(dt(p.at)) + ' · ' + esc(p.name || p.acct) + ' · v' + esc(p.ver) + '</div></div></div>' +
+        '<div style="font-size:13.5px;line-height:1.6">' + esc(p.what) + '</div><div class="hint" style="margin:6px 0 0;word-break:break-word">' + esc(p.msg) + '</div></div>';
+    }).join('') : '<div class="card empty">No problems reported. 🎉</div>');
+}
+function admSecurityHtml() {
+  const inp = 'width:100%;padding:11px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);margin-top:8px';
+  return '<div class="card"><h3>🔐 Owner login password</h3><div class="hint" style="margin:0 2px 6px">With this password and your owner email you can open the Owner panel from any app (tap the version number 5 times).' + (AD.hasPassword ? ' A password is set.' : ' <b>No password is set yet.</b>') + '</div>' +
+    (AD.hasPassword && !AD.isGoogleOwner ? '<input id="opOld" type="password" placeholder="Old password" style="' + inp + '">' : '') +
+    '<input id="opNew" type="password" placeholder="New password (6+ characters)" style="' + inp + '">' +
+    '<button class="abtn pri" onclick="admSetPw()">Save the password</button></div>' +
+    '<div class="card"><h3>Log out</h3><button class="abtn" onclick="ownerLogoutGo();admClose()">Log out of owner mode on this phone</button></div>';
+}
+function admSetPw() {
+  const o = document.getElementById('opOld'), n = document.getElementById('opNew').value;
+  admCall('admSetPassword', [n, o ? o.value : ''], function () { toast('✔ Password saved', 'ok'); });
+}
+
+const L10N = {"About": "ගැන", "About this app": "මේ app එක ගැන", "Add": "එකතු කරන්න", "Add Student": "ළමයෙක් එකතු කරන්න", "+ Add many names at once": "+ නම් ගොඩක් එකපාර දාන්න", "− Add one name": "− එක නමක් දාන්න", "＋ Add": "＋ එකතු කරන්න", "Adding up the fees…": "ගාස්තු එකතු කරමින්…", "All": "සියල්ල", "Amount": "මුදල", "Analysis": "විශ්ලේෂණය", "📈 Analysis": "📈 විශ්ලේෂණය", "App & PIN": "App සහ PIN", "Att. All": "Att. සියල්ල", "📅 Att. All": "📅 Att. සියල්ල", "Attend": "පැමිණීම", "Attendance": "පැමිණීම", "Attendance All": "සියල්ලන්ගේ පැමිණීම", "Attendance (0)": "පැමිණීම (0)", "Back": "ආපසු", "Back to the original text": "මුල් text එකටම ආපසු", "Backups": "Backups", "Black Gold": "Black Gold", "By class": "පන්තිය අනුව", "Came": "ආවා", "Came · Not paid": "ආවා · ගෙවලා නැහැ", "Came · Paid": "ආවා · ගෙව්වා", "Came · Part paid": "ආවා · කොටසක් ගෙව්වා", "Came, not paid": "ආවා, ගෙවලා නැහැ", "Cancel": "අවලංගු කරන්න", "Class": "පන්තිය", "Class (e.g. Grade 7 Home)": "පන්තිය (උදා: Grade 7 Home)", "Class Fees": "පන්ති ගාස්තු", "Class Fees Collected": "ලැබුණු පන්ති ගාස්තු", "Class day": "පන්ති දවස", "Class days came": "පන්තියට ආපු දවස්", "Clear": "මකන්න", "Clear all": "සියල්ල මකන්න", "Close": "වසන්න", "Collect": "එකතු කරන්න", "Collect Fees": "ගාස්තු එකතු කරන්න", "Collected": "එකතු කළා", "Collected This Month": "මේ මාසේ ලැබුණා", "Colour theme": "පාට theme", "Contacts": "Contacts", "Continue": "ඉදිරියට", "Dark / Light mode": "Dark / Light mode", "Dashboard": "ඩෑෂ්බෝඩ්", "▦ Dashboard": "▦ ඩෑෂ්බෝඩ්", "Default": "Default", "Delete": "මකන්න", "🗑 Delete": "🗑 මකන්න", "Did not come": "ආවේ නැහැ", "Done": "ඉවරයි", "Due": "ලැබිය යුතු", "Due so far": "මෙතෙක් ලැබිය යුතු", "Edit": "වෙනස් කරන්න", "✏️ Edit": "✏️ වෙනස් කරන්න", "Edit any text (hold a text)": "ඕන text එකක් වෙනස් කරන්න", "Edit attendance": "පැමිණීම වෙනස් කරන්න", "Edit the table": "table එක වෙනස් කරන්න", "Emerald": "Emerald", "English": "English", "Enter PIN to continue": "ඉදිරියට යන්න PIN එක ගහන්න", "Features": "Features", "Fee": "ගාස්තුව", "Fees for students who came": "ආපු ළමයින්ගේ ගාස්තු", "Finish editing": "වෙනස් කිරීම ඉවර කරන්න", "Forgot PIN?": "PIN අමතකද?", "🔑 Forgot the PIN?": "🔑 PIN අමතකද?", "Free": "නොමිලේ", "Free card": "Free card", "History · PDF print": "History · PDF print", "How everything in this app works": "මේ app එකේ හැමදේම වැඩ කරන විදිහ", "How everything works": "හැමදේම වැඩ කරන විදිහ", "Invite another teacher in one tap": "සහෝදර ගුරුවරයෙකුට එකම ඔබාමෙන් යවන්න", "Language": "භාෂාව", "🌐 Language": "🌐 භාෂාව", "Loading": "Loading", "Loading your students…": "ළමයි load කරමින්…", "Lock": "Lock", "Lock this device": "මේ device එක lock කරන්න", "Log in": "Log in", "Made by": "හදපු කෙනා", "Mark all": "සියල්ල mark කරන්න", "✔ Mark all": "✔ සියල්ල mark කරන්න", "Month": "මාසය", "Month by month": "මාසෙන් මාසෙට", "Monthly Total": "මාසික එකතුව", "Monthly collection": "මාසික එකතුව", "Monthly collection chart": "මාසික එකතුවේ chart", "Monthly fee": "මාසික ගාස්තුව", "Name": "නම", "New PIN (4 digits)": "අලුත් PIN (ඉලක්කම් 4)", "New PIN again": "අලුත් PIN නැවත", "New number or link": "අලුත් number හෝ link", "Not added yet": "තාම එකතු කරලා නැහැ", "Not paid": "ගෙවලා නැහැ", "Not paying": "ගෙවන්නේ නැහැ", "⚠ Not paying": "⚠ ගෙවන්නේ නැහැ", "Nothing to pay": "ගෙවන්න දෙයක් නැහැ", "Now": "දැන්", "Ocean": "Ocean", "One student name per line": "පේළියකට එක ළමයෙක්ගේ නම", "Other amount paid": "වෙන ගෙවපු මුදලක්", "Owes a little": "ටිකක් ගෙවන්න තියෙනවා", "Paid": "ලැබුණා", "Paid Months": "ගෙවපු මාස", "Paid on": "ගෙවපු දිනය", "Part": "කොටසක්", "Part paid": "කොටසක් ගෙව්වා", "Paying students": "ගෙවන ළමයි", "Payment health": "ගෙවීම් තත්ත්වය", "Payments": "ගෙවීම්", "Phone number": "Phone number", "📞 Phone number": "📞 Phone number", "Pick a class, pick a student, collect": "පන්තියක් තෝරලා, ළමයෙක් තෝරලා, එකතු කරන්න", "Pick a colour theme. Each one works in dark and light mode.": "පාට theme එකක් තෝරන්න. හැම එකක්ම dark සහ light mode දෙකේම වැඩ කරනවා.", "Present": "ආවා", "Present & not paid": "ආවා, ගෙවලා නැහැ", "Problem finder": "ගැටළු සොයන්නා", "Rate": "Rating", "Recently collected": "මෑතදී ලැබුණු", "Responsibility": "වගකීම", "⚖️ Responsibility": "⚖️ වගකීම", "Rose": "Rose", "Same name already exists": "එකම නම දැනටමත් තියෙනවා", "Save": "Save කරන්න", "Save link": "Link එක save කරන්න", "Search": "සොයන්න", "🔍 Search": "🔍 සොයන්න", "Search a student": "ළමයෙක්ව සොයන්න", "Search a student…": "ළමයෙක්ව සොයන්න…", "Select a whole class…": "සම්පූර්ණ පන්තියක් තෝරන්න…", "Select all": "සියල්ල තෝරන්න", "Select class": "පන්තිය තෝරන්න", "1. Select class": "1. පන්තිය තෝරන්න", "1. Select date": "1. දිනය තෝරන්න", "2. Collect payment": "2. ගෙවීම එකතු කරන්න", "2. Select class & mark students": "2. පන්තිය තෝරලා ළමයි mark කරන්න", "Send it to other teachers in one tap": "වෙන ගුරුවරුන්ට එකම ඔබාමෙන් යවන්න", "Send request": "Request එක යවන්න", "Send the code to my email": "Code එක මගේ email එකට යවන්න", "Set fee": "ගාස්තුව දාන්න", "Set the new PIN": "අලුත් PIN එක දාන්න", "Settings & Sheet": "Settings සහ Sheet", "Share": "Share", "Share this app": "App එක share කරන්න", "📤 Share app": "📤 App එක share කරන්න", "Show": "පෙන්වන්න", "Sinhala": "සිංහල", "Status": "තත්ත්වය", "Still to collect": "තාම ලැබිය යුතු", "Still to pay": "තාම ගෙවන්න තියෙන", "Student": "ළමයා", "Student name": "ළමයාගේ නම", "Students": "ළමයි", "Sunset": "Sunset", "Switch to light mode": "Light mode වලට මාරු වෙන්න", "Switch to dark mode": "Dark mode වලට මාරු වෙන්න", "Tap a class above to see its students.": "ළමයි බලන්න උඩින් පන්තියක් tap කරන්න.", "Tap a class above to see who came each week.": "සතියෙන් සතියට කවුද ආවේ බලන්න උඩින් පන්තියක් tap කරන්න.", "Tap to mark": "mark කරන්න tap කරන්න", "Teacher WhatsApp": "ගුරුවරයාගේ WhatsApp", "📲 Teacher WhatsApp": "📲 ගුරුවරයාගේ WhatsApp", "The whole class period at a glance": "මුළු පන්ති කාලයම එක බැල්මකින්", "Theme": "Theme", "🎨 Theme": "🎨 Theme", "Total": "එකතුව", "Track every payment, every month": "හැම මාසයේම හැම ගෙවීමක්ම බලන්න", "Up to date": "ගෙවලා ඉවරයි", "Updating…": "Update කරමින්…", "Week 1": "සතිය 1", "Week 2": "සතිය 2", "Week 3": "සතිය 3", "Week 4": "සතිය 4", "Week 5": "සතිය 5", "WhatsApp": "WhatsApp", "WhatsApp number": "WhatsApp number", "Whole year": "මුළු අවුරුද්ද", "YEAR": "අවු.", "Whole year · weeks came": "මුළු අවුරුද්ද · ආපු සති", "Who came each week, month by month": "සතියෙන් සතියට, මාසෙන් මාසෙට කවුද ආවේ", "Your email address": "ඔයාගේ email ලිපිනය", "⭐ Best payers": "⭐ හොඳම ගෙවන අය", "💤 Stopped coming": "💤 නතර වුණ අය", "💰 Collect": "💰 එකතු කරන්න", "💰 Collect a payment": "💰 ගෙවීමක් එකතු කරන්න", "✅ Attend": "✅ පැමිණීම", "💡 Tips": "💡 උපදෙස්", "📚 Class Fees": "📚 පන්ති ගාස්තු", "📖 About this app": "📖 මේ app එක ගැන", "💾 Backups": "💾 Backups", "✔ Add full fee payment": "✔ සම්පූර්ණ ගාස්තුව ගෙව්වා කියලා දාන්න", "＋ Add this amount": "＋ මේ මුදල එකතු කරන්න", "✖ Clear month (not paid)": "✖ මාසය clear කරන්න (ගෙවලා නැහැ)", "✔ Collected": "✔ එකතු කළා", "✕ Clear all": "✕ සියල්ල clear කරන්න", "✕ Close": "✕ වසන්න", "‹ Close": "‹ වසන්න", "⇄ Change class": "⇄ පන්තිය මාරු කරන්න", "✎ Change this text": "✎ මේ text එක වෙනස් කරන්න", "Collected in December 2026": "ලැබුණු මුදල", "Choose a part above.": "ඉහළින් කොටසක් තෝරන්න.", "Choose the language of the whole app. Pick Sinhala and the whole app switches at once.": "App එකේ භාෂාව තෝරන්න. සිංහල තෝරපු ගමන් මුළු app එකම සිංහලට හැරෙනවා.", "How is this counted? See the": "මේක ගණන් හදන්නේ කොහොමද? බලන්න", "tab.": "කොටස.", "blank app": "හිස් app එක", "Only the": "යන්නේ", "early": "කලින්", "= nothing left to pay.": "= ගෙවන්න තව දෙයක් නැහැ.", "= came 3 or more weeks without paying, or has 3 or more months unpaid.": "= සති 3ක් හෝ වැඩිය ගෙවලා නැතුව ආවා, නැත්නම් මාස 3ක් හෝ වැඩියක් ගෙවලා නැහැ.", "= still owes part of a fee, or came 1-2 weeks without paying. Not yet 3 weeks / 3 months behind.": "= ගාස්තුවෙන් කොටසක් තාම ගෙවන්න තියෙනවා, නැත්නම් සති 1-2ක් ගෙවලා නැතුව ආවා. තාම සති 3ක් / මාස 3ක් ගෙවල නැහැ කියන සීමාවට ආවේ නැහැ.", "Index.html and Code.gs are from different versions of the app.": "Index.html සහ Code.gs එකම version එකේ නෙවෙයි.", "The table is view only. Tap ✏️ Edit at the top to change fees, names, classes, mark payments or delete. Purple rows are free-card students.": "Table එක බලන්න විතරයි. ගාස්තු, නම්, පන්ති වෙනස් කරන්න, ගෙවීම් mark කරන්න, නැත්නම් delete කරන්න උඩ ✏️ Edit ඔබන්න. දම් පාට පේළි free-card ළමයි.", "This class already has a student with the same name. What should happen?": "මේ පන්තියේ එකම නමින් ළමයෙක් දැනටමත් ඉන්නවා. මොකක්ද කරන්න ඕන?", "Tick the boxes (press a box and drag down to tick many, or pick a whole class above) to delete, change class or set fee for many students at once. With students ticked, tap a month of any ticked student to save that payment for all of them. Tap a fee to edit it, tap a month to mark a payment. Double-tap a name to rename the student, or double-tap a class to rename the whole class. Tap ✔ Done when finished.": "ළමයි ගොඩක් එකපාර delete කරන්න, පන්තිය මාරු කරන්න, ගාස්තුව දාන්න කොටු tick කරන්න (කොටුවක් ඔබාගෙන පහළට ඇදලා ගොඩක් tick කරන්න, නැත්නම් උඩින් සම්පූර්ණ පන්තියක් තෝරන්න). ළමයි tick කරලා ඉන්නකොට ඒ අයගෙන් කෙනෙක්ගේ මාසයක් tap කළොත් ඒ ගෙවීම හැමෝටම save වෙනවා. ගාස්තුවක් tap කරලා වෙනස් කරන්න, මාසයක් tap කරලා ගෙවීමක් mark කරන්න. නමක් double-tap කළොත් ළමයාගේ නම වෙනස් කරන්න, පන්තියක් double-tap කළොත් මුළු පන්තියේම නම වෙනස් කරන්න පුළුවන්. ඉවර වුණාම ✔ Done ඔබන්න.", "We will email a 6-digit code to the email you registered with.": "ඔයා register වුණු email එකට ඉලක්කම් 6ක code එකක් එවනවා.", "When a student has no phone number the reminder opens this WhatsApp chat. Type a number or a wa.me link and Save (PIN needed).": "ළමයාගේ phone number එකක් නැති වෙලාවට reminder එක open වෙන්නේ මේ WhatsApp chat එක. Number එකක් හරි wa.me link එකක් හරි දාලා Save කරන්න (PIN ඕන).", "When something goes wrong it is written here: where it happened, what it means and what to do.": "මොනවා හරි වැරදුණාම මෙතන ලියවෙනවා: කොතනද වුණේ, ඒකේ තේරුම මොකක්ද, කරන්න ඕන දේ මොකක්ද.", "⚠ Payment check is ON: students who join without paying are highlighted in red.": "⚠ ගෙවීම් පරීක්ෂාව ON: ගෙවන්නේ නැතුව එන ළමයි රතු පාටින් පේනවා.", "✎ Text edit is ON · hold any text to change it · tap Aa✎ again to finish": "✎ Text edit ON · වෙනස් කරන්න ඕන text එක ඔබාගෙන ඉන්න · ඉවර වුණාම Aa✎ ආයෙ ඔබන්න", "No class days marked yet.": "තාම පන්ති දවස් mark කරලා නැහැ.", "No one has come 3 weeks without paying. 🎉": "කවුරුත් සති 3ක් ගෙවලා නැතුව ආවේ නැහැ. 🎉", "No fees are due yet this month (first 2 weeks)": "මේ මාසේ තාම ගාස්තු ගෙවන්න වෙලාව ආවේ නැහැ (පළවෙනි සති 2)", "Mark students when they join the class": "පන්තියට එද්දි ළමයි mark කරන්න", "Enter PIN to delete": "Delete කරන්න PIN එක ගහන්න", "Owner email": "Owner email", "Owner email and password.": "Owner email සහ password.", "Password": "Password", "👑 Owner login": "👑 Owner login", "👑 Owner panel": "👑 Owner panel", "⭐ See what Premium includes": "⭐ Premium වල තියෙන දේවල් බලන්න", "⭐ Features of this app": "⭐ මේ app එකේ features", "➕ Make a backup now": "➕ දැන් backup එකක් හදන්න", "📋 Copy": "📋 Copy", "📋 Copy the details": "📋 විස්තර copy කරන්න", "🧹 Clear": "🧹 මකන්න", "What happened:": "මොකද වුණේ:", "What to do:": "කරන්න ඕන:", "Where did it go wrong?": "කොතනද වැරදුණේ?", "Last": "අන්තිම", "Version 26": "Version 26", "Reading your data": "දත්ත කියවමින්", "Subscription": "Subscription", "Plans and Premium": "Plans සහ Premium", "My account": "මගේ ගිණුම", "What's new": "අලුත් දේවල්", "Update notes": "Update notes"};
+const MON_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], MON_SI = ["ජනවාරි", "පෙබරවාරි", "මාර්තු", "අප්‍රේල්", "මැයි", "ජූනි", "ජූලි", "අගෝස්තු", "සැප්තැම්බර්", "ඔක්තෝබර්", "නොවැම්බර්", "දෙසැම්බර්"];
+const L10N_RX = [
+  [/^(January|February|March|April|May|June|July|August|September|October|November|December)( \d{4})?$/, null, function (m) { return MON_SI[MON_EN.indexOf(m[1])] + (m[2] || ''); }],
+  [/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{2})$/, null, function (m) { const i = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(m[1]); return MON_SI[i].slice(0, 3) + ' ' + m[2]; }],
+  [/^(\d+) students?$/, null, function (m) { return 'ළමයි ' + m[1] + ' දෙනා'; }],
+  [/^Collected in (.+)$/, null, function (m) { return m[1] + ' ලැබුණු මුදල'; }],
+  [/^(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) (\d{2}) ▾$/, null, function (m) { const i = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'].indexOf(m[1]); return MON_SI[i].slice(0, 3).toUpperCase() + ' ' + m[2] + ' ▾'; }],
+  [/^YEAR ▾$/, null, function () { return 'අවු. ▾'; }],
+  [/^Week (\d)$/, null, function (m) { return 'සතිය ' + m[1]; }]
+];
+
+/* ---- Language engine: English <-> Sinhala for the whole app ---- */
+let LANG = (function () { try { return localStorage.getItem('cf_lang') === 'si' ? 'si' : 'en'; } catch (e) { return 'en'; } })();
+ANA_LANG = LANG;
+const L10N_ORIG = new WeakMap();      // text node -> original English text
+const L10N_ATTR = new WeakMap();      // element -> {attr: original}
+let l10nBusy = false;
+function l10nText(s) {
+  const key = s.trim();
+  if (!key) return null;
+  if (L10N[key]) return s.replace(key, L10N[key]);
+  for (let i = 0; i < L10N_RX.length; i++) { const m = L10N_RX[i][0].exec(key); if (m) return s.replace(key, L10N_RX[i][2](m)); }
+  const mm = /^([^A-Za-z0-9]+\s*)(.+)$/.exec(key);
+  if (mm && L10N[mm[2]]) return s.replace(key, mm[1] + L10N[mm[2]]);
+  return null;
+}
+function l10nNode(n) {
+  if (n.nodeType === 3) {
+    const par = n.parentNode;
+    if (!par || /^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(par.nodeName) && par.nodeName !== 'OPTION') return;
+    if (par.closest && par.closest('[data-nol]')) return;
+    if (LANG === 'si') {
+      if (L10N_ORIG.has(n)) { if (n.nodeValue !== L10N_ORIG.get(n).si) { /* changed by the app */ } else return; }
+      const t = l10nText(n.nodeValue);
+      if (t != null && t !== n.nodeValue) { L10N_ORIG.set(n, { en: n.nodeValue, si: t }); n.nodeValue = t; }
+    } else if (L10N_ORIG.has(n)) {
+      const o = L10N_ORIG.get(n); if (n.nodeValue === o.si) n.nodeValue = o.en; L10N_ORIG.delete(n);
+    }
+    return;
+  }
+  if (n.nodeType !== 1) return;
+  if (/^(SCRIPT|STYLE)$/.test(n.nodeName)) return;
+  if (n.hasAttribute && n.hasAttribute('data-nol')) return;
+  ['placeholder', 'title', 'aria-label'].forEach(function (a) {
+    if (!n.hasAttribute(a)) return;
+    let rec = L10N_ATTR.get(n) || {};
+    if (LANG === 'si') {
+      const cur = n.getAttribute(a);
+      if (rec[a] && rec[a].si === cur) return;
+      const t = l10nText(cur);
+      if (t != null && t !== cur) { rec[a] = { en: cur, si: t }; L10N_ATTR.set(n, rec); n.setAttribute(a, t); }
+    } else if (rec[a]) { if (n.getAttribute(a) === rec[a].si) n.setAttribute(a, rec[a].en); delete rec[a]; }
+  });
+  for (let c = n.firstChild; c; c = c.nextSibling) l10nNode(c);
+}
+function l10nAll() { l10nBusy = true; try { l10nNode(document.body); } finally { l10nBusy = false; } }
+const l10nObs = new MutationObserver(function (muts) {
+  if (l10nBusy) return;
+  if (LANG !== 'si') return;
+  l10nBusy = true;
+  try { muts.forEach(function (m) { if (m.type === 'characterData') l10nNode(m.target); else m.addedNodes.forEach(l10nNode); }); } finally { l10nBusy = false; }
+});
+l10nObs.observe(document.body, { childList: true, subtree: true, characterData: true });
+function setLang(l) {
+  LANG = l === 'si' ? 'si' : 'en';
+  try { localStorage.setItem('cf_lang', LANG); localStorage.setItem('cf_ana_lang', LANG); } catch (e) {}
+  ANA_LANG = LANG;
+  document.documentElement.lang = LANG === 'si' ? 'si' : 'en';
+  if (currentData) { try { render(currentData); } catch (e) {} }
+  if (document.getElementById('pageAna').classList.contains('active')) renderAnalysis();
+  if (document.getElementById('pageAbout').classList.contains('active')) renderAbout();
+  l10nAll();
+  toast(LANG === 'si' ? '✔ සිංහලට මාරු වුණා' : '✔ Language: English', 'ok');
+}
+setTimeout(l10nAll, 0);
 
 /* ---------- Dark / Light mode ---------- */
 function isLight() {
@@ -5193,6 +5642,7 @@ function renderPalettes() {
   }).join('');
 }
 function openPalette() {
+  if (!needFeat('themes', 'Colour themes')) return;
   renderPalettes();
   document.getElementById('palOverlay').style.display = 'flex';
 }
