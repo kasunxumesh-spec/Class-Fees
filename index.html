@@ -11,12 +11,6 @@
 <meta name="apple-mobile-web-app-title" content="Class Fees">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:title" content="Class Fees">
-<meta property="og:description" content="Class fees, attendance and reminders for teachers">
-<meta property="og:image" content="https://kasunxumesh-spec.github.io/Class-Fees/icon-512.png">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<link rel="icon" type="image/png" href="icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- config.js (only on GitHub) holds the Apps Script /exec link -->
 <script src="config.js" onerror="void 0"></script>
@@ -1086,6 +1080,12 @@
   .kpi.owe .kpisub { color: var(--danger); font-weight: 600; }
   .latecard { flex-direction: column; align-items: stretch; gap: 9px; cursor: pointer; }
   .latecard .lrow { display: flex; align-items: center; gap: 11px; }
+  .lbtns.stackb { flex-direction: column; }
+  .lbtns.stackb .sbtn { width: 100%; padding: 12px; font-size: 14px; }
+  .leavebox h3 { margin: 0 0 6px; font-size: 18px; }
+  .leavebox .owe { background: rgba(240,98,122,.14); border: 1px solid rgba(240,98,122,.35); border-radius: 14px; padding: 12px 14px; margin: 12px 0; }
+  .leavebox .owe b { color: var(--danger); font-size: 20px; display: block; }
+  .leavebox .sbtn { width: 100%; justify-content: center; padding: 13px; margin-top: 8px; font-size: 15px; }
   .lbtns { display: flex; gap: 8px; }
   .lbtns .sbtn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px; }
   .latecard .lbtns .sbtn:not(.wabtn) { background: rgba(0,0,0,.25); color: #fff; border-color: rgba(255,255,255,.18); }
@@ -1436,6 +1436,7 @@
       </div>
       <div class="cmnote" id="cMonthNote"></div>
       <button class="collectBtn" id="cBtn" onclick="collect()">✔ Collected</button>
+      <button class="sbtn" id="cFree" style="width:100%;margin-top:8px;padding:12px;font-size:15px" onclick="collectFree()">🎁 Free this month</button>
     </div>
 
     <div class="card" id="recentCard" style="display:none">
@@ -1562,6 +1563,7 @@
     <input id="pAmt" type="number" inputmode="numeric" placeholder="Other amount paid">
     <button id="bPart" onclick="payPart()">＋ Add this amount</button>
     <button id="bClear" onclick="payClear()">✖ Clear month (not paid)</button>
+    <button id="bFree" onclick="payFree()">🎁 Free this month (no fee)</button>
     <button id="bCancel" onclick="closeBox()">Cancel</button>
   </div>
 </div>
@@ -2417,6 +2419,7 @@ function render(data) {
       }
       monthTotals[m] += a;
       yearlyCollected += a;
+      if (a === 0 && isFreeM(s, m)) { html += '<td class="m free" onclick="openBox(' + r + ',' + m + ')">Free</td>'; return; }
       let cls = 'unpaid', label = '';
       if (a > 0 && a >= s.fee) { cls = 'paid'; label = fmt(a); paidMonths++; paidByM[m]++; if (a > s.fee) cls = 'paid over'; }
       else if (a > 0) { cls = 'part'; label = fmt(a); }
@@ -2480,6 +2483,8 @@ function payScore(s, m, firstDay) {
   }
   return late === 1 ? 2 : 1;
 }
+function ymStr(i) { const t = pYM(i); return t.y + '-' + String(t.m + 1).padStart(2, '0'); }
+function ymIdx(str) { const p = String(str).split('-'); const P = PER(); return (Number(p[0]) - P.y) * 12 + (Number(p[1]) - 1 - P.m); }
 function anaCompute() {
   const now = new Date(), nowP = pNowRaw(), N = NM();
   const graceOver = now.getDate() > FREE_WEEKS * 7;
@@ -2507,14 +2512,21 @@ function anaCompute() {
     let owed = 0, charged = 0, full = 0, part = 0, unpaidWeeks = 0, unpaidMonths = 0, dueAmt = 0, paidOnDue = 0;
     let scoreSum = 0, scoreN = 0, early = 0;
     const came = [], status = [], charge = [], days = dayList[key] || {};
+    // the fee is for the recordings, so it is due every month from the month they joined (first came / first paid),
+    // whether or not they came. It stops only when the teacher marks the student as "not coming any more".
+    let startM = -1;
+    for (let m = 0; m < N && startM < 0; m++) { if ((wk[m] && Object.keys(wk[m]).length) || s.amounts[m] > 0) startM = m; }
+    if (startM < 0) startM = Math.max(0, nowP);
+    const leftIdx = s.left ? ymIdx(s.left) : 99999;
+    const freeSet = s.freeM || [];
     for (let m = 0; m < N; m++) {
       const ws = wk[m] ? Object.keys(wk[m]).map(Number) : [];
       came.push(ws.length);
       const a = s.amounts[m], isFull = a > 0 && a >= s.fee;
-      // the month is due when: the month is over, OR the first weeks are over today, OR they came after week FREE_WEEKS
+      // the month is due when the month is over, or the first weeks of this month are over, or they came after week FREE_WEEKS
       const pastGrace = ws.some(function (w) { return w > FREE_WEEKS; });
-      const isCharged = ws.length > 0 && (m < nowP || (m === nowP && graceOver) || pastGrace);
-      // once the month is due and not paid, EVERY week they came that month counts as "came without paying"
+      const isFree = freeSet.indexOf(ymStr(m)) >= 0 && !(a > 0);
+      const isCharged = !isFree && m >= startM && m < leftIdx && (m < nowP || (m === nowP && graceOver) || pastGrace);
       if (!isFull && isCharged) unpaidWeeks += ws.length;
       charge.push(isCharged);
       if (isCharged) {
@@ -2527,7 +2539,7 @@ function anaCompute() {
         scoreSum += sc; scoreN++;
         if (sc >= 4.5) early++;
       }
-      status.push(!ws.length ? '' : (isFull ? 'paid' : (a > 0 ? 'part' : (isCharged ? 'due' : 'open'))));
+      status.push(isFull ? 'paid' : (a > 0 ? 'part' : (isCharged ? 'due' : (isFree ? 'free' : (ws.length ? 'open' : '')))));
     }
     const rating = scoreN ? Math.round(scoreSum / scoreN * 2) / 2 : 0;
     const total = s.amounts.reduce(function (t, x) { return t + x; }, 0);
@@ -2538,10 +2550,17 @@ function anaCompute() {
       const gap = (new Date(cl) - new Date(ls)) / 864e5, ago = (now - new Date(ls)) / 864e5;
       if (gap >= 21 && ago >= 21) stopped = { last: ls, weeks: Math.floor(ago / 7) };
     }
-    return { s: s, owed: owed, charged: charged, full: full, part: part, unpaidWeeks: unpaidWeeks,
+    // "Still coming?": the last two months that were due were not paid at all and they did not come in either of them
+    let pending = false, lastDue = -1;
+    const dueIdx = []; for (let m = 0; m < N; m++) if (charge[m]) dueIdx.push(m);
+    if (!s.left && dueIdx.length >= 2) {
+      const c1 = dueIdx[dueIdx.length - 2], c2 = dueIdx[dueIdx.length - 1]; lastDue = c2;
+      pending = s.amounts[c1] === 0 && s.amounts[c2] === 0 && !came[c1] && !came[c2] && !(s.stay && s.stay >= ymStr(c2));
+    }
+    return { s: s, owed: owed, charged: charged, full: full, part: part, unpaidWeeks: unpaidWeeks, left: !!s.left, pending: pending,
              unpaidMonths: unpaidMonths, dueAmt: dueAmt, paidOnDue: paidOnDue, came: came, status: status,
              rating: rating, rated: scoreN, early: early, total: total, stopped: stopped, charge: charge, days: days,
-             late: unpaidWeeks >= 3 || unpaidMonths >= 3 };
+             late: unpaidMonths >= 1 };
   });
   return { rows: rows, nowP: nowP };
 }
@@ -2585,7 +2604,8 @@ const WA_SVG = '<svg viewBox="0 0 24 24"><path d="M12 2.5A9.5 9.5 0 0 0 3.8 16.8
 // A neat WhatsApp message for one student: the last 3 months only
 function reminderText(r) {
   const s = r.s, cur = Math.max(0, Math.min(NM() - 1, pNowRaw()));
-  const from = Math.max(0, cur - 2);
+  let from = Math.max(0, cur - 2);
+  for (let m = 0; m < from; m++) if (r.charge[m] && !(s.amounts[m] > 0 && s.amounts[m] >= s.fee)) { from = m; break; }
   const L = [];
   L.push('📚 *පන්ති ගාස්තු මතක් කිරීම*');
   L.push('');
@@ -2597,7 +2617,8 @@ function reminderText(r) {
   for (let m = from; m <= cur; m++) {
     const ds = (r.days[m] || []).slice().sort(function (a, b) { return a - b; });
     const a = s.amounts[m], full = a > 0 && a >= s.fee;
-    if (!ds.length && !a) continue;
+    if (!a && (s.freeM || []).indexOf(ymStr(m)) >= 0) continue;
+    if (!ds.length && !a && !r.charge[m]) continue;
     const owe = (r.charge[m] && !full) ? s.fee - a : 0;
     const uw = (r.charge[m] && !full) ? ds.length : 0;
     const mon = MONTH_LONG[pYM(m).m].slice(0, 3);
@@ -2732,19 +2753,21 @@ function renderAnalysis() {
   rows.forEach(function (r) {
     for (let m = 0; m < N; m++) {
       collected[m] += r.s.amounts[m];
-      if (!r.came[m]) continue;
-      cameCnt[m]++;
+      if (r.came[m]) cameCnt[m]++;
       const st = r.status[m];
       if (st === 'paid') fullCnt[m]++; else if (st === 'part') partCnt[m]++; else if (st === 'due') noneCnt[m]++;
-      if (st !== 'open') { due[m] += r.s.fee; paidOnDue[m] += Math.min(r.s.amounts[m], r.s.fee); }
+      if (st === 'paid' || st === 'part' || st === 'due') { due[m] += r.s.fee; paidOnDue[m] += Math.min(r.s.amounts[m], r.s.fee); }
     }
   });
   const periodCollected = sum(collected), dueTotal = sum(rows.map(function (r) { return r.dueAmt; }));
-  const paidDue = sum(rows.map(function (r) { return r.paidOnDue; })), outstanding = sum(rows.map(function (r) { return r.owed; }));
+  const paidDue = sum(rows.map(function (r) { return r.paidOnDue; })), outstanding = sum(rows.filter(function (r) { return !r.left; }).map(function (r) { return r.owed; }));
   const rate = dueTotal ? Math.min(100, Math.round(paidDue / dueTotal * 100)) : 100;
-  const late = rows.filter(function (r) { return r.late; });
-  const watch = rows.filter(function (r) { return !r.late && (r.owed > 0 || r.unpaidWeeks > 0); });
-  const ok = rows.filter(function (r) { return !r.late && r.owed === 0 && r.unpaidWeeks === 0; });
+  const act = rows.filter(function (r) { return !r.left; });              // students who left the class are not in any list
+  const unpaid = act.filter(function (r) { return r.owed > 0 && !r.pending; });   // everyone who owes fees (except the ones we are asking about)
+  const late = unpaid.filter(function (r) { return r.unpaidMonths >= 2; });
+  const watch = unpaid.filter(function (r) { return r.unpaidMonths < 2; });
+  const ok = act.filter(function (r) { return r.owed === 0; });
+  const askList = act.filter(function (r) { return r.pending; });
   const loadingNote = allRecs ? '' : '<div class="hint" style="margin:8px 2px 0">' + t('Loading attendance…') + '</div>';
 
   let h = lang;
@@ -2752,17 +2775,17 @@ function renderAnalysis() {
     '<div class="kpi wide"><div class="lbl">' + t('Collected') + ' · ' + pLong(0) + ' - ' + pLong(N - 1) + '</div><div class="val"><span class="cur">LKR</span> ' + money2(periodCollected) + '</div>' +
       '<div class="meter"><i style="width:' + rate + '%"></i></div>' +
       '<div class="hint" style="margin:6px 0 0">' + (dueTotal
-        ? (si ? 'ළමයි ආපු මාස වල ගාස්තුවෙන් ' + rate + '%ක් ලැබිලා' : rate + '% of the fees for the months students came')
+        ? (si ? 'ගෙවිය යුතු ගාස්තුවෙන් ' + rate + '%ක් ලැබිලා' : rate + '% of the fees that are due')
         : (si ? 'මේ මාසෙ ගාස්තු තාම ගෙවන්න ඕන නැහැ (මුල් සති ' + FREE_WEEKS + ')' : 'No fees are due yet this month (first ' + FREE_WEEKS + ' weeks)')) + '</div></div>' +
-    '<div class="kpi"><div class="lbl">' + t('Paying students') + '</div><div class="val">' + rows.length + '</div></div>' +
+    '<div class="kpi"><div class="lbl">' + t('Paying students') + '</div><div class="val">' + act.length + '</div></div>' +
     '<div class="kpi"><div class="lbl">' + t('Free card') + '</div><div class="val" style="color:var(--free)">' + (studs.length - rows.length) + '</div></div>' +
   '</div>';
 
   h += '<div class="card"><h3>' + t('Monthly collection') + '</h3><div class="chartwrap">' + anaChart(collected, due, C.nowP) + '</div>' +
        '<div class="chartkey"><span><i style="background:var(--accent);box-shadow:0 0 6px var(--accent)"></i>' + t('Collected') + '</span>' +
-       '<span><i style="background:repeating-linear-gradient(90deg,var(--muted) 0 5px,transparent 5px 9px)"></i>' + t('Fees for students who came') + '</span></div>' + loadingNote + '</div>';
+       '<span><i style="background:repeating-linear-gradient(90deg,var(--muted) 0 5px,transparent 5px 9px)"></i>' + (si ? 'ගෙවිය යුතු ගාස්තු' : 'Fees due') + '</span></div>' + loadingNote + '</div>';
 
-  const n = rows.length || 1;
+  const n = (ok.length + unpaid.length) || 1;
   h += '<div class="card"><h3>' + t('Payment health') + '</h3>' +
        '<div class="health"><i style="width:' + (ok.length / n * 100) + '%;background:var(--paid)"></i>' +
        '<i style="width:' + (watch.length / n * 100) + '%;background:var(--part)"></i>' +
@@ -2771,8 +2794,8 @@ function renderAnalysis() {
        '<div><b style="color:var(--part)">' + watch.length + '</b><small>' + t('Owes a little') + '</small></div>' +
        '<div><b style="color:var(--danger)">' + late.length + '</b><small>' + t('Not paying') + '</small></div></div>' +
        '<div class="hexp">' + (si
-         ? '<b>හරි (ගෙවලා)</b> = ගෙවන්න කිසිවක් ඉතුරු නැහැ.<br><b>පොඩ්ඩක් ගෙවන්න තියෙනවා</b> = ගාස්තුවෙන් කොටසක් ගෙවන්න තියෙනවා, නැත්නම් ගෙවන්නේ නැතුව සති 1-2ක් ආවා. තාම සති 3ක් / මාස 3ක් වෙලා නැහැ.<br><b>ගෙවන්නේ නැහැ</b> = ගෙවන්නේ නැතුව සති 3ක් හරි ඊට වැඩියෙන් ආවා, නැත්නම් මාස 3ක් හරි ඊට වැඩියෙන් ගෙවලා නැහැ.'
-         : '<b>Up to date</b> = nothing left to pay.<br><b>Owes a little</b> = still owes part of a fee, or came 1-2 weeks without paying. Not yet 3 weeks / 3 months behind.<br><b>Not paying</b> = came 3 or more weeks without paying, or has 3 or more months unpaid.') +
+         ? '<b>හරි (ගෙවලා)</b> = ගෙවන්න කිසිවක් ඉතුරු නැහැ.<br><b>පොඩ්ඩක් ගෙවන්න තියෙනවා</b> = මාසයක ගාස්තුව (හෝ කොටසක්) ගෙවන්න තියෙනවා.<br><b>ගෙවන්නේ නැහැ</b> = මාස 2ක් හරි ඊට වැඩියෙන් ගෙවලා නැහැ.<br>ගාස්තුව එන්නේ record කිරීම් වලට නිසා, පන්තියට ආවත් නැතත් හැම මාසෙකම ගාස්තුව ගෙවිය යුතුයි (මාසෙ මුල් සති ' + FREE_WEEKS + ' පහුවුණාට පස්සේ). පන්තියෙන් අයින් වුණා කියලා mark කරපු ළමයි මේ ලැයිස්තු වල නැහැ.'
+         : '<b>Up to date</b> = nothing left to pay.<br><b>Owes a little</b> = one month (or part of a month) is not paid.<br><b>Not paying</b> = 2 or more months are not paid.<br>The fee is for the recordings, so it is due every month after the first ' + FREE_WEEKS + ' weeks, whether the student came or not. Students marked as "not coming any more" are not in these lists.') +
        '</div></div>';
 
   const best = rows.filter(function (r) { return r.rated > 0 && r.rating > 0; })
@@ -2785,13 +2808,13 @@ function renderAnalysis() {
       anaStars(r.rating) + '</div>';
   }).join('') : '<div class="empty" style="padding:10px">' + t('No ratings yet. Ratings start when fees are paid.') + '</div>');
 
-  late.sort(function (a, b) { return (b.unpaidWeeks - a.unpaidWeeks) || (b.owed - a.owed); });
-  anaLate = late;
-  h += collCard('late', t('⚠ Not paying'), late.length, (late.length ? late.map(function (r) {
-    const heat = Math.min(0.5, 0.14 + r.unpaidWeeks * 0.04);
+  unpaid.sort(function (a, b) { return (b.unpaidMonths - a.unpaidMonths) || (b.owed - a.owed); });
+  anaLate = unpaid;
+  h += collCard('late', si ? '⚠ ගෙවලා නැති' : '⚠ Not paid', unpaid.length, (unpaid.length ? unpaid.map(function (r) {
+    const heat = Math.min(0.5, 0.12 + r.unpaidMonths * 0.1);
     const flags = [];
-    if (r.unpaidWeeks) flags.push('<span class="strong">' + (si ? 'ගෙවන්නේ නැතුව සති ' + r.unpaidWeeks + 'ක් ආවා' : 'came ' + pl(r.unpaidWeeks, 'week', 'weeks') + ' without paying') + '</span>');
-    if (r.unpaidMonths) flags.push('<span>' + (si ? 'මාස ' + r.unpaidMonths + 'ක් ගෙවලා නැහැ' : pl(r.unpaidMonths, 'month', 'months') + ' not paid') + '</span>');
+    flags.push('<span class="strong">' + (si ? 'මාස ' + r.unpaidMonths + 'ක් ගෙවලා නැහැ' : pl(r.unpaidMonths, 'month', 'months') + ' not paid') + '</span>');
+    if (r.part) flags.push('<span>' + (si ? 'කොටසක් ගෙවලා තියෙනවා' : 'part paid') + '</span>');
     return '<div class="arow bad latecard" style="background:rgba(240,98,122,' + heat.toFixed(2) + ')" onclick="openStudent(' + r.s.rowIndex + ')">' +
       '<div class="lrow"><div class="av">' + esc(initials(r.s.name)) + '</div>' +
       '<div class="sinfo"><div class="sname">' + esc(r.s.name) + '</div><div class="ssub">' + esc(r.s.grade) + (r.s.phone ? ' | 📞 ' + esc(r.s.phone) : '') + '</div>' +
@@ -2799,26 +2822,32 @@ function renderAnalysis() {
       '<span class="amt">LKR ' + money2(r.owed) + '</span></div>' +
       '<div class="lbtns"><button class="sbtn" onclick="event.stopPropagation();sendReminder(' + r.s.rowIndex + ',false)">📋 Copy</button>' +
       '<button class="sbtn wabtn" onclick="event.stopPropagation();sendReminder(' + r.s.rowIndex + ',true)">' + WA_SVG + ' WhatsApp</button></div></div>';
-  }).join('') : '<div class="empty" style="padding:10px">' + t('No one has come 3 weeks without paying. 🎉') + '</div>') + loadingNote);
+  }).join('') : '<div class="empty" style="padding:10px">' + (si ? 'ගෙවන්න තියෙන කිසිවෙක් නැහැ 🎉' : 'Nobody has unpaid fees. 🎉') + '</div>') + loadingNote);
 
-  const gone = rows.filter(function (r) { return r.stopped; }).sort(function (a, b) { return b.stopped.weeks - a.stopped.weeks; });
-  if (gone.length) {
-    h += collCard('gone', t('💤 Stopped coming'), gone.length, gone.map(function (r) {
-      return '<div class="arow"><div class="av">' + esc(initials(r.s.name)) + '</div>' +
-        '<div class="sinfo"><div class="sname">' + esc(r.s.name) + '</div><div class="ssub">' + esc(r.s.grade) + ' | ' + (si ? 'අන්තිමට ආවේ ' : 'last came ') + esc(r.stopped.last) + '</div></div>' +
-        '<span class="amt" style="color:var(--muted)">' + (si ? 'සති ' + r.stopped.weeks : r.stopped.weeks + ' weeks') + '</span></div>';
-    }).join('') + '<div class="hint" style="margin:8px 2px 0">' + t('Their class met in the last 3 weeks, but they did not come.') + '</div>');
+  // students who did not pay and did not come for the last 2 months: the teacher decides
+  if (askList.length) {
+    h += collCard('gone', si ? '❓ තවමත් පන්තියට එනවද?' : '❓ Still coming?', askList.length, askList.map(function (r) {
+      return '<div class="arow bad latecard" style="background:rgba(120,130,150,.16)">' +
+        '<div class="lrow" onclick="openStudent(' + r.s.rowIndex + ')"><div class="av">' + esc(initials(r.s.name)) + '</div>' +
+        '<div class="sinfo"><div class="sname">' + esc(r.s.name) + '</div><div class="ssub">' + esc(r.s.grade) + (r.s.phone ? ' | 📞 ' + esc(r.s.phone) : '') + '</div>' +
+        '<div class="flags"><span class="strong">' + (si ? 'මාස ' + r.unpaidMonths + 'ක් ගෙවලා නැහැ, ඇවිත් නැහැ' : pl(r.unpaidMonths, 'month', 'months') + ' not paid, did not come') + '</span></div></div>' +
+        '<span class="amt">LKR ' + money2(r.owed) + '</span></div>' +
+        '<div class="lbtns stackb"><button class="sbtn" onclick="stuState(' + r.s.rowIndex + ',\'left\')">' + (si ? '✖ අද පටන් පන්ති පැමිණෙන්නේ නැත' : '✖ Not coming to class from today') + '</button>' +
+        '<button class="sbtn" onclick="stuState(' + r.s.rowIndex + ',\'stay\')">' + (si ? '✔ මෙම සිසුවා ඉවත් වන්නේ නැත' : '✔ This student is not leaving') + '</button></div></div>';
+    }).join('') + '<div class="hint" style="margin:8px 2px 0">' + (si
+      ? 'මාස 2ක් ගාස්තුවත් ගෙවලා නැහැ, පන්තියටත් ඇවිත් නැහැ. <b>ඉවත් වන්නේ නැත</b> = ගෙවන්න තියෙන ඒවා එක්ක "ගෙවලා නැති" ලැයිස්තුවට යනවා. <b>පැමිණෙන්නේ නැත</b> = ලැයිස්තු වලින් අයින් වෙනවා (ගෙවපු ඒවා ඒ විදිහමයි).'
+      : 'Not paid and did not come for the last 2 months. <b>Not leaving</b> = goes to the "Not paid" list with what they owe. <b>Not coming</b> = removed from these lists (what they paid stays in the sheet).') + '</div>');
   }
 
   const cls = {};
   rows.forEach(function (r) {
     const g = r.s.grade || '-';
     const c = cls[g] || (cls[g] = { n: 0, col: 0, due: 0, paid: 0, late: 0 });
-    c.n++; c.col += r.total; c.due += r.dueAmt; c.paid += r.paidOnDue; if (r.late) c.late++;
+    c.n++; c.col += r.total; c.due += r.dueAmt; c.paid += r.paidOnDue; if (!r.left && r.owed > 0) c.late++;
   });
   const order = Object.keys(cls).sort(gradeSort);
   h += '<div class="card wrap"><h3 style="padding:14px 14px 0">' + t('By class') + '</h3><div class="mscroll"><table class="anatbl"><thead><tr>' +
-    '<th>' + t('Class') + '</th><th>' + t('Students') + '</th><th>' + t('Collected') + '</th><th>' + t('Not paying') + '</th><th>' + t('Rate') + '</th></tr></thead><tbody>' +
+    '<th>' + t('Class') + '</th><th>' + t('Students') + '</th><th>' + t('Collected') + '</th><th>' + t('Not paid') + '</th><th>' + t('Rate') + '</th></tr></thead><tbody>' +
     order.map(function (g) {
       const c = cls[g], rt = c.due ? Math.min(100, Math.round(c.paid / c.due * 100)) : 100, cc = classColour(g);
       return '<tr><td><span class="pill" style="color:' + cc[0] + ';background:' + cc[1] + '">' + esc(g) + '</span></td>' +
@@ -2908,6 +2937,79 @@ function openStudent(r) {
   if (!allRecs) loadAll();
 }
 function stuBack() { showTab(stuFrom || 'home'); }
+function isFreeM(s, m) { return (s.freeM || []).indexOf(ymStr(m)) >= 0; }
+function setFreeFor(list, m, on, doneMsg) {
+  const items = list.map(function (x) { return { grade: x.grade, name: x.name }; });
+  run('Saving…', function (r) { r.setFreeMonth(items, ymStr(m), on); }, function () {
+    toast('✔ ' + (doneMsg || (on ? 'Free: ' : 'Charged again: ') + pLong(m)), 'ok');
+    if (typeof renderCollect === 'function') renderCollect();
+  });
+}
+function payFree() {
+  if (!sel) return;
+  const m = sel.month, items = sel.items;
+  const list = items ? items.map(function (it) { return findStudent(it.row); }).filter(Boolean) : [findStudent(sel.row)].filter(Boolean);
+  const on = items ? true : !isFreeM(list[0], m);
+  closeBox();
+  setFreeFor(list, m, on, on ? (list.length > 1 ? list.length + ' students are free in ' + pLong(m) : 'Free month: ' + pLong(m)) : 'Charged again: ' + pLong(m));
+}
+function collectFree() {
+  const st = cStudentRow ? findStudent(cStudentRow) : null;
+  if (!st) { alert('Select a student first'); return; }
+  const m = Number(document.getElementById('cMonth').value);
+  setFreeFor([st], m, !isFreeM(st, m));
+}
+function classFreeOpen() {
+  if (!cGrade) return;
+  const list = currentData.students.filter(function (x) { return sameGrade(x.grade, cGrade) && !x.free; });
+  const si = ANA_LANG === 'si';
+  const opts = currentData.months.map(function (x, i) { return '<option value="' + i + '"' + (i === Math.max(0, pNow()) ? ' selected' : '') + '>' + pLong(i) + '</option>'; }).join('');
+  openModal('<div class="leavebox"><h3>🎁 ' + esc(cGrade) + (si ? ' - මාසයක් Free' : ' - free month') + '</h3>' +
+    '<div class="hint" style="margin:0 0 8px">' + (si ? 'මේ පන්තියේ ' + list.length + ' දෙනාටම තෝරපු මාසයේ ගාස්තුව නැහැ.' : 'No fee in the chosen month for all ' + list.length + ' students of this class.') + '</div>' +
+    '<select id="cfMonth" style="width:100%;padding:12px;border-radius:12px;font-size:16px">' + opts + '</select>' +
+    '<button class="sbtn" style="background:#1fa971;color:#fff;border-color:transparent" onclick="classFreeGo(true)">🎁 ' + (si ? 'සියල්ලන්ටම Free කරන්න' : 'Make it free for the whole class') + '</button>' +
+    '<button class="sbtn" onclick="classFreeGo(false)">↩ ' + (si ? 'Free අයින් කරන්න (ආයෙත් ගාස්තු)' : 'Remove free (charge again)') + '</button>' +
+    '<button class="sbtn" onclick="closeModal()">' + (si ? 'අවලංගු' : 'Cancel') + '</button></div>');
+}
+function classFreeGo(on) {
+  const m = Number(document.getElementById('cfMonth').value);
+  const list = currentData.students.filter(function (x) { return sameGrade(x.grade, cGrade) && !x.free; });
+  if (!list.length) { closeModal(); return; }
+  closeModal();
+  setFreeFor(list, m, on, (on ? 'Free for ' + list.length + ' students: ' : 'Charged again for ' + list.length + ' students: ') + pLong(m));
+}
+function leaveAsk(row) {
+  const s = findStudent(row); if (!s) return;
+  const R = anaCompute().rows.find(function (x) { return x.s.rowIndex === row; });
+  const si = ANA_LANG === 'si', mo = R ? R.unpaidMonths : 0, owed = R ? R.owed : 0;
+  openModal('<div class="leavebox"><h3>' + (si ? 'අද පටන් පන්ති පැමිණෙන්නේ නැතිද?' : 'Not coming to class from today?') + '</h3>' +
+    '<div class="hint" style="margin:0">' + esc(s.name) + ' · ' + esc(s.grade) + '</div>' +
+    (mo ? '<div class="owe">' + (si ? 'මේ වෙනකොට මාස ' + mo + 'ක ගාස්තු ගෙවලා නැත' : 'As of now, ' + mo + ' month' + (mo === 1 ? '' : 's') + ' of fees are not paid') + '<b>LKR ' + money2(owed) + '</b></div>'
+        : '<div class="owe" style="background:rgba(80,200,140,.12);border-color:rgba(80,200,140,.35)">' + (si ? 'ගෙවන්න ඉතුරු කිසිවක් නැත' : 'Nothing left to pay') + '</div>') +
+    (mo ? '<button class="sbtn wabtn" onclick="sendReminder(' + row + ',true)">' + WA_SVG + ' ' + (si ? 'WhatsApp පණිවිඩය යවන්න' : 'Send the WhatsApp reminder') + '</button>' +
+          '<button class="sbtn" onclick="sendReminder(' + row + ',false)">📋 ' + (si ? 'පණිවිඩය copy කරන්න' : 'Copy the reminder') + '</button>' : '') +
+    '<button class="sbtn" style="background:var(--danger);color:#fff;border-color:transparent" onclick="closeModal();stuStateDo(' + row + ',\'left\')">✖ ' + (si ? 'ඔව්, අද පටන් එන්නේ නැත' : 'Yes, not coming from today') + '</button>' +
+    '<button class="sbtn" onclick="closeModal()">' + (si ? 'අවලංගු' : 'Cancel') + '</button></div>');
+}
+function stuState(row, kind) { if (kind === 'left') leaveAsk(row); else stuStateDo(row, kind); }
+function stuStateDo(row, kind) {
+  const s = findStudent(row);
+  if (!s) return;
+  const cur = Math.max(0, Math.min(NM() - 1, pNowRaw()));
+  const C = anaCompute().rows.find(function (x) { return x.s.rowIndex === row; });
+  let ym = ymStr(cur);
+  if (kind === 'stay' && C) { const di = []; for (let m = 0; m < NM(); m++) if (C.charge[m]) di.push(m); if (di.length) ym = ymStr(di[di.length - 1]); }
+  const msg = kind === 'left' ? s.name + ' is not coming to the class any more. They will be removed from the unpaid lists. What they paid stays in the sheet.'
+            : kind === 'stay' ? s.name + ' is still coming. What they owe will stay in the Not paid list.'
+            : s.name + ' is back in the class.';
+  askPin(msg, function (pin) {
+    run('Saving…', function (r) { r.setStudentState(s.grade, s.name, kind, ym, pin); }, function () {
+      toast(kind === 'left' ? '✔ Marked as left' : kind === 'stay' ? '✔ Saved' : '✔ Back in the class', 'ok');
+      if (document.getElementById('pageStudent').classList.contains('active')) openStudent(row);
+      else renderAnalysis();
+    });
+  }, kind === 'left' ? 'Not coming any more?' : kind === 'stay' ? 'Still coming?' : 'Back in the class?', kind === 'left' ? '✖' : '✔');
+}
 function editPhone() {
   const s = findStudent(stuRow);
   if (!s) return;
@@ -2950,21 +3052,27 @@ function renderStudent() {
     '<div class="kpi wide"><div class="lbl">Total paid · ' + pLong(0) + ' - ' + pLong(N - 1) + '</div><div class="val"><span class="cur">LKR</span> ' + money2(total) + '</div>' +
     (r ? '<div style="margin-top:8px">' + anaStars(r.rating) + ' <span class="hint" style="margin:0 0 0 6px">' + (r.rated ? r.rating + ' / 5 payment rating' : 'no rating yet') + '</span></div>' : '') + '</div>' +
     '<div class="kpi' + (r && r.owed ? ' owe' : '') + '"><div class="lbl">Still to pay</div><div class="val" style="color:' + (r && r.owed ? 'var(--danger)' : 'var(--paid)') + '">LKR ' + money2(r ? r.owed : 0) + '</div>' +
-      '<div class="kpisub">' + (!r ? 'Free card' : (r.owed ? r.unpaidMonths + ' month' + (r.unpaidMonths === 1 ? '' : 's') + ' came, not paid' : 'Nothing to pay')) + '</div></div>' +
+      '<div class="kpisub">' + (!r ? 'Free card' : (r.owed ? r.unpaidMonths + ' month' + (r.unpaidMonths === 1 ? '' : 's') + ' not paid' : 'Nothing to pay')) + '</div></div>' +
     '<div class="kpi"><div class="lbl">Class days came</div><div class="val">' + dates.length + '</div></div>' +
   '</div>';
 
   const flags = [];
   if (s.free) flags.push('<span class="sflag sf-free">Free card</span>');
-  if (r && r.late) flags.push('<span class="sflag sf-bad">Not paying · came ' + r.unpaidWeeks + ' week' + (r.unpaidWeeks === 1 ? '' : 's') + ' without paying</span>');
-  else if (r && (r.owed || r.unpaidWeeks)) flags.push('<span class="sflag sf-warn">Owes a little</span>');
+  if (r && r.left) flags.push('<span class="sflag sf-mute">Left the class · from ' + esc(pLong(Math.max(0, ymIdx(s.left)))) + '</span>');
+  else if (r && r.pending) flags.push('<span class="sflag sf-mute">Still coming? · not paid, did not come for 2 months</span>');
+  else if (r && r.unpaidMonths >= 2) flags.push('<span class="sflag sf-bad">Not paying · ' + r.unpaidMonths + ' months not paid</span>');
+  else if (r && r.owed) flags.push('<span class="sflag sf-warn">Owes a little</span>');
   else if (r) flags.push('<span class="sflag sf-ok">Up to date</span>');
-  if (r && r.stopped) flags.push('<span class="sflag sf-mute">Stopped coming · last came ' + esc(r.stopped.last) + '</span>');
   h += '<div class="sflags">' + flags.join('') + '</div>';
   h += '<div class="card phonecard"><span>📞</span><div class="sinfo"><div class="lbl2" style="margin:0">Phone number</div>' +
        '<div class="sname">' + (s.phone ? esc(s.phone) : '<span style="color:var(--muted);font-weight:500">Not added yet</span>') + '</div></div>' +
        '<button class="sbtn" onclick="editPhone()">' + (s.phone ? '✏️ Edit' : '＋ Add') + '</button></div>';
-  if (r && (r.owed || r.unpaidWeeks)) {
+  if (r && !r.left) {
+    h += '<div class="lbtns stubtns"><button class="sbtn" onclick="stuState(' + s.rowIndex + ',\'left\')">✖ Not coming any more</button></div>';
+  } else if (r && r.left) {
+    h += '<div class="lbtns stubtns"><button class="sbtn" onclick="stuState(' + s.rowIndex + ',\'rejoin\')">↩ Back in the class</button></div>';
+  }
+  if (r && !r.left && r.owed) {
     h += '<div class="lbtns stubtns"><button class="sbtn" onclick="sendReminder(' + s.rowIndex + ',false)">📋 Copy reminder</button>' +
          '<button class="sbtn wabtn" onclick="sendReminder(' + s.rowIndex + ',true)">' + WA_SVG + ' Send on WhatsApp</button></div>';
   }
@@ -2982,7 +3090,8 @@ function renderStudent() {
     else if (a > s.fee && s.fee > 0) st = '<span class="tag bad">Paid twice?' + SI_PAID + '</span>';
     else if (a > 0 && a >= s.fee) st = tagPaid();
     else if (a > 0) st = '<span class="tag part">Part</span>';
-    else if (came && (r && r.status[m] === 'due')) st = '<span class="tag due">Not paid' + SI_DUE + '</span>';
+    else if (r && r.status[m] === 'free') st = '<span class="tag free">Free</span>';
+    else if (r && r.status[m] === 'due') st = '<span class="tag due">Not paid' + SI_DUE + '</span>';
     else if (came) st = '<span class="tag no">Not due yet</span>';
     else st = '<span style="color:var(--muted)">Did not come</span>';
     const t = s.payT && s.payT[m];
@@ -3622,6 +3731,7 @@ function openBox(rowIndex, m) {
     document.getElementById('bFull').textContent = '✔ Mark all fully paid (each with their own fee)';
     document.getElementById('bPart').textContent = '＋ Add this amount to each';
     document.getElementById('bClear').textContent = '✖ Clear this month for all ' + many.length;
+    document.getElementById('bFree').textContent = '🎁 Free this month for all ' + many.length;
     document.getElementById('pAmt').value = '';
     document.getElementById('overlay').style.display = 'flex';
     return;
@@ -3633,6 +3743,7 @@ function openBox(rowIndex, m) {
   document.getElementById('bFull').textContent = '✔ Mark fully paid (' + fmt(s.fee) + ')';
   document.getElementById('bPart').textContent = '＋ Add this amount';
   document.getElementById('bClear').textContent = '✖ Clear month (not paid)';
+  document.getElementById('bFree').textContent = isFreeM(s, m) ? '↩ Remove "Free" for this month' : '🎁 Free this month (no fee)';
   document.getElementById('pAmt').value = '';
   document.getElementById('overlay').style.display = 'flex';
 }
@@ -3718,7 +3829,7 @@ function renderCollect() {
     const all = currentData.students.filter(function (s) { return sameGrade(s.grade, cGrade); });
     const stOf = function (s) {
       const a = s.amounts[nowM];
-      return s.free ? 'free' : (a > 0 && a >= s.fee ? (a > s.fee ? 'over' : 'paid') : (a > 0 ? 'part' : 'due'));
+      return (s.free || (a === 0 && isFreeM(s, nowM))) ? 'free' : (a > 0 && a >= s.fee ? (a > s.fee ? 'over' : 'paid') : (a > 0 ? 'part' : 'due'));
     };
     const f = VIEW.cfilter;
     const studs = (yearView || f === 'all') ? all : all.filter(function (s) {
@@ -3729,7 +3840,8 @@ function renderCollect() {
       '<button class="' + (f === 'all' ? 'on' : '') + '" onclick="setCFilter(\'all\')">All</button>' +
       '<button class="' + (f === 'paid' ? 'on' : '') + '" onclick="setCFilter(\'paid\')">Paid' + SI_PAID + '</button>' +
       '<button class="' + (f === 'due' ? 'on' : '') + '" onclick="setCFilter(\'due\')">Due' + SI_DUE + '</button></div>';
-    list.innerHTML = bar + (studs.length ? studs.map(function (s) {
+    const cfBtn = '<button class="sbtn" style="width:100%;margin:0 0 10px;padding:11px;font-size:14px" onclick="classFreeOpen()">🎁 Free month for the whole class…</button>';
+    list.innerHTML = cfBtn + bar + (studs.length ? studs.map(function (s) {
       const a = s.amounts[nowM];
       let tg = tagDue();
       if (yearView) {
@@ -3835,7 +3947,7 @@ function resetCollectBtn() {
 }
 // The first month from now that is not fully paid (Dec paid -> Jan). Used when a student is picked.
 function nextUnpaidMonth(s) {
-  for (let m = pNow(); m < NM(); m++) if (!(s.amounts[m] >= s.fee && s.fee > 0)) return m;
+  for (let m = pNow(); m < NM(); m++) if (!(s.amounts[m] >= s.fee && s.fee > 0) && !(s.amounts[m] === 0 && isFreeM(s, m))) return m;
   return pNow();
 }
 // Say clearly which month the money goes to, on the button and in a note
@@ -3845,6 +3957,8 @@ function drawCollectMonth() {
   if (!msel.options.length || b.disabled) return;
   const m = Number(msel.value), now = pNow();
   b.textContent = '✔ Collected for ' + pLong(m);
+  const fs = cStudentRow ? findStudent(cStudentRow) : null;
+  document.getElementById('cFree').textContent = (fs && isFreeM(fs, m)) ? '↩ Remove "Free" for ' + pLong(m) : '🎁 Free for ' + pLong(m) + ' (no fee)';
   note.textContent = m > now ? '⏩ Paying in advance for ' + pLong(m)
                    : m < now ? '⏪ Paying for a past month: ' + pLong(m)
                    : '';
@@ -5159,7 +5273,7 @@ function resetConfirm() {
 }
 
 /* =====================  v26: owner login, problems, language, features, backups, About  ===================== */
-const CLIENT_VER = '26';
+const CLIENT_VER = '27';
 function ownerOn() {
   try { if (Number(localStorage.getItem('cf_owner_until')) > Date.now()) return true; } catch (e) {}
   return !!(SHARE && typeof ST !== 'undefined' && ST && ST.isOwner);
